@@ -1926,6 +1926,21 @@ boot();
 const HOTEL_BOOKING_ENABLED = true;
 
 const HN_URL = "https://allabouttrip.nuitee.link";   // 12/11 보안 점검 ③: 화이트라벨 주소 변경(우리 로그인 쿠키 domain=.allabouttrip.app 가 닿지 않는 누띠 기본 주소 · 앱 lib/nuitee.ts 와 같은 값)
+/* 12/11 호텔 사이트 열기 — 로그인 회원이면 자동 로그인 링크(엣지 nuitee-sso · 앱·플랜 웹 lib/nuitee.ts resolveSsoUrl 과 같은 길)로 연다.
+   주소를 누띠 기본 주소로 바꾼 뒤(보안 점검 ③) 대문에서 넘어가면 로그인이 풀려 보이던 것(영아 12/11 19:48).
+   비로그인·발급 실패·4초 넘김 = 종전처럼 HN_URL 그대로. 새 탭은 누른 순간 먼저 열어 둔다(기다린 뒤 열면 팝업 차단). */
+function hnOpenSite(){
+  if (!currentUser){ window.open(HN_URL, "_blank", "noopener"); return; }
+  const w = window.open("", "_blank");
+  const go = (url) => {
+    if (w && !w.closed){ try { w.opener = null; } catch (e) {} w.location.replace(url); }
+    else window.open(url, "_blank", "noopener");
+  };
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("sso timeout")), 4000));
+  Promise.race([sb.functions.invoke("nuitee-sso", { body: { redirectUrl: HN_URL + "/" } }), timeout])
+    .then(({ data, error }) => go(!error && data && typeof data.loginUrl === "string" && data.loginUrl ? data.loginUrl : HN_URL))
+    .catch(() => go(HN_URL));
+}
 const HN_SOON = {
   ko: {
     title: "호텔 예약 오픈 준비 중",
@@ -2010,7 +2025,7 @@ function openHotelSite(e){
 
   document.getElementById("hnOk").style.display = "";
   document.getElementById("hnGate").style.display = "";
-  if (localStorage.getItem(HN_KEY) === "1"){ window.open(HN_URL, "_blank", "noopener"); return false; }
+  if (localStorage.getItem(HN_KEY) === "1"){ hnOpenSite(); return false; }
   const t = HN_TXT[isEn ? "en" : "ko"];
   document.getElementById("hnTitle").textContent = t.title;
   document.getElementById("hnBody").textContent = t.body;
@@ -2029,7 +2044,7 @@ document.getElementById("hnOk").addEventListener("click", () => {
   localStorage.setItem(HN_KEY, "1");
   localStorage.setItem(HN_KEY + "_at", new Date().toISOString()); // 동의 시각 (분쟁 대비)
   document.getElementById("hotelNotice").style.display = "none";
-  window.open(HN_URL, "_blank", "noopener");
+  hnOpenSite();
 });
 document.getElementById("hnCancel").addEventListener("click", () => {
   document.getElementById("hotelNotice").style.display = "none";
