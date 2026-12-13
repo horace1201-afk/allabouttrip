@@ -1902,6 +1902,18 @@ boot();
 #hnAgreeRow.off{color:#b2aba4;cursor:not-allowed}
 #hnAgree{width:18px;height:18px;margin:1px 0 0;accent-color:var(--orange);flex-shrink:0}
 #hnOk:disabled{background:#d9d5d0 !important;cursor:not-allowed}
+/* 12/13 영아 10:43: 폰 폭(440 미만) = 여백·링크 칩만 줄여 안내문이 스크롤 없이 다 보이게(글·글자 크기 그대로 · 앱 NuiteeConsentModal 과 같은 규칙) */
+@media (max-width:439px){
+#hotelNotice{padding:12px !important}
+#hnCard{padding:16px !important;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+#hnTitle{margin-bottom:8px !important}
+#hnCard>#hnBodyWrap{margin-bottom:10px}
+#hnBody{padding:10px 12px}
+#hnLinks{gap:6px}
+#hnLinks a{padding:4px 10px}
+#hnHint{margin-top:8px}
+#hnAgreeRow{margin:8px 0 12px}
+}
 </style>
 <div id="hotelNotice" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;padding:20px">
   <div id="hnCard" style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.2)">
