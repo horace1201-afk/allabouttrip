@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여행의 모든것 앱 · All About Trip</title>
+  <!-- 🆕 12/13 영아 19:18: 앱 설치 링크 한 주소 = allabouttrip.app/app
+       추억영상 QR · 영상 공유 메시지 · 인트로/마지막 화면 글이 모두 이 주소를 쓴다.
+       안드로이드 폰 = 구글 플레이(app.allabouttrip) · 그 밖 = 플랜 웹(plan.allabouttrip.app)
+       스토어 스위치(app_config store_live)가 꺼져 있으면(심사 승인 전) 모두 플랜 웹 — 승인 뒤 DB 한 줄만 켜면 이미 나간 영상 QR 도 스토어로 간다. -->
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta name="theme-color" content="#F4581C">
+  <link rel="canonical" href="https://allabouttrip.app/app">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="여행의 모든것">
+  <meta property="og:title" content="여행의 모든것 · 모드니와 함께하는 여행"><meta property="og:description" content="어디 갈지 말하면 AI가 일정을 짜요 · 호텔 예약 · 추억 영상까지">
+  <meta property="og:url" content="https://allabouttrip.app/app"><meta property="og:image" content="https://allabouttrip.app/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="noindex,follow" />
+  <noscript><meta http-equiv="refresh" content="0; url=https://plan.allabouttrip.app"></noscript>
+  <style>
+    html,body{margin:0;height:100%}
+    body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#FFF2EA;color:#292724;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+    main{text-align:center;padding:32px}
+    img{width:96px;height:96px}
+    p{margin:16px 0 0;font-size:16px}
+    a{display:inline-block;margin-top:20px;padding:14px 24px;border-radius:14px;background:#286044;color:#FFFFFF;text-decoration:none;font-weight:700;min-height:20px}
+  </style>
+</head>
+<body>
+<main>
+  <img src="/assets/modni_symbol.png" alt="모드니">
+  <p>여행의 모든것으로 이동하고 있어요</p>
+  <a id="go" href="https://plan.allabouttrip.app">바로 가기</a>
+</main>
+<script>
+  // ── 갈 곳 고르기(순수 · tests/app-install.test.mjs 가 그대로 돌린다) ──
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.allabouttrip';
+  const PLAN_URL = 'https://plan.allabouttrip.app';
+  const isAndroidUa = ua => /Android/i.test(String(ua || ''));
+  const appInstallTarget = (ua, storeLive) => (storeLive === true && isAndroidUa(ua)) ? PLAY_URL : PLAN_URL;
+  const storeLiveOf = rows => Array.isArray(rows) && rows.some(r => r && r.key === 'store_live' && r.value === true);
+
+  // ── 스토어 스위치 읽기 — app_config 는 anon 읽기 공개(admin_emails 만 ✗) · 못 읽거나 1.5초 넘으면 OFF(= 플랜 웹) ──
+  const SB_URL = 'https://gecmrywieyntzzwthvlg.supabase.co';
+  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlY21yeXdpZXludHp6d3RodmxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NzU0ODIsImV4cCI6MjA5NDA1MTQ4Mn0.Cakqtz_AOHgNIVWHXyl_v-Dj7bSIJKoPSNbkbAqRemg';
+  async function readStoreLive(fetchFn, timeoutMs) {
+    try {
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctl) ctl.abort(); }, timeoutMs);
+      const res = await fetchFn(SB_URL + '/rest/v1/app_config?key=eq.store_live&select=key,value', {
+        headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON },
+        signal: ctl ? ctl.signal : undefined,
+      });
+      clearTimeout(timer);
+      if (!res.ok) return false;
+      return storeLiveOf(await res.json());
+    } catch (_) { return false; }
+  }
+  async function goInstall(env) {
+    // 안드로이드가 아니면 스위치와 상관없이 플랜 웹 — 읽기 없이 바로
+    const live = isAndroidUa(env.ua) ? await readStoreLive(env.fetch, 1500) : false;
+    const target = appInstallTarget(env.ua, live);
+    env.go(target);
+    return target;
+  }
+  if (typeof window !== 'undefined' && window.location && !window.__APP_INSTALL_TEST__) {
+    goInstall({ ua: navigator.userAgent, fetch: window.fetch.bind(window), go: url => {
+      document.getElementById('go').href = url;
+      window.location.replace(url);
+    } });
+  }
+</script>
+</body>
+</html>
