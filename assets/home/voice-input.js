@@ -39,7 +39,8 @@ if (form && input && submit && button && status) {
     button.setAttribute('aria-pressed', String(active));
     button.setAttribute('aria-label', say(active ? 'stop' : snapshot.phase === 'unsupported' ? 'unsupported' : 'idle'));
     button.title = button.getAttribute('aria-label');
-    submit.disabled = false;
+    // 12/16 영아 07:48(안 가): 빈 칸 = 시작하기 꺼짐 · 말하기 중 = 켜 둠(누르면 멈추고 보냄) — index.html syncGoBtn 과 같은 규칙
+    submit.disabled = !active && !input.value.trim();
     const matchedError = snapshot.message && Object.entries(copy).find(([, values]) => values[0] === snapshot.message)?.[0];
     const message = snapshot.message ? say(matchedError || snapshot.errorKey || 'error')
       : snapshot.phase === 'unsupported' ? say('unsupported')
