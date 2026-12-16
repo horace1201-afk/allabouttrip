@@ -776,7 +776,7 @@ img{max-width:100%}
           <li><a href="mailto:allabouttrip.cs@gmail.com" id="dw-mail">문의 메일 ↗</a></li>
         </ul></li>
       <li><a class="dw-item" id="lang-item" href="#"><span>English<small>KOR/ENG</small></span><span class="chev">›</span></a></li>
-      <!-- 관리자 전용 — 기본 숨김 · app_config.admin_emails 확인 뒤에만(종전 그대로) -->
+      <!-- 관리자 전용 — 기본 숨김 · is_admin_me() 확인 뒤에만(12/16 · 함수 없으면 종전 app_config.admin_emails) -->
       <li id="menuAdmin" hidden><a class="dw-item" href="/admin.html">관리자<span class="chev">›</span></a></li>
       <li id="menuFlights" hidden><a class="dw-item" href="/flights.html"><span>항공 조회<small>파일럿</small></span><span class="chev">›</span></a></li>
     </ul>
@@ -1863,7 +1863,9 @@ function toggleLang(){
   applyStoreLinks(lang);
 }
 
-/* ── 관리자 메뉴 조건부 노출(2026-07-19 · 종전 그대로) ── app_config.admin_emails 에 있을 때만 「관리자」「항공 조회 · 파일럿」 · 실제 접근 통제 = admin.html RPC */
+/* ── 관리자 메뉴 조건부 노출(2026-07-19) ── 관리자일 때만 「관리자」「항공 조회 · 파일럿」 · 실제 접근 통제 = admin.html RPC
+   12/16 보안(지시서_코드창2 E): 판정 = 서버 함수 is_admin_me()(참·거짓 하나) 먼저 — admin_emails 목록을 브라우저가 직접 읽지 않게(그래야 그 표 읽기 권한을 조일 수 있다).
+   함수가 아직 없거나 오류 = 종전 길(app_config.admin_emails)로 한 번 더(배포 순서가 어긋나도 메뉴가 안 사라지게) · 둘 다 실패 = 숨김 */
 (async function revealAdminMenu(){
   const el = document.getElementById("menuAdmin"), elF = document.getElementById("menuFlights");
   if (!el) return;
@@ -1873,11 +1875,15 @@ function toggleLang(){
       const { data: { session } } = await sb.auth.getSession();
       const email = session?.user?.email?.toLowerCase();
       if (!email) { setBoth(false); return; }
+      try {
+        const { data: isAdmin, error: rpcError } = await sb.rpc("is_admin_me");
+        if (!rpcError && typeof isAdmin === "boolean") { setBoth(isAdmin); return; }
+      } catch { /* 함수 없음·네트워크 = 아래 종전 길 */ }
       const { data, error } = await sb.from("app_config").select("value").eq("key", "admin_emails").maybeSingle();
-      if (error || !data) return;
+      if (error || !data) { setBoth(false); return; }
       const list = Array.isArray(data.value) ? data.value.map(String).map(s => s.toLowerCase()) : [];
-      if (list.includes(email)) setBoth(true);
-    } catch { /* 조용히 무시 */ }
+      setBoth(list.includes(email));
+    } catch { setBoth(false); }
   };
   check();
   sb.auth.onAuthStateChange(() => { check(); });
