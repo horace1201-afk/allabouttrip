@@ -717,6 +717,21 @@ img{max-width:100%}
 #home4 .rc-copy{flex:1}
 #home4 .explorer .country-list .course-nights{display:block;flex:none;font-size:15px;line-height:24px;color:var(--sub);white-space:nowrap}
 #home4 .pin4.lm.good::before{width:118%;background:radial-gradient(closest-side,#eceaa0a6,#eceaa040 70%,#eceaa000)}
+/* 🆕 12/19 모드니 — 목업 05_대문_웹 맞춤(영아 06:54 「똑같이」): ① 카드 그림 안 잘리게 ② 아래 구획 = 「여행 중에도 모드니가 함께해요」 흰 카드(이름 + 한 줄 + 예시) */
+#home4 .rc-art img{object-fit:contain;background:#f4f1ea}
+#home4 .travel-preview .section-head{margin-bottom:2px}
+#home4 .travel-preview .section-head h2{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.4px}
+#home4 .feat-sub{margin:0 0 16px;font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .feature-grid{margin-top:0;gap:16px;align-items:stretch}
+#home4 .feature{display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#home4 .feature-heading{display:flex;flex-direction:column-reverse;gap:3px;margin-bottom:12px}
+#home4 .feature h3{font-size:16px;line-height:24px;font-weight:700}
+#home4 .feature-kicker{margin:0;font-size:12px;line-height:18px;color:var(--sub)}
+#home4 .guide-feature{order:-1}
+#home4 .schedule-sample,#home4 .guide-sample{border:0;border-radius:12px;background:var(--soft)}
+#home4 .sample-audio{justify-content:flex-start;margin-top:10px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+#home4 .diary-image{border-radius:12px}
+@media (min-width:621px){ #home4.guest .page{display:flex;flex-direction:column} #home4.guest .page > .my-world{order:3} #home4.guest .page > .app-footer{order:4} }
 </style>
 </head>
 <body>
@@ -743,7 +758,7 @@ img{max-width:100%}
   <main id="top">
     <!-- ① 다가오는 여행 띠 한 줄(로그인 + 여행 있을 때만 · 「D-12 타이베이 → 열기」 · 영아 10/10 08:35) -->
     <!-- 🆕 대문 v4(영아 10/10 14:5x 승인 · 창2) — 폭 기준 = 이 칸(#home4)의 CSS 폭 · 620 이하 = 지구본·지역 목록이 my 월드 안으로(JS 가 한 벌을 옮김) -->
-    <div id="home4"><div class="page">
+    <div id="home4" class="guest"><div class="page">
       <!-- 🔴 12/18 모드니 3단계(영아 10/10 순서 ① · 지시서_대문_첫화면보강_20261218 1절 1): 다가오는 여행 = 맨 위 얇은 띠 한 줄(로그인 + 여행 있을 때만 · 종전 = 입력 아래 카드) -->
       <section class="resume4" id="up-card" aria-label="다가오는 여행" hidden><div class="resume-copy"><small><span id="up-k">다가오는 여행</span><span class="dd" id="up-dday"></span></small><strong id="up-title"></strong><p id="up-sub"></p></div><a class="up-open" id="up-open" href="#" aria-label="다가오는 여행 일정 열기">열기 →</a></section>
       <div class="hero4" id="hero4">
@@ -831,13 +846,14 @@ img{max-width:100%}
       <!-- ⑤ 떠난 뒤에도 — 일정 | 장소 가이드 | 일기(851↑ 3열 · 621~850 2열+일기 다음 줄 · 620↓ 1열) · 스페인 ES1 DAY2 · 구엘공원 g2 원문 · 일기 = 구현 예정 시안 -->
       <section class="travel-preview" id="features" aria-labelledby="feat-h">
         <div class="section-head">
-          <h2 id="feat-h">떠난 뒤에도, 여행의 모든 것</h2><!-- 🆕 10/11 창3(영아 ② · 목업 v8): 「스페인 여행으로 살펴보기」 삭제 -->
+          <h2 id="feat-h">여행 중에도 모드니가 함께해요</h2><!-- 🆕 10/11 창3(영아 ② · 목업 v8): 「스페인 여행으로 살펴보기」 삭제 -->
           <!-- 호텔 예약 진입(CLAUDE.md 무접촉 · 버튼 제거 금지 — 옛 호텔 섹션 .btn-go 자리) · 같은 고지창(openHotelSite) -->
           <a class="more btn-go" id="hotelCta" href="#" onclick="return openHotelSite(event)">호텔 예약 · 회원 특가 ›</a>
         </div>
+        <p class="feat-sub" id="feat-sub">계획만 짜고 끝나지 않아요. 가서 쓰는 기능을 미리 살펴보세요.</p>
         <div class="feature-grid">
           <section class="feature schedule-feature" aria-labelledby="f1-h">
-            <div class="feature-heading"><span class="feature-kicker" id="f1-k">오늘의 일정</span><h3 id="f1-h">다음 장소까지, 한눈에</h3></div>
+            <div class="feature-heading"><span class="feature-kicker" id="f1-k">다음 장소까지 걸리는 시간과 가는 길을 한눈에</span><h3 id="f1-h">일정과 길찾기</h3></div>
             <div class="schedule-sample">
               <div class="sample-heading"><strong>바르셀로나 · DAY 2</strong><small id="f1-src">스페인 일주 10박 · 기존 일정</small></div>
               <div class="schedule-rows" id="schedule-rows"></div>
@@ -846,7 +862,7 @@ img{max-width:100%}
             </div>
           </section>
           <section class="feature guide-feature" aria-labelledby="f2-h">
-            <div class="feature-heading"><span class="feature-kicker" id="f2-k">장소의 이야기</span><h3 id="f2-h">눈앞의 풍경을 더 깊게</h3></div>
+            <div class="feature-heading"><span class="feature-kicker" id="f2-k">일정에 든 곳마다 읽을거리와 들을 거리</span><h3 id="f2-h">여행 가이드</h3></div>
             <div class="guide-sample">
               <div class="sample-heading"><strong>구엘공원</strong><small id="f2-src">바르셀로나 · 도슨트</small></div>
               <p class="guide-sample-copy">부자들의 주택지로 시작했다가 안 팔려서 모두의 공원이 되었어요. 구엘 백작이 영국의 전원도시를 본떠 구상했어요. 그래서 이름도 카탈루냐어 파르크가 아니라 영어식 파크예요.</p>
@@ -856,7 +872,7 @@ img{max-width:100%}
             </div>
           </section>
           <section class="feature diary-feature" aria-labelledby="f3-h">
-            <div class="feature-heading"><span class="feature-kicker" id="f3-k">여행이 남는 방법</span><h3 id="f3-h">하루가 나의 이야기가 돼요</h3></div>
+            <div class="feature-heading"><span class="feature-kicker" id="f3-k">사진을 고르면 그날 일정에 맞춘 일기가 돼요</span><h3 id="f3-h">일기와 추억영상</h3></div>
             <button type="button" class="diary-open" id="diary-open" aria-haspopup="dialog" aria-label="앞으로 구현할 여행 일기 화면 크게 보기"><img class="diary-image" src="assets/home/diary-barcelona-concept.jpg" alt="구엘공원과 사그라다 파밀리아 사진, 하루 기록, 방문 장소와 추억영상 만들기 단추를 담은 여행 일기 화면 시안" loading="lazy" width="1122" height="1402"></button>
             <p class="sample-note" id="f3-note">여행 일기 · 앞으로 구현할 화면 시안</p>
           </section>
@@ -1272,12 +1288,14 @@ function readyCourses(season){
   const day = todayStr(), want = new Map(season.months.map(x => [x.m, x.off]));
   return marketCourses().map(c => { const hit = bestMonthsOf(c).filter(m => want.has(m)); if (!hit.length) return null;
     const p = coursePlace[c.id], region = p ? REGION_OF_GROUP[p.g] || null : null, lead = NEAR_REGIONS.has(region) && !(c.nights >= 5) ? 1 : 3;   // 가까운 곳 = 가까운 대륙 묶음이면서 짧은 여행(5박 미만) · 그 밖(먼 대륙 · 긴 여행) = 석 달 뒤부터(총괄창 12/19 06:50 「박 수 + 대륙 묶음」)
-    return { c, region, fit: hit.some(m => want.get(m) >= lead) ? 1 : 0, sc: String(c.scene_line || "").trim() ? 1 : 0, h: dayHash(c.id + day) }; }).filter(Boolean).sort((a, b) => b.fit - a.fit || b.sc - a.sc || a.h - b.h);   // 장면 한 줄이 있는 코스 먼저(값이 다 찰 때까지 카드가 비어 보이지 않게 · 총괄창 12/19 06:45)
+    return { c, region, fit: hit.some(m => want.get(m) >= lead) ? 1 : 0, sc: (String(c.scene_line || "").trim() ? 1 : 0) + ((courseRoute[c.id] || []).length > 1 ? 1 : 0) + (artOf(c) ? 1 : 0), art: artOf(c) ? 1 : 0, h: dayHash(c.id + day) }; }).filter(Boolean).sort((a, b) => b.fit - a.fit || b.sc - a.sc || a.h - b.h);   // 🆕 12/19 모드니(목업 05 = 카드마다 동선 선 + 그림 + 장면 한 줄): 셋을 많이 갖춘 코스가 앞 — 점 하나뿐인 카드·그림 없는 카드가 섞여 허전하던 것   // 장면 한 줄이 있는 코스 먼저(값이 다 찰 때까지 카드가 비어 보이지 않게 · 총괄창 12/19 06:45)
 }
 function pickReady(list, n){
   const out = [], seen = new Set();
-  for (const x of list){ if (out.length >= n) break; if (x.region && seen.has(x.region)) continue; seen.add(x.region); out.push(x); }   // 대륙이 안 겹치게 먼저
-  for (const x of list){ if (out.length >= n) break; if (!out.includes(x)) out.push(x); }
+  const hasArt = list.filter(x => x.art).length >= n;   // 🆕 12/19 모드니: 그림 있는 코스가 n장 이상이면 그림 있는 코스로만(카드 얼굴이 고르게 · 목업 05) — 모자라면 종전대로 섞음
+  const pool = hasArt ? list.filter(x => x.art) : list;
+  for (const x of pool){ if (out.length >= n) break; if (x.region && seen.has(x.region)) continue; seen.add(x.region); out.push(x); }   // 대륙이 안 겹치게 먼저
+  for (const x of pool){ if (out.length >= n) break; if (!out.includes(x)) out.push(x); }
   return out;
 }
 /** 동선 선 그림(도시 → 도시 점선 · 도시 하나 = 점 하나) — 지도 호출 ✗ */
@@ -1967,6 +1985,7 @@ async function loadTrips(){
 let authedId;   // 마지막으로 그린 로그인 id(undefined = 아직) — 같은 사람이면 토큰 갱신 등은 머리만 다시
 async function applyAuth(session){
   currentUser = session && session.user || null;
+  { const h4 = document.getElementById("home4"); if (h4) h4.classList.toggle("guest", !currentUser); }   // 🆕 12/19 모드니: 로그인 전 = my 월드를 「여행 중에도」 아래로(목업 05)
   const id = currentUser ? currentUser.id : null;
   if (currentUser){
     let next = null; try { next = sessionStorage.getItem(AFTER_LOGIN_KEY); sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch(e){}
@@ -2043,8 +2062,12 @@ const EN_TEXTS = [
 "Everyone's Trips lists only courses from travelers who booked their stay through All About Trip and completed the trip · Traveler courses are itineraries made and posted by travelers · HouseDoodung Inc. does not guarantee their accuracy or safety · Check opening hours and local conditions before you go. Parts of course descriptions were summarized by AI · please verify details yourself."
 ],
 [
+"#feat-sub",
+"Planning is only the start. Take a look at what you will use on the road."
+],
+[
 "#feat-h",
-"Even after you leave, all about your trip"
+"Modni stays with you on the trip"
 ],
 [
 "#hotelCta",
@@ -2136,11 +2159,11 @@ const EN_TEXTS = [
 ],
 [
 "#f1-k",
-"Today's plan"
+"Time and route to the next stop, at a glance"
 ],
 [
 "#f1-h",
-"The next stop, at a glance"
+"Schedule & directions"
 ],
 [
 "#f1-src",
@@ -2156,11 +2179,11 @@ const EN_TEXTS = [
 ],
 [
 "#f2-k",
-"Stories of places"
+"Something to read and listen to at every stop"
 ],
 [
 "#f2-h",
-"See the view in front of you more deeply"
+"Travel guide"
 ],
 [
 "#f2-src",
@@ -2180,11 +2203,11 @@ const EN_TEXTS = [
 ],
 [
 "#f3-k",
-"How a trip stays with you"
+"Pick photos and the day becomes a diary"
 ],
 [
 "#f3-h",
-"Your day becomes your story"
+"Diary & memory video"
 ],
 [
 "#f3-note",
