@@ -653,6 +653,17 @@ img{max-width:100%}
   #home4 .tabs button{padding:0 13px}
 }
 @media (prefers-reduced-motion:reduce){#home4 .regions button,#home4 .country-list .course-row,#home4 .tabs button,#home4 .bundles button,#home4 .pin4.lm .lm-art{transition:none}#home4 .regions button:hover,#home4 .country-list .course-row:hover{transform:none}}
+/* 🆕 12/18 모드니 대문 3단계 — 다가오는 여행 띠(맨 위 한 줄) · 신뢰 한 줄(지시서_대문_첫화면보강_20261218 1절 1·6) */
+#home4 .page > .resume4{margin:0 0 20px;padding:6px 16px;gap:14px;border-radius:12px}
+#home4 .page > .resume4 .resume-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+#home4 .page > .resume4 small{margin:0;font-size:13px;font-weight:700}
+#home4 .page > .resume4 strong{-webkit-line-clamp:1;font-size:14px}
+#home4 .page > .resume4 p{margin:0;font-size:13px}
+#home4 .page > .resume4 .up-open{font-size:13px}
+#home4 .trust-line{margin:18px 2px 0;font-size:14px;line-height:1.7;color:var(--sub);word-break:keep-all}
+#home4 .trust-line[hidden]{display:none}
+#home4 .trust-line b{color:var(--ink);font-weight:700}
+@media(max-width:740px){#home4 .page > .resume4{margin-bottom:16px;padding:6px 12px;gap:8px}#home4 .trust-line{margin-top:14px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -680,6 +691,8 @@ img{max-width:100%}
     <!-- ① 다가오는 여행 띠 한 줄(로그인 + 여행 있을 때만 · 「D-12 타이베이 → 열기」 · 영아 10/10 08:35) -->
     <!-- 🆕 대문 v4(영아 10/10 14:5x 승인 · 창2) — 폭 기준 = 이 칸(#home4)의 CSS 폭 · 620 이하 = 지구본·지역 목록이 my 월드 안으로(JS 가 한 벌을 옮김) -->
     <div id="home4"><div class="page">
+      <!-- 🔴 12/18 모드니 3단계(영아 10/10 순서 ① · 지시서_대문_첫화면보강_20261218 1절 1): 다가오는 여행 = 맨 위 얇은 띠 한 줄(로그인 + 여행 있을 때만 · 종전 = 입력 아래 카드) -->
+      <section class="resume4" id="up-card" aria-label="다가오는 여행" hidden><div class="resume-copy"><small><span id="up-k">다가오는 여행</span><span class="dd" id="up-dday"></span></small><strong id="up-title"></strong><p id="up-sub"></p></div><a class="up-open" id="up-open" href="#" aria-label="다가오는 여행 일정 열기">열기 →</a></section>
       <div class="hero4" id="hero4">
         <section class="intro" aria-labelledby="h-title">
           <!-- 🔴 12/18 모드니(영아 20:49 확정 · 지시서_대문_첫화면보강_20261218 1절 10): 큰 구호 「계획은 크게 / 여행은 가볍게」 + 기기 그림 뺌 → 「어디로 떠나고 싶어요?」 가 큰 제목 + 설명 한 줄 -->
@@ -704,9 +717,9 @@ img{max-width:100%}
           </form>
           <!-- 🆕 12/18 모드니(영아 20:37·20:38): 「이렇게 써 보세요」 + 예시 둘 한 줄 — 글씨만(누르는 단추 ✗) · 언제·누구와·어디로·며칠·다니는 법을 한 문장에 담는 본 -->
           <p class="try-line" id="try-line"><b>이렇게 써 보세요</b> 「3월에 부모님과 스위스 9박, 기차로 다니고 싶어요」 · 「2월에 아이 둘과 오사카 3박, 맛집 위주로요」</p>
-          <!-- 🆕 v4.1 A: 다가오는 여행 = 입력·예시 아래 카드 하나(손님·여행 없음 = 숨김 · 실제 여행 조회·열기 길) -->
+          <!-- 🆕 12/18 모드니 3단계(지시서 1절 6): 신뢰 한 줄 — N = 발행 코스 실제 수(불러온 뒤에만 보임) -->
+          <p class="trust-line" id="trust-line" hidden></p>
           <div id="answer-slot"></div>
-          <section class="resume4" id="up-card" aria-label="다가오는 여행" hidden><div class="resume-copy"><small><span id="up-k">다가오는 여행</span><span class="dd" id="up-dday"></span></small><strong id="up-title"></strong><p id="up-sub"></p></div><a class="up-open" id="up-open" href="#" aria-label="다가오는 여행 일정 열기">열기 →</a></section>
         </section>
         <section class="explorer" id="explorer" aria-label="지구본으로 여행 찾기">
           <!-- 🆕 12/18 모드니 대문 2단계(영아 20:42·20:49 · 지시서_대문_첫화면보강_20261218 1절 11): 지구본 칸 = 흰 카드 한 장 · 머리 = 제목(왼쪽) + 「모두의 여행 | 내 여행 N」 알약 단추(오른쪽) -->
@@ -1115,7 +1128,7 @@ function interpret(q){
 /* ── 그리기 ── */
 // 🆕 창3 10/10 (대문 v4.2 캡처 시뮬 전용 · localhost 만 · 배포 주소에선 없음): 로그인 없이 내 여행 그림(나라 집·도시 잔디·이어서 칸)을 그려 보는 훅 — 저장 ✗ · 데이터 ✗
 if (location.hostname === "localhost") window.__home4 = { S, renderAll, draw, setUser: (u) => { currentUser = u; }, setMy: (v) => { MY = v; RECENT_MY = v.slice(0, 40); } };
-function renderAll(){ renderHeader(); renderBand(); renderSearch(); renderContinue(); renderTabs(); renderDiscovery(); draw(); renderGlobeState(); renderPopular(); }
+function renderAll(){ renderHeader(); renderBand(); renderTrust(); renderSearch(); renderContinue(); renderTabs(); renderDiscovery(); draw(); renderGlobeState(); renderPopular(); }
 // 🔴 10/13 창6(창4 21:01 · 라이브 실측 「저장한 여행 374개」 ✓ 인데 계정 칸 「내 여행 40개」): 수 = 한 곳(정확한 수 · 없으면 받은 줄 수)
 function myTripCountShown(){ return typeof S.myCount === "number" ? Math.max(S.myCount, MY.length) : MY.length; }
 function userName(){ const m = currentUser && currentUser.user_metadata || {}; return m.full_name || m.name || ((currentUser && currentUser.email) || "").split("@")[0]; }
@@ -1156,8 +1169,15 @@ function renderSearch(){
   paintFaces(slot);
 }
 /** ① 다가오는 여행 띠 — 로그인 + 다가오는 여행 있을 때만(없으면 띠 ✗ · 영아 10/10 08:35) */
+function renderTrust(){
+  // 🆕 12/18 모드니 3단계: 「준비된 코스 N개 · …」 — N = 지금 발행된 코스 수(판은 한 장으로 센 수 · 못 불러오면 줄째 숨김)
+  const el = $("#trust-line"); if (!el) return;
+  const n = S.load === "ok" ? marketCourses().length : 0;
+  el.hidden = !n; if (!n) return;
+  el.innerHTML = lang === "en" ? `<b>${n}</b> ready-made trips · travel times and opening hours checked · audio guides on the spot` : `준비된 코스 <b>${n}개</b> · 이동 시간과 영업시간까지 확인한 일정 · 가서 듣는 해설`;
+}
 function renderBand(){
-  // 🆕 v4.1 A: 입력 아래 카드 — D-day · 전체 여행명(2줄) · 출발일·박수 · 「열기 →」(종전 openTripId 길 그대로)
+  // 🆕 v4.1 A: 입력 아래 카드 → 🔴 12/18 모드니: 맨 위 얇은 띠(자리만 옮김 · 내용·열기 길 그대로) — D-day · 전체 여행명(2줄) · 출발일·박수 · 「열기 →」(종전 openTripId 길 그대로)
   const card = $("#up-card"), up = currentUser && S.tripsLoad === "ok" ? MY.find(t => t.upcoming) : null;
   card.hidden = !up;
   if (!up) return;
@@ -1361,7 +1381,7 @@ function drawPins(){
     return `<button type="button" class="pin4${p.selected ? " selected" : ""}${p.x > GW * .7 ? " edge-label" : ""}" data-pin-region="${p.key}" style="left:${p.x}px;top:${p.y}px;--face-size:${p.size}px" aria-label="${esc(p.label)} ${p.count}${lang === "en" ? " trips" : "개 여행 보기"}"><span class="face-shell pin-face" aria-hidden="true"><img src="${esc(FACE_SRC)}" alt=""></span><span class="pin-label" aria-hidden="true">${esc(p.label)}</span></button>`;
   }).join("");
   // 건축물 처음 한 번 솟기 = 지구본이 화면에 보이고 · 땅과 코스가 다 왔을 때 시작
-  if (lmN && !lmIntro && !lmIntroDone && !reduceMotion && spin.seen && LAND && S.load === "ok"){ lmIntro = { t0: performance.now(), n: lmN }; requestAnimationFrame(lmTick); }
+  if (lmN && !lmIntro && !lmIntroDone && !phTyping && !reduceMotion && spin.seen && LAND && S.load === "ok"){ lmIntro = { t0: performance.now(), n: lmN }; requestAnimationFrame(lmTick); }
 }
 
 /* 끌어 돌리기(마우스·손가락 · 가로 = 경도 · 마우스는 세로도) + 두 손가락 확대 — 돌리는 동안 정면 대륙의 탭·목록이 따라옴 · 끌기 끝은 누름이 아님 */
@@ -1677,6 +1697,18 @@ $("#q").addEventListener("input", () => { $("#q-clear").hidden = !$("#q").value;
 $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); if (!goBtnOff()) goGate(); } });
 window.addEventListener("pageshow", syncGoBtn);   // 뒤로 가기 복원(bfcache) = 칸 글 그대로 → 단추도 맞춤
 syncGoBtn();
+/* 🆕 12/18 모드니 3단계(지시서 5절 「입력 칸 예시 글이 처음 한 번 써짐」): 흐린 글이 한 번 써진다(한 화면에 움직이는 것 하나 → 건축물 솟기는 이게 끝난 뒤)
+   적기 시작·칸을 누름·영문 전환·「움직임 줄이기」 = 바로 다 보여 줌 · 반복 ✗ */
+let phTyping = false;
+(function typePlaceholder(){
+  const q = $("#q"); if (!q || reduceMotion || q.value || document.activeElement === q) return;
+  const full = q.placeholder; let i = 0; phTyping = true; q.placeholder = "";
+  const timer = setInterval(() => {
+    const stop = document.documentElement.lang.toLowerCase().startsWith("en") || q.value || document.activeElement === q;
+    if (!stop && i < full.length){ q.placeholder = full.slice(0, ++i); return; }
+    clearInterval(timer); phTyping = false; if (!document.documentElement.lang.toLowerCase().startsWith("en")) q.placeholder = full; drawPins();
+  }, 40);
+})();
 $("#share-form").addEventListener("submit", (e) => { e.preventDefault(); const c = $("#share-code").value.trim().toUpperCase(); if (!c){ $("#share-code").focus(); return; } location.href = WEB_APP_URL + "/shared?code=" + encodeURIComponent(c); });   // 🆕 10/11 창3 ③: 공유코드 → 앱 공유 일정 보기(app/shared.tsx)
 $("#diary-dialog").addEventListener("close", () => { const b = $("#diary-open"); if (b) b.focus(); });
 /* 🆕 v4: 대문 칸(#home4) CSS 폭 620 이하 = 지구본·지역 목록을 my 월드 안으로 · 그 위 = 입력 옆(지구본) + 아래 전폭(목록) — 한 벌을 옮김 */
@@ -2054,7 +2086,7 @@ function toggleLang(){
   $$("#drawer .dw-item").forEach((b, i) => { b.innerHTML = (lang === "en" ? dwEn[i] : dwKo[i]) ?? b.innerHTML; });
   if (!currentUser) $("#login-btn").textContent = (lang === "en") ? "Sign in" : "로그인";
   $("#q").placeholder = lang === "en" ? "e.g. In May, four friends, 7 nights around Southern France by rental car" : "5월에 친구 넷이서 남프랑스를 7박 렌터카로 돌고 싶어요";
-  renderTabs(); renderDiscovery();
+  renderTabs(); renderTrust(); renderDiscovery();
   applyStoreLinks(lang);
 }
 
