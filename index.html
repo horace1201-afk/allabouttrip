@@ -638,7 +638,7 @@ img{max-width:100%}
 #home4 .explorer .notice-line{margin-top:12px}
 /* ⑤ 대륙 건축물 핀 — 선 그림(우리 초록) + 「지역 건수」 딱지 · 닻 = 그림 발치 */
 #home4 .pin4.lm,#home4 .pin4.lm.edge-label{flex-direction:column;gap:2px;transform:translate(-50%,-72%);color:#24503c}
-#home4 .pin4.lm .lm-art{display:block;flex:none;overflow:visible;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);transform-origin:50% 100%}
+#home4 .pin4.lm .lm-art{display:block;flex:none;overflow:visible;filter:drop-shadow(0 1px 1.5px #17352740);transform-origin:50% 100%}
 #home4 .pin4.lm:hover .lm-art,#home4 .pin4.lm:focus-visible .lm-art{transform:scale(1.06);transition:transform .25s}
 #home4 .pin4.lm .pin-label{display:inline-flex;align-items:baseline;gap:5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:#fffffff2;font-size:13px;line-height:20px;font-weight:700;color:var(--ink)}
 #home4 .pin4.lm .pin-label b{font-weight:700;color:#b5532a;font-variant-numeric:tabular-nums}
@@ -720,10 +720,20 @@ img{max-width:100%}
 /* 🆕 12/19 모드니 — 목업 05_대문_웹 맞춤(영아 06:54 「똑같이」): ① 카드 그림 안 잘리게 ② 아래 구획 = 「여행 중에도 모드니가 함께해요」 흰 카드(이름 + 한 줄 + 예시) */
 /* 🔴 12/19 모드니(영아 07:27): 카드 = 동선 지도만 · 선 그리기 움직임 */
 #home4 .rc-art,#home4 .rc-art.two{grid-template-columns:1fr}
+#home4 .notice-fold{margin-top:10px}
+#home4 .notice-fold > summary{display:inline-flex;min-height:32px;padding:6px 0;font-size:12px;color:var(--sub);list-style:none}
+#home4 .notice-fold > summary::-webkit-details-marker{display:none}
+#home4 .notice-fold > summary::after{content:"▾";margin-left:6px}
+#home4 .notice-fold[open] > summary::after{content:"▴"}
+#home4 .notice-fold .notice-line{margin-top:2px}
 #home4 .rc-route .ln{stroke-dasharray:1;stroke-dashoffset:1}
 #home4 .rc-route .pt,#home4 .rc-route .rg{transform-box:fill-box;transform-origin:center}
 #home4 .rc-route .pt{transform:scale(0)}
-#home4 .rc-route .mv,#home4 .rc-route .rg{opacity:0}
+#home4 .rc-route .mv,#home4 .rc-route .rg,#home4 .rc-route .lb{opacity:0}
+#home4 .rc-route .lb{font-size:11.5px;font-weight:500;fill:#292724;paint-order:stroke;stroke:#eef3e4;stroke-width:3px;stroke-linejoin:round}
+#home4 .rc-route .lb .nn{fill:#286044;font-weight:700}
+#home4 .ready-card.go .lb{animation:rcFade .3s ease-out calc(var(--w,0s) + var(--i,0) * var(--step,0s) + .1s) forwards}
+@keyframes rcFade{to{opacity:1}}
 #home4 .ready-card.go .ln{animation:rcLine var(--d,.7s) ease-in-out var(--w,0s) forwards}
 #home4 .ready-card.go .pt{animation:rcPop .32s cubic-bezier(.3,1.5,.5,1) calc(var(--w,0s) + var(--i,0) * var(--step,0s)) forwards}
 #home4 .ready-card.go .mv{animation:rcMove var(--d,.7s) ease-in-out var(--w,0s) forwards}
@@ -732,7 +742,7 @@ img{max-width:100%}
 @keyframes rcPop{to{transform:scale(1)}}
 @keyframes rcMove{0%{offset-distance:0%;opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
 @keyframes rcRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
-@media (prefers-reduced-motion:reduce){#home4 .rc-route .ln{stroke-dashoffset:0}#home4 .rc-route .pt{transform:none}#home4 .ready-card.go .ln,#home4 .ready-card.go .pt,#home4 .ready-card.go .mv,#home4 .ready-card.go .rg{animation:none}}
+@media (prefers-reduced-motion:reduce){#home4 .rc-route .ln{stroke-dashoffset:0}#home4 .rc-route .pt{transform:none}#home4 .rc-route .lb{opacity:1}#home4 .ready-card.go .lb,#home4 .ready-card.go .ln,#home4 .ready-card.go .pt,#home4 .ready-card.go .mv,#home4 .ready-card.go .rg{animation:none}}
 #home4 .travel-preview .section-head{margin-bottom:2px}
 #home4 .travel-preview .section-head h2{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.4px}
 #home4 .feat-sub{margin:0 0 16px;font-size:13px;line-height:20px;color:var(--sub)}
@@ -818,6 +828,7 @@ img{max-width:100%}
             <button type="button" role="tab" id="tab-mine" data-tab="mine" aria-selected="false">내 여행</button>
           </div>
           </div>
+          <svg id="lm-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="lg-ir" x1="0" x2="1"><stop offset="0" stop-color="#b9936c"/><stop offset=".5" stop-color="#93704f"/><stop offset="1" stop-color="#5d4532"/></linearGradient><linearGradient id="lg-ird" x1="0" x2="1"><stop offset="0" stop-color="#7a5c43"/><stop offset="1" stop-color="#46342a"/></linearGradient><pattern id="lg-lat" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#3c2c20" stroke-width=".55" opacity=".5"/></pattern><radialGradient id="lg-sh"><stop offset="0" stop-color="#173527" stop-opacity=".38"/><stop offset="1" stop-color="#173527" stop-opacity="0"/></radialGradient><linearGradient id="lg-vr" x1="0" x2="1"><stop offset="0" stop-color="#ee6a4b"/><stop offset=".5" stop-color="#cf4329"/><stop offset="1" stop-color="#8e2a1b"/></linearGradient><linearGradient id="lg-bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a443e"/><stop offset="1" stop-color="#1f1c19"/></linearGradient><linearGradient id="lg-sl" x1="0" x2="1"><stop offset="0" stop-color="#f0d9a6"/><stop offset="1" stop-color="#d9ba7f"/></linearGradient><linearGradient id="lg-sd" x1="0" x2="1"><stop offset="0" stop-color="#b59256"/><stop offset="1" stop-color="#86683a"/></linearGradient><pattern id="lg-br" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 4H6M3 0V4" stroke="#775c31" stroke-width=".45" opacity=".45"/></pattern><linearGradient id="lg-wh" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1ede4"/><stop offset="1" stop-color="#c9c2b4"/></linearGradient><linearGradient id="lg-whd" x1="0" x2="1"><stop offset="0" stop-color="#ddd6c8"/><stop offset="1" stop-color="#a9a193"/></linearGradient><linearGradient id="lg-gd" x1="0" x2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset=".5" stop-color="#e0b24c"/><stop offset="1" stop-color="#a87a24"/></linearGradient><linearGradient id="lg-cu" x1="0" x2="1"><stop offset="0" stop-color="#a8d8c4"/><stop offset=".5" stop-color="#78b8a0"/><stop offset="1" stop-color="#4a8a76"/></linearGradient><linearGradient id="lg-st" x1="0" x2="1"><stop offset="0" stop-color="#e3d8c6"/><stop offset=".5" stop-color="#c9bba4"/><stop offset="1" stop-color="#96886f"/></linearGradient><linearGradient id="lg-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0cf"/><stop offset="1" stop-color="#5e9bb0"/></linearGradient></defs></svg>
           <div class="globe-box" id="globe-box">
             <svg id="globe" role="img" aria-label="지역을 골라 여행을 찾는 지구본"></svg>
             <div class="pins4" id="pins4"></div>
@@ -838,7 +849,9 @@ img{max-width:100%}
         <div class="country-list" id="country-list" aria-live="polite"></div>
         <button type="button" class="region-more" id="region-more" aria-expanded="false" aria-controls="country-list" hidden></button>
         </div>
+        <details class="notice-fold" id="mktFold"><summary id="mktFoldT">모두의 여행 안내</summary>
         <p class="notice-line" id="mktNotice">모두의 여행에는 여행의 모든것에서 숙소를 예약하고 다녀온 여행자의 코스만 올라와요 · 여행자 코스는 여행자가 직접 만들어 올린 일정이에요 · (주)하우스두둥은 내용의 정확성·안전을 보증하지 않아요 · 떠나기 전 운영시간·현지 사정을 꼭 확인하세요. 코스 소개 글 일부는 AI가 정리했어요 · 정확한 내용은 직접 확인해 주세요.</p>
+        </details>
       </section>
 
 
@@ -1154,14 +1167,17 @@ async function loadMarket(){
   try {
     // 🆕 12/18 모드니 4단계: 새 칸 scene_line · best_months(코드창2 38번 초안 = text · jsonb {months,why}) — 칸이 아직 없으면(오류) 종전 칸만으로 한 번 더 → 대문은 그대로 뜸
     const MARKET_COLS = "id, publisher_id, market_title, summary, region, nights, tags, hearts, download_count, is_sample, published_at, proof, art_url, art_approved, fixed_course:pref_snapshot->fixedCourse, first_city:itinerary_snapshot->days->0->>city, vg:pref_snapshot->>variantGroup, v_age:pref_snapshot->variant->>age, v_pace:pref_snapshot->variant->>pace, v_move:pref_snapshot->variant->>move";
-    let { data, error } = await sb.from("market_courses").select(MARKET_COLS + ", scene_line, best_months").eq("status", "published");
+    // 🆕 12/19 모드니(영아 07:30 「도시 이름과 박 수 넣어서」): 날마다의 도시 이름만 가볍게 읽어 도시별 박 수를 셈(일정 전체는 안 내려받음 · 30일까지)
+    const DAY_COLS = Array.from({ length: 30 }, (_, i) => `d${i}:itinerary_snapshot->days->${i}->>city`).join(", ");
+    let { data, error } = await sb.from("market_courses").select(MARKET_COLS + ", scene_line, best_months, " + DAY_COLS).eq("status", "published");
+    if (error) ({ data, error } = await sb.from("market_courses").select(MARKET_COLS + ", scene_line, best_months").eq("status", "published"));
     if (error) ({ data, error } = await sb.from("market_courses").select(MARKET_COLS).eq("status", "published"));
     if (error) throw error;
     courses = collapseVariants(data || []);
     let at = {};
     try { at = await cityCoords(courses.flatMap(routeCities)); } catch(e){ at = {}; }   // 🆕 12/18 모드니: 첫 도시뿐 아니라 동선 도시 전부(카드 선 그림)
     courseRoute = {};
-    for (const c of courses){ const pts = []; for (const n of routeCities(c)){ const r = at[n]; if (!r) continue; const q = [r.lng, r.lat], l = pts[pts.length - 1]; if (!l || l[0] !== q[0] || l[1] !== q[1]) pts.push(q); } courseRoute[c.id] = pts; }
+    for (const c of courses){ const pts = []; for (const n of routeCities(c)){ const r = at[n]; if (!r) continue; const q = [r.lng, r.lat], l = pts[pts.length - 1]; q.n = n; if (!l || l[0] !== q[0] || l[1] !== q[1]) pts.push(q); } courseRoute[c.id] = pts; }
     coursePlace = {};
     for (const c of courses){ const city = firstCity(c), r = at[city]; if (!r) continue;
       const a2 = String(r.country_code || "").toUpperCase(), g = groupOf(a2);
@@ -1267,8 +1283,8 @@ function renderSearch(){
 function renderTrust(){
   // 🆕 12/18 모드니 3단계: 「준비된 코스 N개 · …」 — N = 지금 발행된 코스 수(판은 한 장으로 센 수 · 못 불러오면 줄째 숨김)
   const el = $("#trust-line"); if (!el) return;
+  el.hidden = true; return;   // 🔴 12/19 모드니(영아 07:31 「이동 시간과 영업시간까지 확인한 일정 · 가서 듣는 해설 은 빼자 — 나중에 책임 소재」): 신뢰 한 줄 없앰 · 코스 수는 「모드니 추천 코스 모두 보기 (N개)」 로 옮김
   const n = S.load === "ok" ? marketCourses().length : 0;
-  el.hidden = !n; if (!n) return;
   el.innerHTML = lang === "en" ? `<b>${n}</b> ready-made trips · travel times and opening hours checked · audio guides on the spot` : `준비된 코스 <b>${n}개</b> · 이동 시간과 영업시간까지 확인한 일정 · 가서 듣는 해설`;
 }
 /* 🆕 12/18 모드니 4단계 — 「지금 준비하기 좋은 여행」(지시서_대문_첫화면보강_20261218 6절 · 영아 21:59 · 22:05)
@@ -1312,8 +1328,14 @@ function pickReady(list, n){
   return out;
 }
 /** 동선 선 그림(도시 → 도시 점선 · 도시 하나 = 점 하나) — 지도 호출 ✗ */
+/** 도시별 박 수 — 날마다의 도시(d0…)를 이어 센다: 그 도시에 있은 날 수 · 마지막 날(돌아오는 날)은 뺌 → 합 = 전체 박 수. 값이 없으면 빈 Map */
+function cityNights(c){
+  const out = new Map(), days = []; for (let i = 0; i < 30; i++){ const v = c["d" + i]; if (v == null) break; days.push(String(v).trim()); }
+  days.forEach((v, i) => { if (v && i < days.length - 1) out.set(v, (out.get(v) || 0) + 1); });
+  return out;
+}
 function routeArtSvg(c){
-  const pts = courseRoute[c.id] || [], W = 280, H = 112, padX = 44, padY = 26, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  const pts = courseRoute[c.id] || [], W = 280, H = 112, padX = 62, padY = 30, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12);
   let xy = [[W / 2, H / 2]];
   if (pts.length > 1){
     const lat0 = pts.reduce((s, q) => s + q[1], 0) / pts.length, k = Math.cos(lat0 * Math.PI / 180) || 1, X = pts.map(q => q[0] * k), Y = pts.map(q => -q[1]);
@@ -1323,7 +1345,13 @@ function routeArtSvg(c){
   const P = xy.map(q => q.map(v => v.toFixed(1)).join(",")).join(" "), n = xy.length, dur = n > 1 ? Math.min(.5 + n * .12, 1.1) : .4;
   const land = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W * .4}" ry="${H * .43}" fill="#eef3e4"/><path d="M${W * .14} ${H * .5}Q${W * .5} ${H * .32} ${W * .86} ${H * .5}M${W * .2} ${H * .72}Q${W * .5} ${H * .58} ${W * .8} ${H * .72}M${W * .2} ${H * .28}Q${W * .5} ${H * .16} ${W * .8} ${H * .28}" fill="none" stroke="#dfe8d2" stroke-width="1"/>`;
   const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${W / 2}" cy="${H / 2}" r="7" fill="none" stroke="#286044" stroke-width="1.5"/>`;
-  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 5.5 : 4.5}" fill="#286044" stroke="#fff" stroke-width="2"/>`).join("")}</svg>`;
+  // 도시 이름 + 박 수 딱지(같은 도시는 한 번 · 위/아래는 가운데 줄 기준 · 가장자리는 안쪽으로 맞춤)
+  const nights = cityNights(c), seenName = new Set(), only = !pts.length ? (firstCity(c) || "") : "", unit = lang === "en" ? "n" : "박";
+  const lab = (pts.length ? xy.map((q, i) => ({ q, i, name: pts[i] && pts[i].n })) : [{ q: xy[0], i: 0, name: only }]).filter(o => o.name && !seenName.has(o.name) && seenName.add(o.name)).map(o => {
+    const nn = nights.get(o.name) || (n === 1 ? c.nights : 0), txt = esc(o.name) + (nn ? ` <tspan class="nn">${nn}${unit}</tspan>` : ""), up = n > 1 ? o.q[1] <= H / 2 : false;
+    const anchor = o.q[0] < W * .3 ? "start" : o.q[0] > W * .7 ? "end" : "middle", dx = anchor === "start" ? -6 : anchor === "end" ? 6 : 0;
+    return `<text class="lb" style="--i:${o.i}" x="${(o.q[0] + dx).toFixed(1)}" y="${(o.q[1] + (up ? -10 : 19)).toFixed(1)}" text-anchor="${anchor}">${txt}</text>`; }).join("");
+  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 5.5 : 4.5}" fill="#286044" stroke="#fff" stroke-width="2"/>`).join("")}${lab}</svg>`;
 }
 function readyCardHtml(c, L){
   const n = c.nights, scene = String(c.scene_line || "").trim(), good = monthsLabel(bestMonthsOf(c), L);
@@ -1348,7 +1376,7 @@ function renderReady(){
   if (!(S.season < seasons.length)) S.season = 0;
   const cur = seasons[S.season || 0];
   $("#ready-h").textContent = L === "en" ? "Good trips to start planning now" : "지금 준비하기 좋은 여행";
-  $("#ready-all").textContent = L === "en" ? "See all Modni picks" : "모드니 추천 모두 보기";
+  { const cnt = marketCourses().length; $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
   $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}">${esc(sn.label)}</button>`).join("");
   // 지구본에서 지역을 열어 오른쪽 칸이 길어지면 한 줄 더(세 장 → 여섯 장 · 영아 20:46)
   $("#ready-cards").innerHTML = pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3).map(x => readyCardHtml(x.c, L)).join(""); armReadyCards();
@@ -1506,14 +1534,14 @@ function enterCity(countryKey){
 function exitCity(){ if (!S.city) return; applyGlobeEvent({ type: "back" }); draw(); renderDiscovery(); }
 /* 🆕 12/18 모드니 2단계 ⑤(영아 21:06~21:52 「좋아 가자」 · 견본 07_지구본_건축물_움직임.gif): 모두의 지구본 = 대륙마다 상징 건축물 선 그림 + 여행 건수(많은 대륙은 조금 큼)
    나라·도시 단계(내 여행 집·나무)는 그대로 · 그림 = 직접 그린 선(48×56 · 발치 y52) · 대륙 열쇠 = GLOBE_REGIONS id */
-const LANDMARKS = {
-  eu: '<path d="M24 3v6M21.5 9h5M21.5 9C21 25 17 40 9 52M26.5 9C27 25 31 40 39 52M19 21h10M16 33h16M15.5 52c1-9 16-9 17 0"/>',
-  ea: '<path d="M4 10q20 6 40 0M8 17h32M10 26h28M15 17v35M33 17v35M24 17v9"/>',
-  sea: '<path d="M24 3v10M24 13c-5 7-8 15-9 24h18c-1-9-4-17-9-24zM20.5 22h7M12 37h24v7H12zM8 44h32v8H8z"/>',
-  sa: '<path d="M24 3v5M24 8c-9 5-10 15-7 20h14c3-5 2-15-7-20zM11 28h26v24H11zM20 52V41c0-5 8-5 8 0v11M5 19v33M43 19v33M3 19h4M41 19h4"/>',
-  mea: '<path d="M4 50 22 12l18 38zM22 12l7 38M33 50l7-15 6 15M2 50h45"/>',
-  oc: '<path d="M6 50c1-15 7-25 16-30 1 10-1 21-3 30M17 50c2-13 7-22 15-27 1 10 0 19-2 27M29 50c1-9 5-15 11-19 1 7 1 13 0 19M3 50h42"/>',
-  am: '<path d="M32 3c-2 2-2 4 0 6 2-2 2-4 0-6zM32 9l-3 9M24 13.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM20.5 13 19 9.5M24 12V8M27.5 13 29 9.5M20 22h8l3 18H17zM20 25l-4 6M15 40h18v6H15zM12 46h24v6H12z"/>',
+const LANDMARKS = {   // 🔴 12/19 모드니(영아 07:29~07:31 「선 그림 말고 더 섬세하게 · 입체로 · 실사에 가깝게」): 선 그림 → 입체 그림(96×112 · 빛은 왼쪽 위 · 색·그늘은 #lm-defs 에 한 번만)
+  eu: '<ellipse cx="48" cy="104" rx="34" ry="5" fill="url(#lg-sh)"/><path d="M16 103C26 86 36 70 41 52h14c5 18 15 34 25 51H69c-6-11-13-18-21-18s-15 7-21 18z" fill="url(#lg-ir)"/><path d="M16 103C26 86 36 70 41 52h14c5 18 15 34 25 51H69c-6-11-13-18-21-18s-15 7-21 18z" fill="url(#lg-lat)"/><path d="M27 103c6-11 13-18 21-18s15 7 21 18" fill="none" stroke="#46342a" stroke-width="1.6"/><rect x="29" y="71" width="38" height="4.5" rx=".8" fill="url(#lg-ird)"/><rect x="28" y="69" width="40" height="2.2" fill="#d2ad85"/><rect x="38" y="50" width="20" height="3.6" rx=".8" fill="url(#lg-ird)"/><rect x="37" y="48.4" width="22" height="1.8" fill="#d2ad85"/><path d="M42 48.4C45 36 47 22 47.4 12h1.2C49 22 51 36 54 48.4z" fill="url(#lg-ir)"/><path d="M42 48.4C45 36 47 22 47.4 12h1.2C49 22 51 36 54 48.4z" fill="url(#lg-lat)"/><rect x="45.4" y="10" width="5.2" height="2.6" rx=".5" fill="url(#lg-ird)"/><rect x="46.6" y="6" width="2.8" height="4" fill="#93704f"/><path d="M48 1v5" stroke="#5d4532" stroke-width="1" stroke-linecap="round"/><path d="M43 48C45.6 36 47.3 23 47.7 12.5" fill="none" stroke="#ecd0ac" stroke-width=".7" opacity=".85"/>',
+  ea: '<ellipse cx="48" cy="104" rx="40" ry="5" fill="url(#lg-sh)"/><path d="M22 103 26.5 34h7L32 103z" fill="url(#lg-vr)"/><path d="M74 103 69.5 34h-7L64 103z" fill="url(#lg-vr)"/><rect x="19" y="98" width="16" height="6" rx="1" fill="#2a2521"/><rect x="61" y="98" width="16" height="6" rx="1" fill="#2a2521"/><rect x="17" y="45" width="62" height="6.4" rx="1" fill="url(#lg-vr)"/><rect x="44.5" y="32" width="7" height="14" fill="#a5341f"/><rect x="44.5" y="33" width="7" height="2" fill="#e8c36a"/><path d="M6 21q42 9 84 0l-3 8q-39 7-78 0z" fill="url(#lg-vr)"/><path d="M3 15q45 10 90 0l-3 7q-42 8-84 0z" fill="url(#lg-bk)"/><path d="M4 16q44 9.5 88 0" fill="none" stroke="#7b7268" stroke-width=".8"/><path d="M27.5 36 25 100" stroke="#f79a80" stroke-width="1" opacity=".75"/><path d="M63.5 36 65 100" stroke="#f79a80" stroke-width=".8" opacity=".5"/>',
+  sea: '<ellipse cx="48" cy="104" rx="36" ry="5" fill="url(#lg-sh)"/><path d="M12 103h72l-4-9H16z" fill="url(#lg-whd)"/><path d="M16 94h64l-5-10H21z" fill="url(#lg-wh)"/><path d="M21 84h54l-6-11H27z" fill="url(#lg-whd)"/><path d="M27 73h42l-5-12H32z" fill="url(#lg-wh)"/><path d="M32 61h32c-2-12-6-22-9-30H41c-3 8-7 18-9 30z" fill="url(#lg-wh)"/><path d="M41 31h14l-3-11h-8z" fill="url(#lg-gd)"/><path d="M44 20h8l-2.4-9h-3.2z" fill="url(#lg-gd)"/><path d="M48 2v9" stroke="#b98a2e" stroke-width="1.6" stroke-linecap="round"/><circle cx="48" cy="5" r="1.6" fill="#f6d98a"/><path d="M21 84h54M27 73h42M32 61h32M16 94h64" stroke="#e0b24c" stroke-width="1.3"/><path d="M36 58c1-9 4-17 7-25M48 60V32M60 58c-1-9-4-17-7-25" fill="none" stroke="#bdb5a5" stroke-width=".6"/><path d="M44 103v-7c0-5 8-5 8 0v7z" fill="#6b5a44"/><path d="M8 103l4-8v8zM88 103l-4-8v8z" fill="#c9c2b4"/>',
+  sa: '<ellipse cx="48" cy="104" rx="42" ry="5" fill="url(#lg-sh)"/><rect x="8" y="97" width="80" height="7" rx="1" fill="url(#lg-whd)"/><rect x="11" y="42" width="5" height="56" fill="url(#lg-wh)"/><rect x="80" y="42" width="5" height="56" fill="url(#lg-wh)"/><path d="M10 42h7l-3.5-8zM79 42h7l-3.5-8z" fill="url(#lg-wh)"/><path d="M10 62h7M10 80h7M79 62h7M79 80h7" stroke="#bdb5a5" stroke-width="1"/><rect x="23" y="58" width="50" height="40" fill="url(#lg-wh)"/><path d="M23 58h50v40h-9V58z" fill="#000" opacity=".06"/><path d="M41 98V74c0-9 14-9 14 0v24z" fill="#8b8172"/><path d="M43 98V75c0-7 10-7 10 0v23z" fill="#5f574b"/><path d="M27 92V78c0-5 8-5 8 0v14zM61 92V78c0-5 8-5 8 0v14z" fill="#b3aa9b"/><path d="M27 72v-6c0-4 8-4 8 0v6zM61 72v-6c0-4 8-4 8 0v6z" fill="#c4bcad"/><path d="M34 58c-5-9-3-22 14-32 17 10 19 23 14 32z" fill="url(#lg-wh)"/><path d="M48 26c13 9 15 21 11 32h3c5-9 3-22-14-32z" fill="#000" opacity=".08"/><path d="M48 14v12" stroke="#c9a14a" stroke-width="1.6" stroke-linecap="round"/><circle cx="48" cy="17" r="1.8" fill="#e0b24c"/><path d="M24 58c-2-4-1-8 4-11 5 3 6 7 4 11zM64 58c-2-4-1-8 4-11 5 3 6 7 4 11z" fill="url(#lg-wh)"/><path d="M23 58h50" stroke="#bdb5a5" stroke-width="1"/>',
+  mea: '<ellipse cx="48" cy="104" rx="46" ry="5" fill="url(#lg-sh)"/><path d="M62 44 92 102H62z" fill="url(#lg-sd)"/><path d="M62 44 46 102h16z" fill="url(#lg-sl)"/><path d="M36 22 4 102h44z" fill="url(#lg-sl)"/><path d="M36 22l12 80h26z" fill="url(#lg-sd)"/><path d="M36 22 4 102h44z" fill="url(#lg-br)"/><path d="M36 22l12 80h26z" fill="url(#lg-br)"/><path d="M36 22l-3.4 8.5h6.2z" fill="#fbf1d6"/><path d="M36 22 5 101" stroke="#fff6dc" stroke-width=".8" opacity=".8"/>',
+  oc: '<ellipse cx="48" cy="104" rx="46" ry="5" fill="url(#lg-sh)"/><path d="M4 103h88l-5-11H9z" fill="url(#lg-st)"/><path d="M9 92h78v3H9z" fill="#8f816a" opacity=".5"/><path d="M12 92c1-26 9-44 24-54 3 18 0 37-5 54z" fill="url(#lg-wh)"/><path d="M36 38c3 18 0 37-5 54h-6c6-16 10-34 11-54z" fill="#000" opacity=".1"/><path d="M30 92c3-23 10-38 23-46 2 16 0 32-4 46z" fill="url(#lg-wh)"/><path d="M53 46c2 16 0 32-4 46h-5c5-14 8-29 9-46z" fill="#000" opacity=".1"/><path d="M48 92c2-17 8-28 18-34 2 12 1 23-2 34z" fill="url(#lg-wh)"/><path d="M66 58c2 12 1 23-2 34h-4c4-11 6-22 6-34z" fill="#000" opacity=".1"/><path d="M63 92c1-11 5-18 12-22 2 8 1 15-1 22z" fill="url(#lg-wh)"/><path d="M75 70c2 8 1 15-1 22h-3c3-7 4-14 4-22z" fill="#000" opacity=".1"/><path d="M14 90c1-24 8-41 21-50M32 90c3-21 9-35 20-42M50 90c2-15 7-25 15-30" fill="none" stroke="#fff" stroke-width=".9"/>',
+  am: '<ellipse cx="48" cy="104" rx="30" ry="5" fill="url(#lg-sh)"/><path d="M28 104h40l-3-10H31z" fill="url(#lg-st)"/><path d="M33 94h30l-2.5-26h-25z" fill="url(#lg-st)"/><path d="M52 68h8.500l2.5 26h-7z" fill="#000" opacity=".1"/><path d="M35 78h26M34.300 86h27.400" stroke="#8f816a" stroke-width=".8" opacity=".6"/><path d="M40 68c-1-14 0-24 3-32h10c3 8 5 18 4 32z" fill="url(#lg-cu)"/><path d="M42 66c1-9 2-17 5-25M47 67c0-9 1-17 3-25M53 66c0-8 0-15-1-23" fill="none" stroke="#3f7a68" stroke-width=".7" opacity=".7"/><path d="M53 38c5 3 8 9 8 18l-5 1z" fill="#5e9f8b"/><rect x="55" y="46" width="7" height="9" rx="1" fill="#8cc6b1" transform="rotate(12 58 50)"/><circle cx="47.500" cy="31" r="5" fill="url(#lg-cu)"/><path d="M41.500 28.500 37 24M44 26l-2-6M47.500 25.500V19M51 26l2-6M53.500 28.500 58 24" stroke="#78b8a0" stroke-width="1.3" stroke-linecap="round"/><path d="M42.500 38 37 22l3-1 6 15z" fill="url(#lg-cu)"/><path d="M34.500 21h7l-1-4h-5z" fill="#6aa893"/><path d="M38 17c-3-4-1-8 0-11 2 3 4 7 0 11z" fill="#f2b84b"/><path d="M38 16c-1.200-2-.600-4 0-5.500 1 1.500 1.600 3.500 0 5.500z" fill="#fde9a8"/>',
 };
 /* ⑥ 얌전한 움직임(영아 21:07 · 지시서 5절 규칙: 한 화면에 움직이는 것 하나 · 반복 깜빡임 ✗ · 「움직임 줄이기」 = 멈춘 그림 · 지도 호출 ✗)
    차례 = 건축물이 처음 한 번 하나씩 솟고 숫자가 0 에서 올라감 → 그 뒤 지구본이 아주 천천히 혼자 돎(「전체」 일 때만 · 손 대면 멈추고 직접 돌림 · 올려 둔 동안·안 보일 때 쉼) */
@@ -1533,11 +1561,11 @@ function lmTick(){
 }
 function landmarkPinHtml(p, i){
   const small = GW < 380, named = !small && lang !== "en";   // 좁은 지구본·영문(이름이 김) = 딱지에 건수만(이름은 아래 지역 칸에 · 읽어 주는 말엔 그대로) → 딱지끼리 안 겹치게
-  const w = Math.round((p.size >= 44 ? 54 : p.size >= 36 ? 46 : 38) * (small ? .82 : 1)), h = Math.round(w * 56 / 48), [rise, cnt] = lmPhase(i);
+  const w = Math.round((p.size >= 44 ? 66 : p.size >= 36 ? 58 : 50) * (small ? .8 : 1)), h = Math.round(w * 56 / 48), [rise, cnt] = lmPhase(i);
   const pad = named ? 56 : 26, x = Math.max(pad, Math.min(GW - pad, p.x)), y = Math.max(p.y, (h + 28) * .72 + 4);   // 칸 밖으로 안 잘리게
   const art = rise < 1 ? ` style="opacity:${rise.toFixed(3)};transform:translateY(${((1 - rise) * 16).toFixed(1)}px) scale(${(.55 + .45 * rise).toFixed(3)})"` : "";
   const lab = rise < 1 ? ` style="opacity:${rise.toFixed(3)}"` : "";
-  return `<button type="button" class="pin4 lm${p.selected ? " selected" : ""}${S.goodRegions && S.goodRegions.has(p.key) ? " good" : ""}" data-pin-region="${p.key}" style="left:${x}px;top:${y}px" aria-label="${esc(p.label)} ${p.count}${lang === "en" ? " trips" : "개 여행 보기"}"><svg class="lm-art" viewBox="0 0 48 56" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="${(2.1 * 48 / w).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${art}>${LANDMARKS[p.key]}</svg><span class="pin-label" aria-hidden="true"${lab}>${named ? esc(p.label) + " " : ""}<b>${Math.round(p.count * cnt)}</b></span></button>`;
+  return `<button type="button" class="pin4 lm${p.selected ? " selected" : ""}${S.goodRegions && S.goodRegions.has(p.key) ? " good" : ""}" data-pin-region="${p.key}" style="left:${x}px;top:${y}px" aria-label="${esc(p.label)} ${p.count}${lang === "en" ? " trips" : "개 여행 보기"}"><svg class="lm-art" viewBox="0 0 96 112" width="${w}" height="${h}" aria-hidden="true"${art}>${LANDMARKS[p.key]}</svg><span class="pin-label" aria-hidden="true"${lab}>${named ? esc(p.label) + " " : ""}<b>${Math.round(p.count * cnt)}</b></span></button>`;
 }
 function spinOk(){ return !reduceMotion && lmIntroDone && !lmIntro && !spin.touched && !spin.hover && spin.seen && !document.hidden && !S.city && S.region === "all" && S.zoom === 1 && !!LAND; }
 function spinTick(now){
@@ -2080,6 +2108,10 @@ const EN_TEXTS = [
 [
 "#market-more",
 "See all picks →"
+],
+[
+"#mktFoldT",
+"About Everyone's trips"
 ],
 [
 "#mktNotice",
