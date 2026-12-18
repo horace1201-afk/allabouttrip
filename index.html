@@ -574,6 +574,31 @@ img{max-width:100%}
  #home4 .course-art{width:52px;height:52px}
 }
 @media(max-width:360px){#home4 .explorer h2{font-size:18px}#home4 .explorer h2:lang(en){font-size:16px}#home4 .hero-head{gap:14px}#home4 .hero-head .eyebrow{font-size:25px}}
+
+/* 🆕 12/18 모드니 대문 얼굴 1단계(영아 20:35~20:49 · 지시서_대문_첫화면보강_20261218): 큰 제목 + 설명 한 줄 · 입력 칸 오른쪽에 마이크·시작하기 · 예시 한 줄 */
+#home4 .intro .h-title{margin:0;font-size:38px;line-height:1.35;font-weight:700;letter-spacing:-1px;color:var(--green)}
+#home4 .hero-sub{margin:8px 0 0;font-size:17px;line-height:1.6;color:var(--sub);word-break:keep-all}
+#home4 .search4{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;margin-top:22px}
+#home4 .search4 .search-row{grid-column:1}
+#home4 .search4 .search-row textarea{height:56px;min-height:56px;padding:2px 44px 2px 0;resize:none}
+#home4 .search4 .search-actions{grid-column:2;flex-direction:row-reverse;flex-wrap:nowrap;margin:0;padding:0;border-top:0}
+#home4 .search4 .search-actions .go4{min-height:52px;padding:0 20px;font-size:16px;font-weight:700;border-radius:12px}
+#home4 .search4 .search-actions .voice-btn{width:52px;height:52px;border-radius:12px}
+#home4 .search4 .voice-status{grid-column:1 / -1}
+#home4 .try-line{margin:10px 2px 0;font-size:14px;line-height:1.7;color:var(--sub);word-break:keep-all}
+#home4 .try-line b{color:var(--green);font-weight:700;margin-right:4px}
+@media(max-width:1450px){#home4 .intro .h-title{margin-top:0;font-size:34px}}
+@media(max-height:750px) and (min-width:741px){#home4 .intro .h-title{margin-top:0}}
+@media(max-width:740px){
+ #home4 .intro > .h-title{margin-top:0;font-size:28px}
+ #home4 .hero-sub{font-size:15px}
+ #home4 .search4{grid-template-columns:minmax(0,1fr)}
+ #home4 .search4 .search-actions{grid-column:1;flex-direction:row;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+ #home4 .search4 .search-actions .go4{flex:1}
+}
+@container home4 (max-width:620px){
+  #home4 .intro > .hero-sub{display:none}
+}
 </style>
 </head>
 <body>
@@ -603,14 +628,14 @@ img{max-width:100%}
     <div id="home4"><div class="page">
       <div class="hero4" id="hero4">
         <section class="intro" aria-labelledby="h-title">
-          <!-- 🆕 10/12 창6(모드니 08:26 · 목업 v12 · 영아 08:23): 첫 줄 = 「계획은 크게 / 여행은 가볍게」 두 줄(초록) + 오른쪽 끝 기기 그림(높이 = 두 줄) -->
-          <div class="hero-head"><p class="eyebrow" id="eyebrow">계획은 크게<br>여행은 가볍게</p><img class="hero-art" src="assets/home/hero_devices.png" alt="" aria-hidden="true" width="640" height="409"></div>
+          <!-- 🔴 12/18 모드니(영아 20:49 확정 · 지시서_대문_첫화면보강_20261218 1절 10): 큰 구호 「계획은 크게 / 여행은 가볍게」 + 기기 그림 뺌 → 「어디로 떠나고 싶어요?」 가 큰 제목 + 설명 한 줄 -->
           <h1 class="h-title" id="h-title">어디로 떠나고 싶어요?</h1>
+          <p class="hero-sub" id="hero-sub">말 한마디면 일정·숙소·이동 시간까지 짜 드려요.</p>
           <div class="mobile-chat"><span class="face-shell chat-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><div class="chat-bubble"><strong id="chat-q">어디로 떠나고 싶어요?</strong><span id="chat-sub">도시만 적어도 괜찮아요. 원하는 여행을 함께 찾아봐요.</span></div></div>
           <form class="search4" id="search-form" role="search" aria-labelledby="q-label">
             <label class="input-label sr" for="q" id="q-label">모드니와 여행 만들기</label>   <!-- 🆕 10/12 창6 ③: 화면 문구 ✗ · 화면 읽기용만 -->
             <div class="search-row">
-              <textarea id="q" name="q" rows="2" autocomplete="off" enterkeyhint="go" placeholder="5월에 친구 네명이랑 남프랑스 렌터카여행"></textarea>
+              <textarea id="q" name="q" rows="2" autocomplete="off" enterkeyhint="go" placeholder="5월에 친구 넷이서 남프랑스를 7박 렌터카로 돌고 싶어요"></textarea>
               <button type="button" class="icon-btn" id="q-clear" aria-label="입력 지우기" hidden>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
@@ -623,7 +648,8 @@ img{max-width:100%}
             </div>
             <div class="voice-status" id="q-voice-status" role="status" aria-live="polite" aria-atomic="true"></div>
           </form>
-          <!-- 🆕 10/11 창3(영아 20:03~20:08 ① · 목업 v8): 입력 칸 아래 예시 칩 2개 삭제 — 예시 글은 placeholder 한 줄 -->
+          <!-- 🆕 12/18 모드니(영아 20:37·20:38): 「이렇게 써 보세요」 + 예시 둘 한 줄 — 글씨만(누르는 단추 ✗) · 언제·누구와·어디로·며칠·다니는 법을 한 문장에 담는 본 -->
+          <p class="try-line" id="try-line"><b>이렇게 써 보세요</b> 「3월에 부모님과 스위스 9박, 기차로 다니고 싶어요」 · 「2월에 아이 둘과 오사카 3박, 맛집 위주로요」</p>
           <!-- 🆕 v4.1 A: 다가오는 여행 = 입력·예시 아래 카드 하나(손님·여행 없음 = 숨김 · 실제 여행 조회·열기 길) -->
           <div id="answer-slot"></div>
           <section class="resume4" id="up-card" aria-label="다가오는 여행" hidden><div class="resume-copy"><small><span id="up-k">다가오는 여행</span><span class="dd" id="up-dday"></span></small><strong id="up-title"></strong><p id="up-sub"></p></div><a class="up-open" id="up-open" href="#" aria-label="다가오는 여행 일정 열기">열기 →</a></section>
@@ -1743,8 +1769,12 @@ const EN_TEXTS = [
 "Contact email ↗"
 ],
 [
-"#eyebrow",
-"Plan big<br>travel light"
+"#hero-sub",
+"One sentence is enough — route, stays and travel times, planned for you."
+],
+[
+"#try-line",
+"<b>Try writing like this</b> “Switzerland with my parents in March, 9 nights by train” · “Osaka with two kids in February, 3 nights, food first”"
 ],
 [
 "#chat-q",
@@ -1858,7 +1888,7 @@ function toggleLang(){
   const dwEn = ["New trip<span class=\"chev\">›</span>", "My Trips<span class=\"chev\">›</span>", "<span>Find trips<small>take a course</small></span><span class=\"chev\">›</span>", "<span>Hotel Booking<small>member rates</small></span><span class=\"chev\">›</span>", "Get the App<span class=\"chev\">›</span>", "Customer Support<span class=\"chev\">›</span>", "Company · Partners<span class=\"chev\">⌄</span>", "<span>한국어<small>KOR/ENG</small></span><span class=\"chev\">›</span>", "Admin<span class=\"chev\">›</span>", "<span>Flights<small>pilot</small></span><span class=\"chev\">›</span>"];
   $$("#drawer .dw-item").forEach((b, i) => { b.innerHTML = (lang === "en" ? dwEn[i] : dwKo[i]) ?? b.innerHTML; });
   if (!currentUser) $("#login-btn").textContent = (lang === "en") ? "Sign in" : "로그인";
-  $("#q").placeholder = lang === "en" ? "e.g. Next May, four friends, a free road trip by rental car in Southern France" : "내년 5월에 친구들과 총 네명이서 남프랑스 렌터카 자유롭게";
+  $("#q").placeholder = lang === "en" ? "e.g. In May, four friends, 7 nights around Southern France by rental car" : "5월에 친구 넷이서 남프랑스를 7박 렌터카로 돌고 싶어요";
   renderDiscovery();
   applyStoreLinks(lang);
 }
