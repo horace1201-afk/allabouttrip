@@ -1222,7 +1222,7 @@ function renderTrust(){
 }
 /* 🆕 12/18 모드니 4단계 — 「지금 준비하기 좋은 여행」(지시서_대문_첫화면보강_20261218 6절 · 영아 21:59 · 22:05)
    기간 = 다음 달 ~ 다섯 달 뒤 출발 · 보이는 말 = 계절 두 칸(「이번 겨울 · 1~2월」「다가오는 봄 · 3~5월」 · 한국에서 떠나는 때 기준) · 재료 = 코스마다 좋은 달(best_months.months)
-   순서(달로 거르지 않고 순서만): 가까운 곳(동아시아·동남아 대륙 묶음)은 다음 달부터 · 먼 곳은 석 달 뒤부터 좋은 코스가 앞 → 대륙이 안 겹치게 → 날마다 조금씩 바뀜
+   순서(달로 거르지 않고 순서만): 가까운 곳(동아시아·동남아 대륙 묶음 + 5박 미만)은 다음 달부터 · 먼 곳은 석 달 뒤부터 좋은 코스가 앞 → 대륙이 안 겹치게 → 날마다 조금씩 바뀜
    카드 = 동선 선 그림(+ 승인된 코스 그림) + 제목 + 장면 한 줄 + 「몇 박 며칠 · 좋은 달」 · 재료가 빈 코스는 조용히 빠짐 · 세 장이 안 되면 구획째 숨김 */
 const READY_SEASONS = { ko: ["겨울", "봄", "여름", "가을"], en: ["winter", "spring", "summer", "fall"] };
 const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1250,8 +1250,8 @@ const dayHash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i
 function readyCourses(season){
   const day = todayStr(), want = new Map(season.months.map(x => [x.m, x.off]));
   return marketCourses().map(c => { const hit = bestMonthsOf(c).filter(m => want.has(m)); if (!hit.length) return null;
-    const p = coursePlace[c.id], region = p ? REGION_OF_GROUP[p.g] || null : null, lead = NEAR_REGIONS.has(region) ? 1 : 3;
-    return { c, region, fit: hit.some(m => want.get(m) >= lead) ? 1 : 0, h: dayHash(c.id + day) }; }).filter(Boolean).sort((a, b) => b.fit - a.fit || a.h - b.h);
+    const p = coursePlace[c.id], region = p ? REGION_OF_GROUP[p.g] || null : null, lead = NEAR_REGIONS.has(region) && !(c.nights >= 5) ? 1 : 3;   // 가까운 곳 = 가까운 대륙 묶음이면서 짧은 여행(5박 미만) · 그 밖(먼 대륙 · 긴 여행) = 석 달 뒤부터(총괄창 12/19 06:50 「박 수 + 대륙 묶음」)
+    return { c, region, fit: hit.some(m => want.get(m) >= lead) ? 1 : 0, sc: String(c.scene_line || "").trim() ? 1 : 0, h: dayHash(c.id + day) }; }).filter(Boolean).sort((a, b) => b.fit - a.fit || b.sc - a.sc || a.h - b.h);   // 장면 한 줄이 있는 코스 먼저(값이 다 찰 때까지 카드가 비어 보이지 않게 · 총괄창 12/19 06:45)
 }
 function pickReady(list, n){
   const out = [], seen = new Set();
