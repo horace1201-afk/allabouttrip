@@ -720,6 +720,41 @@ img{max-width:100%}
 /* 🆕 12/19 모드니 — 목업 05_대문_웹 맞춤(영아 06:54 「똑같이」): ① 카드 그림 안 잘리게 ② 아래 구획 = 「여행 중에도 모드니가 함께해요」 흰 카드(이름 + 한 줄 + 예시) */
 /* 🔴 12/19 모드니(영아 07:27): 카드 = 동선 지도만 · 선 그리기 움직임 */
 #home4 .rc-art,#home4 .rc-art.two{grid-template-columns:1fr}
+/* 🔴 12/19 모드니(영아 07:36): 「여행 중에도 모드니가 함께해요」 여섯 칸(목업 05) · 로그인 전 my 월드는 공유코드 줄만 */
+#home4 .mf-cards{display:flex;flex-wrap:wrap;gap:16px}
+#home4 .mf-card{flex:1 1 calc(33.333% - 11px);min-width:min(280px,100%);display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#home4 .mf-card.mf-wide{flex-basis:100%}
+#home4 .mf-card h3,#home4 .mf-settle strong{display:block;margin:0;font-size:17px;line-height:26px;font-weight:700;letter-spacing:-.3px}
+#home4 .mf-card p,#home4 .mf-settle summary span span{display:block;margin:2px 0 0;font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .mf-ex{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid #dde6df;border-radius:12px;background:var(--soft);font-size:15px;line-height:24px;text-align:left;color:var(--ink)}
+#home4 .mf-ex span{font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .mf-btn{display:inline-flex;align-items:center;gap:8px;align-self:stretch;min-height:44px;padding:0 16px;border:1px solid var(--green-line-soft,#9fb5a7);border-radius:999px;background:var(--panel);font-size:14px;font-weight:500;font-style:normal;color:var(--green);cursor:pointer;transition:background-color .25s}
+#home4 .mf-btn:hover{background:var(--soft)}
+#home4 .mf-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+#home4 .mf-btn[hidden]{display:none}
+#home4 .mf-diary{cursor:zoom-in;font-family:inherit}
+#home4 .mf-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#home4 .mf-thumbs i{height:64px;border-radius:8px;background:#e9efdf url(assets/home/diary-barcelona-concept.jpg) no-repeat;background-size:330%}
+#home4 .mf-settle summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:0;padding:0;color:var(--ink);list-style:none}
+#home4 .mf-settle summary::-webkit-details-marker{display:none}
+#home4 .mf-settle summary .mf-btn{align-self:center;background:var(--soft)}
+#home4 .mf-settle[open] .when-closed,#home4 .mf-settle:not([open]) .when-open{display:none}
+#home4 .mf-note{margin:12px 0 8px!important}
+#home4 .mf-table{overflow-x:auto;border:1px solid #dde6df;border-radius:12px}
+#home4 .mf-table table{width:100%;min-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#home4 .mf-table th,#home4 .mf-table td{padding:9px 10px;border-bottom:1px solid var(--subtle);font-size:14px;line-height:22px;text-align:right;white-space:nowrap;font-weight:400}
+#home4 .mf-table thead th{padding:8px 10px;background:var(--soft);border-bottom-color:#dde6df;font-size:12px;font-weight:500;color:var(--sub)}
+#home4 .mf-table th:first-child,#home4 .mf-table td:nth-child(2),#home4 .mf-table thead th:nth-child(2){text-align:left}
+#home4 .mf-table tbody th{font-weight:700}
+#home4 .mf-table tr.sum th,#home4 .mf-table tr.sum td{border-bottom:0;font-weight:700}
+#home4 .mf-who{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0!important;color:var(--ink)!important}
+#home4 .mf-who span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px}
+@media (min-width:621px){ #home4.guest .page > .my-world{margin-top:20px;padding-top:0;border-top:0} #home4.guest .page > .my-world > :not(.share-row){display:none} }
+.brand .word-modni{color:var(--orange);font-weight:700}
+@media (max-width:359px){.brand .word-modni{display:none}}
+#home4 .hero-sub{display:flex;align-items:center;gap:8px}
+#home4 .hero-sub .hero-face{--face-size:26px}
+#home4 .hero-sub b{color:var(--orange);font-weight:700}
 #home4 .notice-fold{margin-top:10px}
 #home4 .notice-fold > summary{display:inline-flex;min-height:32px;padding:6px 0;font-size:12px;color:var(--sub);list-style:none}
 #home4 .notice-fold > summary::-webkit-details-marker{display:none}
@@ -765,7 +800,7 @@ img{max-width:100%}
       <button type="button" class="icon-btn" id="menu-btn" aria-label="메뉴 열기" aria-haspopup="dialog">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="brand" href="#top" aria-label="모드니 대문 맨 위로"><span class="face-shell brand-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span class="word">여행의 모든것</span></a>
+      <a class="brand" href="#top" aria-label="모드니 대문 맨 위로"><span class="face-shell brand-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span class="word">여행의 모든것<span class="word-modni"> – 모드니</span></span></a>
       <nav class="nav" aria-label="주 메뉴">
         <a id="nav-market" href="https://plan.allabouttrip.app/market">여행 찾기</a>
         <a id="nav-trips" href="#">내 여행</a>
@@ -789,7 +824,7 @@ img{max-width:100%}
         <section class="intro" aria-labelledby="h-title">
           <!-- 🔴 12/18 모드니(영아 20:49 확정 · 지시서_대문_첫화면보강_20261218 1절 10): 큰 구호 「계획은 크게 / 여행은 가볍게」 + 기기 그림 뺌 → 「어디로 떠나고 싶어요?」 가 큰 제목 + 설명 한 줄 -->
           <h1 class="h-title" id="h-title">어디로 떠나고 싶어요?</h1>
-          <p class="hero-sub" id="hero-sub">말 한마디면 일정·숙소·이동 시간까지 짜 드려요.</p>
+          <p class="hero-sub" id="hero-sub"><span class="face-shell hero-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span>말 한마디면 <b>모드니</b>가 일정·숙소·이동 시간까지 짜 드려요.</span></p>
           <div class="mobile-chat"><span class="face-shell chat-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><div class="chat-bubble"><strong id="chat-q">어디로 떠나고 싶어요?</strong><span id="chat-sub">도시만 적어도 괜찮아요. 원하는 여행을 함께 찾아봐요.</span></div></div>
           <form class="search4" id="search-form" role="search" aria-labelledby="q-label">
             <label class="input-label sr" for="q" id="q-label">모드니와 여행 만들기</label>   <!-- 🆕 10/12 창6 ③: 화면 문구 ✗ · 화면 읽기용만 -->
@@ -877,8 +912,21 @@ img{max-width:100%}
           <!-- 호텔 예약 진입(CLAUDE.md 무접촉 · 버튼 제거 금지 — 옛 호텔 섹션 .btn-go 자리) · 같은 고지창(openHotelSite) -->
           <a class="more btn-go" id="hotelCta" href="#" onclick="return openHotelSite(event)">호텔 예약 · 회원 특가 ›</a>
         </div>
-        <p class="feat-sub" id="feat-sub">계획만 짜고 끝나지 않아요. 가서 쓰는 기능을 미리 살펴보세요.</p>
-        <div class="feature-grid">
+        <p class="feat-sub" id="feat-sub">계획만 짜고 끝나지 않아요. 가서 쓰는 기능을 직접 눌러 보세요.</p>
+        <!-- 🔴 12/19 모드니(영아 07:36 「옛날 것이 왜 들어가 있어 · 통역·메뉴판까지 다 넣기로 했잖아」 · 목업 05 · 지시서_대문_첫화면보강 1절 9): 여섯 칸 = 여행 가이드 · 찍어서 도슨트 · 메뉴판 읽기 · 통역 · 일기와 추억영상 · 비용과 정산(넓은 한 줄) · 소리는 누를 때만 · 한 번에 하나 -->
+        <div class="mf-cards" id="mf-cards">
+          <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><div class="mf-ex"><span id="mf-guide-s">구엘공원 · 바르셀로나</span><b id="mf-guide-b">안 팔린 주택지가 모두의 공원이 된 곳</b></div><button type="button" class="mf-btn" data-sound="guide"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-guide-t">해설 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진</span><b id="mf-docent-b">모나리자 — 웃는 얼굴 앞의 유리</b></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><div class="mf-ex"><span id="mf-menu-s">Bacalhau à Brás</span><b id="mf-menu-b">대구살 감자 볶음</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><div class="mf-ex"><span id="mf-talk-s">「이 근처 약국이 어디예요?」</span><b id="mf-talk-b">この近くに薬局はありますか？</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">일본어로 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 화면 시안 크게 보기"><span class="mf-thumbs"><i style="background-position:50% 36%"></i><i style="background-position:12% 71%"></i><i style="background-position:88% 71%"></i></span><span id="mf-diary-s">DAY 2 · 바르셀로나 — 타일 벤치에 잠시 앉아, 바르셀로나를 내려다봤다</span></button></article>
+          <article class="mf-card mf-wide"><details class="mf-settle" open><summary><span><strong id="mf-cost-h">비용과 정산</strong><span id="mf-cost-p">예약 금액과 영수증이 모여서, 여행이 끝나면 누가 누구에게 얼마인지까지</span></span><i class="mf-btn" aria-hidden="true"><span class="when-closed" id="mf-cost-o">정산서 보기 ▾</span><span class="when-open" id="mf-cost-c">정산서 접기 ▴</span></i></summary>
+            <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나</p>
+            <div class="mf-table"><table><thead><tr><th scope="col">항목</th><th scope="col">결제한 사람</th><th scope="col">금액</th><th scope="col">나</th><th scope="col">영숙</th><th scope="col">영자</th><th scope="col">옥순</th></tr></thead><tbody><tr><th scope="row">항공</th><td>나</td><td><b>4,800,000</b></td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td></tr><tr><th scope="row">호텔</th><td>영숙</td><td><b>2,400,000</b></td><td>600,000</td><td>600,000</td><td>600,000</td><td>600,000</td></tr><tr><th scope="row">액티비티</th><td>나</td><td><b>640,000</b></td><td>160,000</td><td>160,000</td><td>160,000</td><td>160,000</td></tr><tr><th scope="row">먹은 것 · 각자 먹은 만큼</th><td>나</td><td><b>1,160,000</b></td><td>250,000</td><td>320,000</td><td>380,000</td><td>210,000</td></tr><tr class="sum"><th scope="row">한 사람이 낼 돈</th><td></td><td><b>9,000,000</b></td><td>2,210,000</td><td>2,280,000</td><td>2,340,000</td><td>2,170,000</td></tr></tbody></table></div>
+            <p class="mf-who"><b id="mf-cost-w">누가 누구에게</b><span>영자 → 나 <b>2,340,000원</b></span><span>옥순 → 나 <b>2,170,000원</b></span><span>나 → 영숙 <b>120,000원</b></span></p>
+          </details></article>
+        </div>
+        <div class="feature-grid" hidden><!-- 옛 세 칸(일정·구엘공원 글·일기 그림) — 화면에서 뺌 · 스크립트·영문 짝이 붙어 있어 자리만 숨김(다음 정리 때 지움) -->
           <section class="feature schedule-feature" aria-labelledby="f1-h">
             <div class="feature-heading"><span class="feature-kicker" id="f1-k">다음 장소까지 걸리는 시간과 가는 길을 한눈에</span><h3 id="f1-h">일정과 길찾기</h3></div>
             <div class="schedule-sample">
@@ -900,7 +948,7 @@ img{max-width:100%}
           </section>
           <section class="feature diary-feature" aria-labelledby="f3-h">
             <div class="feature-heading"><span class="feature-kicker" id="f3-k">사진을 고르면 그날 일정에 맞춘 일기가 돼요</span><h3 id="f3-h">일기와 추억영상</h3></div>
-            <button type="button" class="diary-open" id="diary-open" aria-haspopup="dialog" aria-label="앞으로 구현할 여행 일기 화면 크게 보기"><img class="diary-image" src="assets/home/diary-barcelona-concept.jpg" alt="구엘공원과 사그라다 파밀리아 사진, 하루 기록, 방문 장소와 추억영상 만들기 단추를 담은 여행 일기 화면 시안" loading="lazy" width="1122" height="1402"></button>
+            <button type="button" class="diary-open" aria-haspopup="dialog" aria-label="앞으로 구현할 여행 일기 화면 크게 보기"><img class="diary-image" src="assets/home/diary-barcelona-concept.jpg" alt="구엘공원과 사그라다 파밀리아 사진, 하루 기록, 방문 장소와 추억영상 만들기 단추를 담은 여행 일기 화면 시안" loading="lazy" width="1122" height="1402"></button>
             <p class="sample-note" id="f3-note">여행 일기 · 앞으로 구현할 화면 시안</p>
           </section>
         </div>
@@ -961,7 +1009,7 @@ img{max-width:100%}
 
 <div class="drawer-wrap" id="drawer" hidden>
   <div class="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
-    <div class="drawer-top"><a class="brand" href="#top" data-close><span class="face-shell brand-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span class="word">여행의 모든것</span></a><button type="button" class="icon-btn" data-close aria-label="메뉴 닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-top"><a class="brand" href="#top" data-close><span class="face-shell brand-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span class="word">여행의 모든것<span class="word-modni"> – 모드니</span></span></a><button type="button" class="icon-btn" data-close aria-label="메뉴 닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="acct" id="acct"></div>
     <ul class="dmenu">
       <li><a class="dw-item" id="dw-create" href="#">새 여행 만들기<span class="chev">›</span></a></li>
@@ -1806,6 +1854,24 @@ function renderSchedule(){
 }
 /* 🆕 10/11 창3(목업 v9 · 영아 20:19): 추천코드 입력 줄(문구 표 · 그리기 · 보내기 · referral_redeem RPC 호출) 삭제 — 앱·웹 같게 · 공유코드 줄만 남김 */
 /* ── 일기 시안 크게 보기(닫기 · Esc · 연 단추로 초점 복귀) ── */
+const MF_SOUND = {
+  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/04496648-0f7f-4de9-b89e-c72b3f605266_v2.mp3" },
+  docent: { lang: "ko-KR", text: "모나리자는 두꺼운 유리 뒤에 걸려 있어요. 1911년에 도난당한 적이 있고, 그 뒤로도 여러 번 공격을 받았기 때문이에요." },
+  menu: { lang: "pt-PT", text: "Bacalhau à Brás, por favor." },
+  talk: { lang: "ja-JP", text: "この近くに薬局はありますか？" } };
+let mfAudio = null, mfBtn = null;
+function mfStop(){ if (mfAudio){ mfAudio.pause(); mfAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); if (mfBtn){ mfBtn.removeAttribute("aria-pressed"); mfBtn = null; } }
+function mfPlay(btn){
+  const was = mfBtn === btn; mfStop(); if (was) return;
+  const s = MF_SOUND[btn.dataset.sound]; if (!s) return;
+  const done = () => { if (mfBtn === btn){ btn.removeAttribute("aria-pressed"); mfBtn = null; mfAudio = null; } };
+  if (s.url){ mfAudio = new Audio(s.url); mfAudio.addEventListener("ended", done); mfAudio.addEventListener("error", done); mfAudio.play().catch(done); }
+  else if ("speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(s.text); u.lang = s.lang; u.rate = .95; u.onend = done; u.onerror = done; window.speechSynthesis.speak(u); }
+  else return;
+  mfBtn = btn; btn.setAttribute("aria-pressed", "true");
+}
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sound]"); if (b) mfPlay(b); });
+if (!("speechSynthesis" in window)) document.querySelectorAll('[data-sound]:not([data-sound="guide"])').forEach(b => { b.hidden = true; });
 function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else window.open("assets/home/diary-barcelona-concept.jpg", "_blank", "noopener"); }
 function closeDiary(){ const d = $("#diary-dialog"); if (d && d.open) d.close(); }
 function renderPopular(){
@@ -2118,8 +2184,116 @@ const EN_TEXTS = [
 "Everyone's Trips lists only courses from travelers who booked their stay through All About Trip and completed the trip · Traveler courses are itineraries made and posted by travelers · HouseDoodung Inc. does not guarantee their accuracy or safety · Check opening hours and local conditions before you go. Parts of course descriptions were summarized by AI · please verify details yourself."
 ],
 [
+"#mf-guide-h",
+"Travel guide"
+],
+[
+"#mf-guide-p",
+"Something to read and listen to at every stop"
+],
+[
+"#mf-guide-s",
+"Park Güell · Barcelona"
+],
+[
+"#mf-guide-b",
+"The unsold housing estate that became everyone's park"
+],
+[
+"#mf-guide-t",
+"Listen to the guide (Korean)"
+],
+[
+"#mf-docent-h",
+"Snap-a-docent"
+],
+[
+"#mf-docent-p",
+"Take a photo of an artwork and hear its story"
+],
+[
+"#mf-docent-s",
+"A photo taken at the Louvre"
+],
+[
+"#mf-docent-b",
+"Mona Lisa — the glass in front of the smile"
+],
+[
+"#mf-docent-t",
+"Listen to the story (Korean)"
+],
+[
+"#mf-menu-h",
+"Menu reader"
+],
+[
+"#mf-menu-p",
+"Snap a menu to read it in Korean, order in the local language"
+],
+[
+"#mf-menu-b",
+"Shredded salt cod with potatoes and egg"
+],
+[
+"#mf-menu-t",
+"Read it to the waiter"
+],
+[
+"#mf-talk-h",
+"Interpreter"
+],
+[
+"#mf-talk-p",
+"Speak, and it says it in the local language"
+],
+[
+"#mf-talk-s",
+"\"Where is a pharmacy near here?\""
+],
+[
+"#mf-talk-t",
+"Hear it in Japanese"
+],
+[
+"#mf-diary-h",
+"Diary & memory video"
+],
+[
+"#mf-diary-p",
+"Pick photos and the day becomes a diary"
+],
+[
+"#mf-diary-s",
+"DAY 2 · Barcelona — sat on the tiled bench and looked down over the city"
+],
+[
+"#mf-cost-h",
+"Costs & settling up"
+],
+[
+"#mf-cost-p",
+"Bookings and receipts add up — down to who owes whom after the trip"
+],
+[
+"#mf-cost-o",
+"Show settlement ▾"
+],
+[
+"#mf-cost-c",
+"Hide settlement ▴"
+],
+[
+"#mf-cost-n",
+"Example · Spain 10 nights · four people · treasurer = me"
+],
+[
+"#mf-cost-w",
+"Who pays whom"
+],
+[
 "#feat-sub",
-"Planning is only the start. Take a look at what you will use on the road."
+"Planning is only the start. Tap to try what you will use on the road."
 ],
 [
 "#feat-h",
@@ -2187,7 +2361,7 @@ const EN_TEXTS = [
 ],
 [
 "#hero-sub",
-"One sentence is enough — route, stays and travel times, planned for you."
+"<span class=\"face-shell hero-face\" aria-hidden=\"true\"><img src=\"assets/home/modni-a-refined.svg\" alt=\"\"></span><span>One sentence is enough — <b>Modni</b> plans your route, stays and travel times.</span>"
 ],
 [
 "#try-line",
