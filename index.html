@@ -770,8 +770,7 @@ img{max-width:100%}
 #home4 .my-world .tile{gap:16px}
 #home4 .my-world .draft-tile,#home4 .my-world .plain-count{padding:16px 18px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:16px;background:var(--panel)}
 #home4 .my-world .trip b,#home4 .my-world .draft-tile b{font-weight:700}
-#home4 .way-chip{display:inline-flex;align-items:center;min-height:26px;margin:0 0 10px;padding:2px 12px;border-radius:999px;background:#fdeee6;color:var(--orange);font-size:12.5px;line-height:20px;font-weight:700;letter-spacing:0}
-#home4 #globe-heading .way-chip{display:flex;width:max-content;margin-bottom:6px}
+#home4 .way-chip{display:inline-flex;align-items:center;min-height:24px;margin-left:10px;padding:1px 11px;border-radius:999px;background:var(--orange);color:#fff;font-size:12.5px;line-height:20px;font-weight:700;letter-spacing:0;vertical-align:middle;white-space:nowrap}
 #home4 .notice-fold{margin-top:10px}
 #home4 .notice-fold > summary{display:inline-flex;min-height:32px;padding:6px 0;font-size:12px;color:var(--sub);list-style:none}
 #home4 .notice-fold > summary::-webkit-details-marker{display:none}
@@ -840,8 +839,7 @@ img{max-width:100%}
       <div class="hero4" id="hero4">
         <section class="intro" aria-labelledby="h-title">
           <!-- 🔴 12/18 모드니(영아 20:49 확정 · 지시서_대문_첫화면보강_20261218 1절 10): 큰 구호 「계획은 크게 / 여행은 가볍게」 + 기기 그림 뺌 → 「어디로 떠나고 싶어요?」 가 큰 제목 + 설명 한 줄 -->
-          <span class="way-chip" id="way1">방법 1 · 직접 짜기</span>
-          <h1 class="h-title" id="h-title">어디로 떠나고 싶어요?</h1>
+          <h1 class="h-title" id="h-title">어디로 떠나고 싶어요?<span class="way-chip" id="way1">직접 짜기</span></h1>
           <p class="hero-sub" id="hero-sub"><span class="face-shell hero-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><span>말 한마디면 <b>모드니</b>가 일정·숙소·이동 시간까지 짜 드려요.</span></p>
           <div class="mobile-chat"><span class="face-shell chat-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span><div class="chat-bubble"><strong id="chat-q">어디로 떠나고 싶어요?</strong><span id="chat-sub">도시만 적어도 괜찮아요. 원하는 여행을 함께 찾아봐요.</span></div></div>
           <form class="search4" id="search-form" role="search" aria-labelledby="q-label">
@@ -866,8 +864,7 @@ img{max-width:100%}
           <p class="trust-line" id="trust-line" hidden></p>
           <!-- 🆕 12/18 모드니 4단계(영아 20:35 · 21:59 · 22:05 · 지시서_대문_첫화면보강_20261218 1절 7 · 6절): 「지금 준비하기 좋은 여행」 — 좋은 달(best_months)이 든 코스가 있을 때만 보임(칸이 없거나 비면 구획째 숨김) -->
           <section class="ready" id="ready" aria-labelledby="ready-h" hidden>
-            <span class="way-chip" id="way2">방법 2 · 골라 담기 — 모드니가 준비한 코스에서 골라요</span>
-            <div class="ready-head"><h2 id="ready-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니가 고른, 지금 준비하기 좋은 여행</h2><a class="more" id="ready-all" href="https://plan.allabouttrip.app/market">모드니 추천 모두 보기</a></div>
+            <div class="ready-head"><h2 id="ready-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니가 고른, 지금 준비하기 좋은 여행<span class="way-chip">골라 담기</span></h2><a class="more" id="ready-all" href="https://plan.allabouttrip.app/market">모드니 추천 모두 보기</a></div>
             <div class="season-tabs" id="season-tabs" role="group" aria-label="떠나는 때"></div>
             <div class="ready-cards" id="ready-cards"></div>
           </section>
@@ -876,7 +873,7 @@ img{max-width:100%}
         <section class="explorer" id="explorer" aria-label="지구본으로 여행 찾기">
           <!-- 🆕 12/18 모드니 대문 2단계(영아 20:42·20:49 · 지시서_대문_첫화면보강_20261218 1절 11): 지구본 칸 = 흰 카드 한 장 · 머리 = 제목(왼쪽) + 「모두의 여행 | 내 여행 N」 알약 단추(오른쪽) -->
           <div class="ex-head">
-          <h2 id="globe-heading"><span class="way-chip" id="way2g">방법 2 · 골라 담기</span>지구본을 돌리며 골라 보세요</h2>
+          <h2 id="globe-heading">지구본을 돌리며 골라 보세요<span class="way-chip" id="way2g">골라 담기</span></h2>
           <div class="tabs" role="tablist" aria-label="지구본 선택">
             <button type="button" role="tab" id="tab-modni" data-tab="modni" aria-selected="true">모두의 여행</button>
             <button type="button" role="tab" id="tab-mine" data-tab="mine" aria-selected="false">내 여행</button>
@@ -1456,7 +1453,7 @@ function renderReady(){
   if (!S.readyOn) return;
   if (!(S.season < seasons.length)) S.season = 0;
   const cur = seasons[S.season || 0];
-  $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Modni's picks — good trips to plan now" : "모드니가 고른, 지금 준비하기 좋은 여행");
+  $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Modni's picks — good trips to plan now" : "모드니가 고른, 지금 준비하기 좋은 여행") + `<span class="way-chip">${L === "en" ? "Pick &amp; save" : "골라 담기"}</span>`;
   { const cnt = marketCourses().length; $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
   $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}">${esc(sn.label)}</button>`).join("");
   // 지구본에서 지역을 열어 오른쪽 칸이 길어지면 한 줄 더(세 장 → 여섯 장 · 영아 20:46)
@@ -2164,7 +2161,7 @@ async function boot(){
 
 /* ── KOR/ENG(UI·안내 글만 — 코스 데이터는 원문) · 새 글 영문 = EN_TEXTS · 메뉴 = dwKo/dwEn(줄 수·순서 = .dw-item 수와 같게) ── */
 const EN_TEXTS = [
-["#globe-heading", "<span class=\"way-chip\">Way 2 · Pick and save</span>Spin the globe and find your trip"],
+["#globe-heading", "Spin the globe and find your trip<span class=\"way-chip\">Pick &amp; save</span>"],
 [
 "#nav-market",
 "Find trips"
@@ -2179,7 +2176,7 @@ const EN_TEXTS = [
 ],
 [
 ".h-title",
-"Where would you like to go?"
+"Where would you like to go?<span class=\"way-chip\">Plan it yourself</span>"
 ],
 [
 "#myworld-h",
@@ -2344,14 +2341,6 @@ const EN_TEXTS = [
 [
 "#mw-cap",
 "My travel map in the app — a house appears in every city you visit"
-],
-[
-"#way1",
-"Way 1 · Plan it yourself"
-],
-[
-"#way2",
-"Way 2 · Pick and save — choose from courses Modni prepared"
 ],
 [
 "#feat-sub",
