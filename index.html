@@ -752,8 +752,10 @@ img{max-width:100%}
 /* 🔴 12/19 모드니(영아 09:34 「my 월드는 이 동영상을 편집해서 넣어 줘」): 로그인 전에도 my 월드를 보여 줌 = 왼쪽 글·단추 + 오른쪽 앱 화면 영상 */
 #home4 .mw-demo{margin:0 0 16px;max-width:300px}
 #home4 .mw-demo video{display:block;width:100%;height:auto;aspect-ratio:480/624;border:1px solid var(--line);border-radius:20px;background:#f7f4ee;box-shadow:0 10px 30px rgba(31,47,39,.10)}
+#home4 .mw-demo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(31,47,39,.10)}
 #home4 .mw-demo figcaption{margin-top:8px;font-size:12px;line-height:18px;color:var(--sub);text-align:center}
-@media (min-width:900px){ #home4 .my-world{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-content:start} #home4 .my-world > *{grid-column:1} #home4 .my-world > .mw-demo{grid-column:2;grid-row:1 / span 12;margin:0} }
+@media (min-width:900px){ #home4 .my-world{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-content:start} #home4 .my-world > *{grid-column:1} #home4 .my-world > .mw-demo{grid-column:2;grid-row:1 / span 12;margin:0} #home4 .my-world > .mw-stamp{display:none} }
+@media (min-width:1100px){ #home4 .my-world{grid-template-columns:minmax(0,1fr) 250px 290px;column-gap:32px} #home4 .my-world > .mw-stamp{display:block;grid-column:2} #home4 .my-world > .mw-demo:not(.mw-stamp){grid-column:3} }
 .brand .word-modni{color:var(--orange);font-weight:700}
 @media (max-width:359px){.brand .word-modni{display:none}}
 #home4 .hero-sub{display:flex;align-items:center;gap:8px}
@@ -910,7 +912,6 @@ img{max-width:100%}
 
       <!-- ④ my 월드 — 이어서 할 여행 · 추천코드(로그인 뒤) · 620 이하 = 지구본·지역 목록도 여기 -->
       <section class="my-world" id="myworld" aria-labelledby="myworld-h">
-        <figure class="mw-demo"><video id="mw-video" muted loop playsinline preload="none" poster="assets/home/myworld-globe.jpg" aria-label="앱의 내 여행 지도 화면 — 다녀온 도시마다 집이 선 지구본을 돌려 보는 모습"><source src="assets/home/myworld-globe.mp4" type="video/mp4"></video><figcaption id="mw-cap">앱 「내 여행 지도」 — 다녀온 도시마다 집이 생겨요</figcaption></figure>
         <div class="section-head"><h2 id="myworld-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니와 쌓는 my 월드</h2><button type="button" class="more" data-act="world-globe" id="world-globe-btn">내 여행 지구본 →</button></div>
         <div class="world-summary"><p id="myworld-sub">다녀온 곳도, 가고 싶은 곳도.<br>나의 여행이 차곡차곡 쌓여요.</p><div class="world-links"><button type="button" class="more" data-act="world-list" id="world-list-btn">나의 여행 펼치기 →</button><span class="count" id="world-count" hidden></span></div></div>
         <div class="world-slot" id="world-slot"></div>
@@ -921,6 +922,8 @@ img{max-width:100%}
           <button type="button" id="share-open" aria-expanded="false" aria-controls="share-form">→ 입력</button>
           <form id="share-form" hidden><input id="share-code" aria-label="공유코드" placeholder="공유코드 입력" maxlength="30" autocomplete="off"><button type="submit" id="share-submit">확인</button></form>
         </div>
+      <figure class="mw-demo mw-stamp"><img src="assets/home/myworld-stamp.jpg" width="480" height="707" loading="lazy" alt="앱 화면 — 여행을 다녀오면 도시 도장이 늘고 탐험가 등급이 올라가는 모습"><figcaption id="mw-cap2">다녀오면 도시 도장이 늘고 등급이 올라요</figcaption></figure>
+        <figure class="mw-demo"><video id="mw-video" muted loop playsinline preload="none" poster="assets/home/myworld-globe.jpg" aria-label="앱의 내 여행 지도 화면 — 다녀온 도시마다 집이 선 지구본을 돌려 보는 모습"><source src="assets/home/myworld-globe.mp4" type="video/mp4"></video><figcaption id="mw-cap">앱 「내 여행 지도」 — 다녀온 도시마다 집이 생겨요</figcaption></figure>
       </section>
 
       <!-- ⑤ 떠난 뒤에도 — 일정 | 장소 가이드 | 일기(851↑ 3열 · 621~850 2열+일기 다음 줄 · 620↓ 1열) · 스페인 ES1 DAY2 · 구엘공원 g2 원문 · 일기 = 구현 예정 시안 -->
@@ -2331,6 +2334,10 @@ const EN_TEXTS = [
 [
 "#mf-cost-w",
 "Who pays whom"
+],
+[
+"#mw-cap2",
+"Come back from a trip and you earn city stamps and a higher rank"
 ],
 [
 "#mw-cap",
