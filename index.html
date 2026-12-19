@@ -833,6 +833,57 @@ img{max-width:100%}
 #home4 .diary-image{border-radius:12px}
 /* 🔴 12/19 모드니(영아 17:18 「내 여행 지도와 여행 중에도 순서가 바뀌었어」): 로그인해도 같은 순서 = 「여행 중에도」 → 「내 여행 지도」(그림으로 확인받은 순서 · 폰 폭은 지구본이 내 여행 지도 안이라 종전 그대로) */
 @media (min-width:621px){ #home4 .page{display:flex;flex-direction:column} #home4 .page > .my-world{order:3} #home4 .page > .app-footer{order:4} }
+/* ═══ 12/19 모드니(영아 19:41 「추억 일기 예시 = 날짜·장소·사진+일기 · 더 길게」 「정산표 = 실제 앱 · 멤버마다 보내는 정산표」) ═══ */
+#home4 .mf-diary{display:flex;flex-direction:column;gap:8px;text-align:left}
+#home4 .mf-dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .mf-dhead b{font-size:15px;font-weight:700;color:var(--ink)}
+#home4 .mf-dplace{font-size:13px;line-height:20px;font-weight:700;color:var(--green)}
+#home4 .mf-dtext{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:23px;color:var(--ink)}
+#home4 .mf-diary .mf-memvid{aspect-ratio:16/9;max-width:440px;border-radius:10px;margin-top:-2px}
+#home4 .mf-vlabel{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:20px;font-weight:700;color:var(--ink)}
+#home4 .mf-dmore{font-size:13px;line-height:20px;font-weight:700;color:var(--green)}
+.diary-dialog{overflow:auto}
+.dy-page{padding:6px 6px 10px}
+.dy-trip{margin:0;font-size:13px;line-height:20px;color:var(--sub)}
+.dy-date{margin:6px 0 0;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-.5px;color:var(--green)}
+.dy-date::after{content:"";display:block;width:34px;height:4px;margin-top:8px;border-radius:2px;background:var(--orange)}
+.dy-day{margin:10px 0 0;font-size:14px;line-height:22px;color:var(--sub)}
+.dy-sec{margin-top:22px}
+.dy-place{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px;line-height:20px;color:var(--sub)}
+.dy-place b{font-size:16px;line-height:24px;font-weight:700;color:var(--ink)}
+.dy-place b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--orange);vertical-align:2px}
+.diary-dialog .dy-sec img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.dy-text{margin:10px 0 0;font-size:15px;line-height:27px;color:var(--ink)}
+.dy-foot{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:19px;color:var(--sub)}
+#home4 .st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+#home4 .st-col h4{margin:0 0 8px;font-size:13px;line-height:20px;font-weight:700;color:var(--sub)}
+#home4 .st-app,#home4 .st-sheet{border:1px solid #dde6df;border-radius:16px;background:var(--panel);padding:16px;font-variant-numeric:tabular-nums}
+#home4 .st-app{background:var(--bg)}
+#home4 .st-t{margin:0 0 8px;font-size:14px;line-height:22px;font-weight:700;color:var(--ink)}
+#home4 .st-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;line-height:22px}
+#home4 .st-row .f{color:#b3261e;font-weight:500}#home4 .st-row .to{color:var(--green);font-weight:500}#home4 .st-row .ar{color:#b3aea6;margin:0 4px}
+#home4 .st-row b{margin-left:auto;font-size:15px}
+#home4 .st-tb{width:100%;margin:0 0 4px;border-collapse:collapse;border-radius:12px;overflow:hidden;font-size:14px;line-height:22px}
+#home4 .st-tb th,#home4 .st-tb td{padding:9px 10px;border-bottom:1px solid var(--subtle);text-align:right;font-weight:400;vertical-align:top}
+#home4 .st-tb th:first-child,#home4 .st-tb td:first-child{text-align:left}
+#home4 .st-tb thead th{background:var(--soft);font-size:12px;color:var(--sub)}
+#home4 .st-tb small{display:block;font-size:12px;line-height:18px;color:var(--sub)}
+#home4 .st-tb .off td{color:#b3aea6}
+#home4 .st-tb tfoot td{font-weight:700;border-bottom:0}
+#home4 .st-gap{height:14px}
+#home4 .st-share{margin-top:12px;padding:12px;border-radius:12px;background:var(--green);color:#fff;text-align:center;font-size:14px;line-height:22px;font-weight:700}
+#home4 .st-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#home4 .st-chips button{min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+#home4 .st-chips button[aria-pressed="true"]{border-color:var(--green);background:var(--soft);font-weight:700;color:var(--green)}
+#home4 .st-hd{margin:0;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.3px}
+#home4 .st-sub{margin:2px 0 12px;font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .st-big{margin:0 0 14px;padding:14px;border-radius:12px;background:var(--soft)}
+#home4 .st-big span{display:block;font-size:13px;line-height:20px;color:var(--sub)}
+#home4 .st-big p{display:flex;justify-content:space-between;gap:10px;margin:4px 0 0;font-size:15px;line-height:24px;color:var(--ink)}
+#home4 .st-big p b{font-size:18px}
+#home4 .st-sign{margin:12px 0 0;font-size:12px;line-height:18px;color:var(--sub)}
+@media (max-width:850px){#home4 .st-grid{grid-template-columns:1fr}#home4 .st-recs{display:none}}
+
 </style>
 </head>
 <body>
@@ -963,11 +1014,10 @@ img{max-width:100%}
           <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><span class="mf-shot"><img src="assets/home/gate-docent.jpg" width="640" height="auto" loading="lazy" alt="앱의 찍어서 도슨트 화면 — 찍은 사진에서 모나리자를 알아보고 「하루 만에 유명해진 초상화」 이야기를 들려주는 모습"><i class="mf-tap" style="left:50%;top:93%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진 · 모나리자</span><b id="mf-docent-b">하루 만에 유명해진 초상화</b><em class="mf-body" id="mf-docent-x">이 그림에는 눈썹이 없어요. 얼굴을 가까이 들여다보면 이마 위에 털 한 올 보이지 않죠. 원래 없던 건지, 오랜 세월 닦이고 덧칠을 지우는 사이 사라진 건지는 아직도 말이 갈려요. …</em></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
           <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><span class="mf-shot"><img src="assets/home/gate-menu.jpg" width="640" height="auto" loading="lazy" alt="앱의 메뉴판 읽기 화면 — 메뉴 12개를 우리말로 읽어 준 목록"><i class="mf-tap" style="left:50%;top:60%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-menu-s">「야키토리 하나랑 생맥주 하나 주세요」</span><b id="mf-menu-b">焼き鳥を一つと、生ビールを一つください。</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
           <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><span class="mf-shot"><img src="assets/home/gate-talk.jpg" width="640" height="auto" loading="lazy" alt="앱의 통역 화면 — 한국어로 말하면 일본어로 바꿔 주는 대화"><i class="mf-tap" style="left:86%;top:48%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-talk-s">「가라아게 매워요?」</span><b id="mf-talk-b">唐揚げは辛いですか？</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">일본어로 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 화면 시안 크게 보기"><span class="mf-thumbs"><i style="background-position:50% 36%"></i><i style="background-position:12% 71%"></i><video class="mf-memvid" data-autoplay muted loop playsinline preload="none" poster="assets/home/memory-sample.jpg" aria-label="추억영상 예시 — 그날 사진이 이어지는 짧은 영상"><source src="assets/home/memory-sample.mp4" type="video/mp4"></video></span><span id="mf-diary-s">DAY 2 · 바르셀로나 — 타일 벤치에 잠시 앉아, 바르셀로나를 내려다봤다</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 예시 전체 보기"><span class="mf-dhead"><b id="mf-diary-d">2일차 · 5월 14일 목요일</b><span id="mf-diary-c">바르셀로나</span></span><span class="mf-thumbs"><i style="background:url(assets/home/diary-s1.jpg) center/cover"></i><i style="background:url(assets/home/diary-s2.jpg) center/cover"></i><i style="background:url(assets/home/diary-s3.jpg) center/cover"></i></span><span class="mf-dplace" id="mf-diary-pl">구엘공원 · 오전 9시 30분</span><span class="mf-dtext" id="mf-diary-s">아침 일찍 올라오길 잘했다. 타일 벤치에 앉으니 바르셀로나가 한눈에 내려다보이고, 멀리 바다까지 반짝였다. 깨진 타일 조각을 하나하나 붙여 만들었다는 벤치는 생각보다 등이 편해서, 넷이 한참을 말없이 앉아 있었다.</span><span class="mf-dmore" id="mf-diary-m">일기 전체 보기 ›</span><span class="mf-vlabel" id="mf-diary-v">이날 사진으로 만든 추억영상 · 예시 10초</span><video class="mf-memvid" data-autoplay muted loop playsinline preload="none" poster="assets/home/memory-day.jpg" aria-label="추억영상 예시 — 제목 화면에 이어 그날 사진 세 장이 장소 이름과 함께 지나가는 10초 영상"><source src="assets/home/memory-day.mp4" type="video/mp4"></video></button></article>
           <article class="mf-card mf-wide"><details class="mf-settle" open><summary><span><strong id="mf-cost-h">비용과 정산</strong><span id="mf-cost-p">예약 금액과 영수증이 모여서, 여행이 끝나면 누가 누구에게 얼마인지까지</span></span><i class="mf-btn" aria-hidden="true"><span class="when-closed" id="mf-cost-o">정산서 보기 ▾</span><span class="when-open" id="mf-cost-c">정산서 접기 ▴</span></i></summary>
-            <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나</p>
-            <div class="mf-table"><table><thead><tr><th scope="col">항목</th><th scope="col">결제한 사람</th><th scope="col">금액</th><th scope="col">나</th><th scope="col">영숙</th><th scope="col">영자</th><th scope="col">옥순</th></tr></thead><tbody><tr><th scope="row">항공</th><td>나</td><td><b>4,800,000</b></td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td></tr><tr><th scope="row">호텔</th><td>영숙</td><td><b>2,400,000</b></td><td>600,000</td><td>600,000</td><td>600,000</td><td>600,000</td></tr><tr><th scope="row">액티비티</th><td>나</td><td><b>640,000</b></td><td>160,000</td><td>160,000</td><td>160,000</td><td>160,000</td></tr><tr><th scope="row">먹은 것 · 각자 먹은 만큼</th><td>나</td><td><b>1,160,000</b></td><td>250,000</td><td>320,000</td><td>380,000</td><td>210,000</td></tr><tr class="sum"><th scope="row">한 사람이 낼 돈</th><td></td><td><b>9,000,000</b></td><td>2,210,000</td><td>2,280,000</td><td>2,340,000</td><td>2,170,000</td></tr></tbody></table></div>
-            <p class="mf-who"><b id="mf-cost-w">누가 누구에게</b><span>영자 → 나 <b>2,340,000원</b></span><span>옥순 → 나 <b>2,170,000원</b></span><span>나 → 영숙 <b>120,000원</b></span></p>
+            <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나(정희) · 함께한 사람끼리만 나눠요</p>
+            <div class="st-grid"><section class="st-col"><h4 id="st-app-h">총무의 앱 화면 · 정산 결과</h4><div class="st-app" id="st-app"></div></section><section class="st-col"><h4 id="st-sheet-h">멤버마다 보내는 정산표</h4><div class="st-chips" id="st-chips"></div><div class="st-sheet" id="st-sheet" aria-live="polite"></div></section></div>
           </details></article>
         </div>
         <div class="feature-grid" hidden><!-- 옛 세 칸(일정·구엘공원 글·일기 그림) — 화면에서 뺌 · 스크립트·영문 짝이 붙어 있어 자리만 숨김(다음 정리 때 지움) -->
@@ -1004,7 +1054,16 @@ img{max-width:100%}
       </footer>
     </div></div>
   </main>
-  <dialog class="diary-dialog" id="diary-dialog" aria-labelledby="diary-dlg-t"><div class="dialog-top"><strong id="diary-dlg-t">여행 일기 · 구현 예정 시안</strong><button type="button" class="diary-close" id="diary-close">닫기</button></div><img src="assets/home/diary-barcelona-concept.jpg" alt="바르셀로나 여행 일기 화면 전체 시안" width="1122" height="1402"></dialog>
+  <dialog class="diary-dialog" id="diary-dialog" aria-labelledby="diary-dlg-t"><div class="dialog-top"><strong id="diary-dlg-t">여행 일기 · 예시</strong><button type="button" class="diary-close" id="diary-close">닫기</button></div>
+<div class="dy-page" id="dy-page">
+<p class="dy-trip" id="dy-trip">스페인 일주 10박 · 친구 넷이서</p>
+<h3 class="dy-date" id="dy-date">5월 14일 목요일</h3>
+<p class="dy-day" id="dy-day">2일차 · 바르셀로나</p>
+<section class="dy-sec"><p class="dy-place"><b id="dy-p1">구엘공원</b><span id="dy-t1">오전 9시 30분</span></p><img src="assets/home/diary-s1.jpg" alt="구엘공원 타일 벤치 너머로 보이는 바르셀로나 시내" width="800" height="407" loading="lazy"><p class="dy-text" id="dy-x1">아침 일찍 올라오길 잘했다. 타일 벤치에 앉으니 바르셀로나가 한눈에 내려다보이고, 멀리 바다까지 반짝였다. 깨진 타일 조각을 하나하나 붙여 만들었다는 벤치는 생각보다 등이 편해서, 넷이 한참을 말없이 앉아 있었다. 도마뱀 분수 앞에서는 줄을 서서 사진을 찍었다. 영숙이가 소녀처럼 웃는 바람에 그 사진이 오늘의 제일 좋은 사진이 됐다.</p></section>
+<section class="dy-sec"><p class="dy-place"><b id="dy-p2">사그라다 파밀리아</b><span id="dy-t2">오후 2시</span></p><img src="assets/home/diary-s2.jpg" alt="나무 사이로 올려다본 사그라다 파밀리아" width="493" height="258" loading="lazy"><p class="dy-text" id="dy-x2">밖에서 볼 때는 그저 크다고만 생각했는데, 안으로 들어서는 순간 다들 말을 잃었다. 색유리로 들어온 빛이 기둥을 타고 초록에서 주황으로 번져 갔다. 해설에서 기둥이 나무를 닮게 지어졌다고 해서 올려다보니 정말 숲속에 서 있는 것 같았다. 백 년이 넘도록 짓고 있다는 성당. 다 지어지면 꼭 다시 오자고 넷이 약속했다.</p></section>
+<section class="dy-sec"><p class="dy-place"><b id="dy-p3">고딕 지구 타파스 바</b><span id="dy-t3">오후 7시 30분</span></p><img src="assets/home/diary-s3.jpg" alt="하몽과 감바스, 파타타스 브라바스가 놓인 저녁 식탁" width="493" height="258" loading="lazy"><p class="dy-text" id="dy-x3">하몽과 감바스, 파타타스 브라바스를 시켜 놓고 상그리아로 건배했다. 메뉴판을 찍었더니 우리말로 읽어 줘서 주문이 쉬웠다. 옥순이는 감바스 기름에 빵을 찍어 먹느라 말이 없었고, 영자는 벌써 내일 먹을 것을 고르고 있었다. 많이 걷고 많이 웃은 하루였다. 발은 아픈데 마음은 가볍다.</p></section>
+<p class="dy-foot" id="dy-foot">사진 3장 · 글은 나만 보기 · 이날 사진으로 추억영상을 만들 수 있어요</p>
+</div></dialog>
 
   <footer class="footer" id="company">
     <div class="wrap">
@@ -1957,7 +2016,37 @@ function placeUpCard(){
   else if (!top && card.parentNode !== page){ page.insertBefore(card, page.firstChild); card.classList.remove("up-pill"); }
 }
 placeUpCard(); window.addEventListener("resize", placeUpCard);
-function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else window.open("assets/home/diary-barcelona-concept.jpg", "_blank", "noopener"); }
+
+/* ── 12/19 모드니: 정산 예시 = 기록 여섯 건에서 셈(앱과 같은 식 · 건마다 함께한 사람끼리 나눔 · 덜 낸 사람 → 더 낸 사람) ── */
+const ST = { who: ["me","ys","yj","os"], name: { ko: { me:"나", ys:"영숙", yj:"영자", os:"옥순" }, en: { me:"Me", ys:"Youngsook", yj:"Youngja", os:"Oksoon" } },
+  rec: [ ["항공권","Flights","me",4800000,["me","ys","yj","os"]], ["호텔 10박","Hotels · 10 nights","ys",2400000,["me","ys","yj","os"]], ["알함브라 입장권 · 플라멩코","Alhambra tickets · flamenco","me",640000,["me","ys","yj","os"]],
+    ["타파스 저녁","Tapas dinner","me",240000,["me","ys","yj","os"]], ["해산물 파에야","Seafood paella","me",180000,["me","ys","yj"]], ["와인 바","Wine bar","ys",120000,["ys","yj"]] ] };
+let stPick = "yj";
+function stCalc(){ const paid = {}, due = {}; ST.who.forEach(m => { paid[m] = 0; due[m] = 0; });
+  ST.rec.forEach(r => { paid[r[2]] += r[3]; const s = Math.round(r[3] / r[4].length); r[4].forEach(m => { due[m] += s; }); });
+  const bal = ST.who.map(m => [m, paid[m] - due[m]]), give = bal.filter(b => b[1] < 0).map(b => [b[0], -b[1]]).sort((a, b) => b[1] - a[1]), take = bal.filter(b => b[1] > 0).sort((a, b) => b[1] - a[1]), tr = [];
+  give.forEach(g => { take.forEach(t => { const x = Math.min(g[1], t[1]); if (x > 0){ tr.push([g[0], t[0], x]); g[1] -= x; t[1] -= x; } }); });
+  return { paid, due, tr }; }
+function renderSettle(){ const app = $("#st-app"), sheet = $("#st-sheet"), chips = $("#st-chips"); if (!app || !sheet || !chips) return;
+  const en = document.documentElement.lang.toLowerCase().startsWith("en"), N = ST.name[en ? "en" : "ko"], won = n => n.toLocaleString("en-US") + (en ? " KRW" : "원"), num = n => n.toLocaleString("en-US"), c = stCalc(), T = (ko, e) => en ? e : ko;
+  app.innerHTML = `<p class="st-t">${T("누가 누구에게","Who pays whom")}</p>` + c.tr.map(t => `<div class="st-row"><span class="f">${N[t[0]]}</span><span class="ar">→</span><span class="to">${N[t[1]]}</span><b>${won(t[2])}</b></div>`).join("") +
+    `<div class="st-gap"></div><p class="st-t">${T("사람별 부담액","Each person's share")}</p><table class="st-tb"><thead><tr><th scope="col">${T("이름","Name")}</th><th scope="col">${T("낸 돈","Paid")}</th><th scope="col">${T("부담액","Share")}</th></tr></thead><tbody>` +
+    ST.who.map(m => `<tr><td>${m === "me" ? "★ " : ""}${N[m]}</td><td>${num(c.paid[m])}</td><td><b>${num(c.due[m])}</b></td></tr>`).join("") + `</tbody></table>` +
+    `<div class="st-recs"><div class="st-gap"></div><p class="st-t">${T("건별 근거 · 6건","Records · 6")}</p><table class="st-tb"><tbody>` +
+    ST.rec.map(r => `<tr><td>${r[en ? 1 : 0]}<small>${T(`${N[r[2]]} 냄 · ${r[4].length}명 나눔 · 1인 ${num(Math.round(r[3] / r[4].length))}원`, `${N[r[2]]} paid · split ${r[4].length} ways · ${num(Math.round(r[3] / r[4].length))} each`)}</small></td><td>${won(r[3])}</td></tr>`).join("") + `</tbody></table></div>` +
+    `<div class="st-share" aria-hidden="true">${T("정산 결과 공유하기","Share the settlement")}</div>`;
+  chips.innerHTML = ["yj","os","ys","me"].map(m => `<button type="button" data-st="${m}" aria-pressed="${m === stPick}">${N[m]}${m === "me" ? T(" · 총무"," · treasurer") : T(" 님","")}</button>`).join("");
+  const S = Object.assign({}, N, { me: T("정희","Junghee") }), m = stPick, out = c.tr.filter(t => t[0] === m), inn = c.tr.filter(t => t[1] === m);
+  sheet.innerHTML = `<p class="st-hd">${T("스페인 10박 정산표","Spain · 10 nights · settlement")}</p><p class="st-sub">${m === "me" ? T("총무 정희 보관용 · 네 명 · 기록 6건","Treasurer's copy · four people · 6 records") : T(`${S[m]} 님께 · 총무 ${S.me} 드림 · 네 명 · 기록 6건`, `To ${S[m]} · from ${S.me}, the treasurer · four people · 6 records`)}</p>` +
+    (out.length ? `<div class="st-big"><span>${T("보낼 돈","You send")}</span>${out.map(t => `<p><span>${T(`${S[t[1]]}에게`, `to ${S[t[1]]}`)}</span><b>${won(t[2])}</b></p>`).join("")}</div>` : "") +
+    (inn.length ? `<div class="st-big"><span>${T("받을 돈","You receive")}</span>${inn.map(t => `<p><span>${T(`${S[t[0]]}에게서`, `from ${S[t[0]]}`)}</span><b>${won(t[2])}</b></p>`).join("")}</div>` : "") +
+    `<table class="st-tb"><thead><tr><th scope="col">${T("항목","Item")}</th><th scope="col">${T("전체 금액","Total")}</th><th scope="col">${T("내 몫","My share")}</th></tr></thead><tbody>` +
+    ST.rec.map(r => { const on = r[4].includes(m); return `<tr${on ? "" : ' class="off"'}><td>${r[en ? 1 : 0]}<small>${T(`${S[r[2]]} 결제 · ${r[4].length}명이 나눔`, `${S[r[2]]} paid · split ${r[4].length} ways`)}</small></td><td>${num(r[3])}</td><td>${on ? `<b>${num(Math.round(r[3] / r[4].length))}</b>` : T("함께하지 않음","not in")}</td></tr>`; }).join("") +
+    `</tbody><tfoot><tr><td>${T("내 몫 합계","My share total")}</td><td></td><td>${num(c.due[m])}</td></tr><tr><td>${T("내가 이미 낸 돈","Already paid by me")}</td><td></td><td>${num(c.paid[m])}</td></tr></tfoot></table>` +
+    `<p class="st-sign">${T("여행의 모든것 – 모드니 에서 만든 정산표예요","Made with AllAboutTrip – Modni")}</p>`; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (!b) return; stPick = b.dataset.st; renderSettle(); });
+renderSettle();
+function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else d && (d.hidden = false); }
 function closeDiary(){ const d = $("#diary-dialog"); if (d && d.open) d.close(); }
 function renderPopular(){
   const top = marketCourses().slice().sort((a, b) => (b.hearts || 0) - (a.hearts || 0)).slice(0, 3);
@@ -2358,7 +2447,87 @@ const EN_TEXTS = [
 ],
 [
 "#mf-diary-s",
-"DAY 2 · Barcelona — sat on the tiled bench and looked down over the city"
+"Glad we came up early. From the tiled bench the whole of Barcelona lay below us, the sea glinting far off. The bench, pieced together from broken tiles, was kinder to the back than it looked, and the four of us sat there quietly for a long while."
+],
+[
+"#mf-diary-d",
+"Day 2 · Thursday, May 14"
+],
+[
+"#mf-diary-c",
+"Barcelona"
+],
+[
+"#mf-diary-pl",
+"Park Güell · 9:30 am"
+],
+[
+"#mf-diary-v",
+"A memory video made from this day's photos · 10-second example"
+],
+[
+"#mf-diary-m",
+"Read the whole diary ›"
+],
+[
+"#dy-trip",
+"Around Spain · 10 nights · four friends"
+],
+[
+"#dy-date",
+"Thursday, May 14"
+],
+[
+"#dy-day",
+"Day 2 · Barcelona"
+],
+[
+"#dy-p1",
+"Park Güell"
+],
+[
+"#dy-t1",
+"9:30 am"
+],
+[
+"#dy-p2",
+"Sagrada Família"
+],
+[
+"#dy-t2",
+"2:00 pm"
+],
+[
+"#dy-p3",
+"A tapas bar in the Gothic Quarter"
+],
+[
+"#dy-t3",
+"7:30 pm"
+],
+[
+"#dy-x1",
+"Glad we came up early. From the tiled bench the whole of Barcelona lay below us, the sea glinting far off. The bench, pieced together from broken tiles, was kinder to the back than it looked, and the four of us sat there quietly for a long while. We queued for a photo at the lizard fountain. Youngsook laughed like a girl, and that became the best photo of the day."
+],
+[
+"#dy-x2",
+"From outside it only looked big. The moment we stepped in, everyone went quiet. Light from the stained glass ran down the columns, green turning to orange. The guide said the columns were built to resemble trees, and looking up it really felt like standing in a forest. A church more than a hundred years in the making. The four of us promised to come back when it is finished."
+],
+[
+"#dy-x3",
+"Jamón, gambas and patatas bravas on the table, and a toast with sangria. We took a photo of the menu and it was read to us in Korean, so ordering was easy. Oksoon said nothing, busy dipping bread in the gambas oil, and Youngja was already choosing what to eat tomorrow. A day of much walking and much laughing. Sore feet, light heart."
+],
+[
+"#dy-foot",
+"3 photos · text visible only to me · you can make a memory video from this day"
+],
+[
+"#st-app-h",
+"The treasurer's app screen · settlement"
+],
+[
+"#st-sheet-h",
+"The sheet each member receives"
 ],
 [
 "#mf-cost-h",
@@ -2378,11 +2547,7 @@ const EN_TEXTS = [
 ],
 [
 "#mf-cost-n",
-"Example · Spain 10 nights · four people · treasurer = me"
-],
-[
-"#mf-cost-w",
-"Who pays whom"
+"Example · Spain 10 nights · four people · treasurer = me (Junghee) · each record is split only among those who joined"
 ],
 [
 "#mw-cap2",
@@ -2546,7 +2711,7 @@ const EN_TEXTS = [
 ],
 [
 "#diary-dlg-t",
-"Travel diary · upcoming concept"
+"Travel diary · example"
 ],
 [
 "#diary-close",
@@ -2576,6 +2741,7 @@ function toggleLang(){
       if (lang === "en"){ if (!koStore.has(key)) koStore.set(key, el.innerHTML); el.innerHTML = en; }
       else if (koStore.has(key)) el.innerHTML = koStore.get(key); });
   });
+  renderSettle();
   const dwKo = ["새 여행 만들기<span class=\"chev\">›</span>", "내 여행<span class=\"chev\">›</span>", "<span>여행 찾기<small>코스 담아가기</small></span><span class=\"chev\">›</span>", "<span>호텔 예약<small>회원 특가</small></span><span class=\"chev\">›</span>", "앱 다운로드<span class=\"chev\">›</span>", "고객센터<span class=\"chev\">›</span>", "회사 · 파트너<span class=\"chev\">⌄</span>", "<span>English<small>KOR/ENG</small></span><span class=\"chev\">›</span>", "관리자<span class=\"chev\">›</span>", "<span>항공 조회<small>파일럿</small></span><span class=\"chev\">›</span>"];
   const dwEn = ["New trip<span class=\"chev\">›</span>", "My Trips<span class=\"chev\">›</span>", "<span>Find trips<small>take a course</small></span><span class=\"chev\">›</span>", "<span>Hotel Booking<small>member rates</small></span><span class=\"chev\">›</span>", "Get the App<span class=\"chev\">›</span>", "Customer Support<span class=\"chev\">›</span>", "Company · Partners<span class=\"chev\">⌄</span>", "<span>한국어<small>KOR/ENG</small></span><span class=\"chev\">›</span>", "Admin<span class=\"chev\">›</span>", "<span>Flights<small>pilot</small></span><span class=\"chev\">›</span>"];
   $$("#drawer .dw-item").forEach((b, i) => { b.innerHTML = (lang === "en" ? dwEn[i] : dwKo[i]) ?? b.innerHTML; });
