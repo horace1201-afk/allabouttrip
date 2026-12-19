@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모드니 사용법 — 여행의 모든것</title>
+<meta name="description" content="여행의 모든것 – 모드니 사용법. 여행 만들기부터 떠나기 전, 여행 중, 다녀와서까지 여행 순서대로 영상과 실제 화면으로 보여 드려요.">
+<link rel="canonical" href="https://allabouttrip.app/howto.html">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 12/19 모드니(영아 20:33 「모드니 사용법 — 릴스를 순서대로」 · 20:34 「해줘」): 여행 순서 묶음 넷 · 운영에 나온 기능만 · 영상은 눌러야 재생 */
+:root{--bg:#faf8f5;--ink:#292724;--sub:#706b65;--green:#286044;--line:#e8e3dc;--orange:#d96332;--soft:#f3f6f2;--panel:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.top{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand img{width:26px;height:26px}.brand b{color:var(--orange)}
+.top a.home{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+h1{margin:0;font-size:30px;line-height:40px;letter-spacing:-.6px}
+h1 b{color:var(--orange)}
+.lead{margin:8px 0 0;color:var(--sub)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;font-weight:700;text-decoration:none}
+.jump a span{margin-right:6px;color:var(--orange)}
+section{margin-top:44px;scroll-margin-top:76px}
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-size:22px;line-height:32px;letter-spacing:-.4px}
+h2 span{font-size:14px;font-weight:700;color:var(--orange)}
+section>p{margin:0 0 16px;font-size:14px;line-height:22px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.media{background:var(--soft);border-bottom:1px solid var(--line)}
+.media img,.media video{display:block;width:100%;height:auto}
+.media.tall{display:flex;justify-content:center;padding:14px 14px 0}
+.media.tall img,.media.tall video{width:auto;max-width:100%;max-height:420px;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;background:#fff}
+.body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:999px;background:var(--soft);font-size:12px;line-height:20px;font-weight:700;color:var(--green)}
+.tag.reel{background:#fbece4;color:#b24a1e}
+h3{margin:0;font-size:18px;line-height:27px;letter-spacing:-.3px}
+.body p{margin:0;font-size:15px;line-height:24px}
+.where{font-size:13px!important;line-height:21px!important;color:var(--sub)}
+.where b{color:var(--ink)}
+.end{margin-top:52px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-align:center}
+.end p{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:4px;padding:10px 22px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+.btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--green)}
+@media (max-width:620px){h1{font-size:25px;line-height:34px}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="assets/modni_symbol.png" alt="">여행의 모든것 <b>– 모드니</b></a><a class="home" href="/">첫 화면으로 ›</a></div></header>
+<main>
+  <h1><b>모드니</b> 사용법</h1>
+  <p class="lead">여행 순서대로 따라가면 돼요. 영상은 눌러야 재생되고, 그림은 모두 실제 앱 화면이에요.</p>
+  <ul class="jump">
+    <li><a href="#s1"><span>1</span>여행 만들기</a></li>
+    <li><a href="#s2"><span>2</span>떠나기 전</a></li>
+    <li><a href="#s3"><span>3</span>여행 중</a></li>
+    <li><a href="#s4"><span>4</span>다녀와서</a></li>
+  </ul>
+
+  <section id="s1" aria-labelledby="h1x">
+    <h2 id="h1x"><span>1</span>여행 만들기</h2>
+    <p>방법은 둘이에요. 말로 직접 짜거나, 준비된 코스를 골라 담거나.</p>
+    <div class="grid">
+      <article class="card"><div class="body"><span class="tag">직접 짜기</span><h3>말 한마디면 일정이 돼요</h3><p>「3월에 부모님과 스위스 기차 여행을 다니고 싶어요」처럼 한 문장을 적으면, 모드니가 일정과 숙소, 이동 시간까지 짜 드려요. 만든 뒤에는 날마다 고칠 수 있어요.</p><p class="where"><b>어디서</b> 첫 화면 「어디로 떠나고 싶어요?」</p></div></article>
+      <article class="card"><div class="body"><span class="tag">골라 담기</span><h3>준비된 코스를 그대로 담아요</h3><p>지구본을 돌려 가고 싶은 곳을 고르면 모드니 추천 코스가 나와요. 마음에 드는 코스를 「내 여행에 담기」 하면 바로 내 일정이 돼요.</p><p class="where"><b>어디서</b> 첫 화면 지구본 · 「여행 찾기」</p></div></article>
+    </div>
+  </section>
+
+  <section id="s2" aria-labelledby="h2x">
+    <h2 id="h2x"><span>2</span>떠나기 전</h2>
+    <p>예약과 준비물, 예산을 한곳에 모아요.</p>
+    <div class="grid">
+      <article class="card"><div class="body"><span class="tag">예약</span><h3>예약 확인서를 한곳에</h3><p>항공권과 호텔 예약 확인서를 올려 두면 여행 중에 앱에서 바로 꺼내 보여 줄 수 있어요.</p><p class="where"><b>어디서</b> 내 여행 → 「예약」 탭</p></div></article>
+      <article class="card"><div class="body"><span class="tag">준비물</span><h3>준비물을 하나씩 지워요</h3><p>여행지와 계절에 맞춘 준비물 목록이 만들어져요. 챙긴 것은 눌러서 지우면 돼요.</p><p class="where"><b>어디서</b> 내 여행 → 「준비물」 탭</p></div></article>
+      <article class="card"><div class="body"><span class="tag">비용</span><h3>예산이 미리 보여요</h3><p>일정을 짜면 항공·숙박·식사 같은 항목별 예상 비용이 함께 나와요. 여행 중에는 영수증을 찍어 쓴 돈을 기록해요.</p><p class="where"><b>어디서</b> 내 여행 → 「비용」 탭</p></div></article>
+    </div>
+  </section>
+
+  <section id="s3" aria-labelledby="h3x">
+    <h2 id="h3x"><span>3</span>여행 중</h2>
+    <p>가서 쓰는 기능이에요. 폰 하나면 돼요.</p>
+    <div class="grid">
+      <article class="card"><div class="media tall"><video controls playsinline preload="none" poster="assets/howto/menu-reel.jpg" aria-label="메뉴판 읽기 릴스 — 일본 이자카야 메뉴판을 찍어 읽고 주문하는 실제 화면"><source src="assets/howto/menu-reel.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">영상 · 27초</span><h3>메뉴판 읽기</h3><p>메뉴판을 찍으면 우리말로 읽어 주고 원화로 얼마인지 알려 줘요. 고른 메뉴는 현지 말로 적어 주고 점원에게 읽어 주기도 해요.</p><p class="where"><b>어디서</b> 첫 화면 「여행 도구」 → 메뉴판</p></div></article>
+      <article class="card"><div class="media"><img src="assets/home/gate-guide.jpg" alt="앱의 장소 카드 — 알함브라 궁전 사진과 음성 가이드 단추" width="640" height="523" loading="lazy"></div><div class="body"><span class="tag">가이드</span><h3>장소마다 읽을거리와 들을 거리</h3><p>일정에 든 곳을 누르면 사진과 이야기가 나와요. 「음성 가이드」를 누르면 걸으면서 들을 수 있어요.</p><p class="where"><b>어디서</b> 내 여행 → 「일정표」 → 장소</p></div></article>
+      <article class="card"><div class="media tall"><img src="assets/home/gate-docent.jpg" alt="앱의 찍어서 도슨트 화면 — 찍은 사진에서 모나리자를 알아보고 이야기를 들려주는 모습" width="640" height="983" loading="lazy"></div><div class="body"><span class="tag">찍어서 도슨트</span><h3>작품을 찍으면 이야기를 들려줘요</h3><p>박물관에서 작품을 찍으면 무엇인지 알아보고, 그 작품의 이야기를 글과 소리로 들려줘요.</p><p class="where"><b>어디서</b> 첫 화면 「여행 도구」 → 도슨트</p></div></article>
+      <article class="card"><div class="media tall"><img src="assets/home/gate-talk.jpg" alt="앱의 통역 화면 — 우리말로 말하면 일본어로 바꿔 보여 주는 모습" loading="lazy"></div><div class="body"><span class="tag">통역</span><h3>말하면 현지 말로 바꿔 소리 내 줘요</h3><p>폰을 가운데 두고 마주 보면 돼요. 내가 한 말은 현지 말로, 상대가 한 말은 우리말로 바뀌어요.</p><p class="where"><b>어디서</b> 첫 화면 「여행 도구」 → 통역</p></div></article>
+    </div>
+  </section>
+
+  <section id="s4" aria-labelledby="h4x">
+    <h2 id="h4x"><span>4</span>다녀와서</h2>
+    <p>여행을 남기고, 돈을 나누고, 다녀온 곳을 모아요.</p>
+    <div class="grid">
+      <article class="card"><div class="media tall"><img src="assets/home/diary-sample-top.jpg" alt="여행 일기 예시 — 5월 14일 목요일 바르셀로나, 구엘공원 사진과 일기" width="720" height="1128" loading="lazy"></div><div class="body"><span class="tag">일기 · 예시</span><h3>날짜와 장소마다 사진과 글</h3><p>사진을 고르면 그날 일정에 맞춰 날짜와 장소별로 모여요. 곳마다 한 줄씩 적어 두면 나만의 여행 일기가 돼요.</p><p class="where"><b>어디서</b> 첫 화면 「여행 도구」 → 일기 · 내 정보 → 여행</p></div></article>
+      <article class="card"><div class="media"><video controls muted playsinline preload="none" poster="assets/home/memory-day.jpg" aria-label="추억영상 예시 — 제목 화면에 이어 사진 세 장이 장소 이름과 함께 지나가는 10초 영상"><source src="assets/home/memory-day.mp4" type="video/mp4"></video></div><div class="body"><span class="tag">추억영상 · 예시 10초</span><h3>사진이 영상 한 편이 돼요</h3><p>여행 사진으로 짧은 추억영상을 만들어요. 만든 영상은 함께 간 사람들과 나눌 수 있어요.</p><p class="where"><b>어디서</b> 내 여행 → 「추억」 탭</p></div></article>
+      <article class="card"><div class="body"><span class="tag">정산</span><h3>누가 누구에게 얼마인지</h3><p>함께 간 사람과 결제한 사람을 넣으면, 건마다 함께한 사람끼리 나눠서 누가 누구에게 얼마를 보내면 되는지 알려 줘요.</p><p class="where"><b>어디서</b> 내 여행 → 「비용」 탭 → ⋯ → 「정산하기」 · <a href="/#mf-cards">예시 보기</a></p></div></article>
+      <article class="card"><div class="media"><video controls muted playsinline preload="none" poster="assets/home/myworld-globe.jpg" aria-label="내 여행 지도 — 다녀온 곳이 지구본에 표시되는 실제 앱 화면"><source src="assets/home/myworld-globe.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">영상 · 10초</span><h3>내 여행 지도</h3><p>다녀온 나라와 도시가 지구본에 쌓여요. 여행을 다녀올수록 도시 도장이 늘어요.</p><p class="where"><b>어디서</b> 내 정보 → 「내 여행 지도」</p></div></article>
+    </div>
+  </section>
+
+  <div class="end"><p>영상은 인스타그램에 올리는 대로 여기에도 차례로 더해요.</p><a class="btn" href="/">여행 만들러 가기</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.allabouttrip" target="_blank" rel="noopener">Google Play에서 앱 받기</a><a class="btn ghost" href="https://www.instagram.com/allabouttrip.app/" target="_blank" rel="noopener">인스타그램 보기</a></div>
+</main>
+<script>
+/* 한 번에 하나만 재생 */
+document.addEventListener("play", e => { document.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }); }, true);
+</script>
+</body>
+</html>
