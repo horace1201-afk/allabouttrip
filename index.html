@@ -771,6 +771,10 @@ img{max-width:100%}
 #home4 .my-world .draft-tile,#home4 .my-world .plain-count{padding:16px 18px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:16px;background:var(--panel)}
 #home4 .my-world .trip b,#home4 .my-world .draft-tile b{font-weight:700}
 #home4 .way-chip{display:inline-flex;align-items:center;min-height:24px;margin-left:10px;padding:1px 11px;border-radius:999px;background:var(--orange);color:#fff;font-size:12.5px;line-height:20px;font-weight:700;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+#home4 .try-line{display:flex;align-items:flex-start;gap:10px}
+#home4 .try-line b{flex:none;margin-right:0}
+#home4 .try-ex{display:flex;flex-direction:column;min-width:0}
+@media (max-width:620px){#home4 .try-line{flex-direction:column;gap:2px}}
 #home4 .notice-fold{margin-top:10px}
 #home4 .notice-fold > summary{display:inline-flex;min-height:32px;padding:6px 0;font-size:12px;color:var(--sub);list-style:none}
 #home4 .notice-fold > summary::-webkit-details-marker{display:none}
@@ -859,7 +863,7 @@ img{max-width:100%}
             <div class="voice-status" id="q-voice-status" role="status" aria-live="polite" aria-atomic="true"></div>
           </form>
           <!-- 🆕 12/18 모드니(영아 20:37·20:38): 「이렇게 써 보세요」 + 예시 둘 한 줄 — 글씨만(누르는 단추 ✗) · 언제·누구와·어디로·며칠·다니는 법을 한 문장에 담는 본 -->
-          <p class="try-line" id="try-line"><b>모드니에게 이렇게 말해 보세요</b> 「3월에 부모님과 스위스 9박, 기차로 다니고 싶어요」 · 「2월에 아이 둘과 오사카 3박, 맛집 위주로요」</p>
+          <p class="try-line" id="try-line"><b>모드니에게 이렇게 말해 보세요</b><span class="try-ex"><span>「3월에 부모님과 스위스 9박, 기차로 다니고 싶어요」</span><span>「2월에 아이 둘과 오사카 3박, 맛집 위주로요」</span></span></p>
           <!-- 🆕 12/18 모드니 3단계(지시서 1절 6): 신뢰 한 줄 — N = 발행 코스 실제 수(불러온 뒤에만 보임) -->
           <p class="trust-line" id="trust-line" hidden></p>
           <!-- 🆕 12/18 모드니 4단계(영아 20:35 · 21:59 · 22:05 · 지시서_대문_첫화면보강_20261218 1절 7 · 6절): 「지금 준비하기 좋은 여행」 — 좋은 달(best_months)이 든 코스가 있을 때만 보임(칸이 없거나 비면 구획째 숨김) -->
@@ -909,7 +913,7 @@ img{max-width:100%}
 
       <!-- ④ my 월드 — 이어서 할 여행 · 추천코드(로그인 뒤) · 620 이하 = 지구본·지역 목록도 여기 -->
       <section class="my-world" id="myworld" aria-labelledby="myworld-h">
-        <div class="section-head"><h2 id="myworld-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니와 쌓는 my 월드</h2><button type="button" class="more" data-act="world-globe" id="world-globe-btn">내 여행 지구본 →</button></div>
+        <div class="section-head"><h2 id="myworld-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니와 쌓는 내 여행 지도</h2><button type="button" class="more" data-act="world-globe" id="world-globe-btn">내 여행 지구본 →</button></div>
         <div class="world-summary"><p id="myworld-sub">다녀온 곳도, 가고 싶은 곳도.<br>나의 여행이 차곡차곡 쌓여요.</p><div class="world-links"><button type="button" class="more" data-act="world-list" id="world-list-btn">나의 여행 펼치기 →</button><span class="count" id="world-count" hidden></span></div></div>
         <div class="world-slot" id="world-slot"></div>
         <div id="continue-slot"></div>
@@ -1474,7 +1478,7 @@ function renderContinue(){
   const slot = $("#continue-slot");
   { const wc0 = $("#world-count"); if (wc0){ wc0.hidden = true; wc0.textContent = ""; } }   // 🆕 v4.2 ⑤: 「저장한 여행 N개」 = 로그인·여행 있을 때만(아래서 켬)
   // ④ my 월드 칸 — 게스트 = 로그인 안내(지구본 「내 지구본」 칸과 같은 말)
-  if (!currentUser){ slot.innerHTML = `<div class="side-empty"><b>로그인하면 my 월드가 보여요</b><span>계획한 도시에 집이 생기고, 다녀오면 자라요.</span></div><button type="button" class="secondary" data-act="login">로그인</button>`; return; }
+  if (!currentUser){ slot.innerHTML = `<div class="side-empty"><b>로그인하면 내 여행 지도가 보여요</b><span>계획한 도시에 집이 생기고, 다녀오면 자라요.</span></div><button type="button" class="secondary" data-act="login">로그인</button>`; return; }
   if (S.tripsLoad === "loading"){ slot.innerHTML = ""; return; }
   // 🔴 지피 ✗(10/9 22:18): 저장본 오류 ≠ 여행 없음 — 못 읽었으면 「없어요」 ✗ · 다시 시도
   if (S.tripsLoad === "error"){
@@ -2180,7 +2184,7 @@ const EN_TEXTS = [
 ],
 [
 "#myworld-h",
-"<span class=\"face-shell h-face\" aria-hidden=\"true\"><img src=\"assets/home/modni-a-refined.svg\" alt=\"\"></span>My world, built with Modni"
+"<span class=\"face-shell h-face\" aria-hidden=\"true\"><img src=\"assets/home/modni-a-refined.svg\" alt=\"\"></span>My travel map, built with Modni"
 ],
 [
 "#myworld-sub",
@@ -2416,7 +2420,7 @@ const EN_TEXTS = [
 ],
 [
 "#try-line",
-"<b>Tell Modni like this</b> “Switzerland with my parents in March, 9 nights by train” · “Osaka with two kids in February, 3 nights, food first”"
+"<b>Tell Modni like this</b><span class=\"try-ex\"><span>“Switzerland with my parents in March, 9 nights by train”</span><span>“Osaka with two kids in February, 3 nights, food first”</span></span>"
 ],
 [
 "#chat-q",
