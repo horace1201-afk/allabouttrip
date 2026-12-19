@@ -24,6 +24,11 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 h1{margin:0;font-size:30px;line-height:40px;letter-spacing:-.6px}
 h1 b{color:var(--orange)}
 .lead{margin:8px 0 0;color:var(--sub)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.intro .media{flex:0 0 auto;border:0;border-right:1px solid var(--line);padding:14px}
+.intro .media video{max-height:380px;border-radius:14px;border:1px solid var(--line)}
+.intro .body{flex:1 1 280px}
+@media (max-width:620px){.intro .media{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line)}}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;font-weight:700;text-decoration:none}
 .jump a span{margin-right:6px;color:var(--orange)}
@@ -56,6 +61,7 @@ h3{margin:0;font-size:18px;line-height:27px;letter-spacing:-.3px}
 <main>
   <h1><b>모드니</b> 사용법</h1>
   <p class="lead">여행 순서대로 따라가면 돼요. 영상은 눌러야 재생되고, 그림은 모두 실제 앱 화면이에요.</p>
+  <div class="intro"><div class="media tall"><video controls playsinline preload="none" poster="assets/howto/intro.jpg" aria-label="모드니 소개 영상 — 말만 하면 일정, 메뉴판 읽기, 영수증 정산, 호텔 예약까지 43초"><source src="assets/howto/intro.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">소개 영상 · 43초</span><h3>모드니가 해 주는 일, 한 번에 보기</h3><p>말만 하면 일정이 나오고, 메뉴판을 읽어 주고, 영수증을 찍으면 누가 얼마인지 나눠 줘요. 먼저 이 영상으로 전체를 훑어본 뒤, 아래에서 여행 순서대로 하나씩 보세요.</p></div></div>
   <ul class="jump">
     <li><a href="#s1"><span>1</span>여행 만들기</a></li>
     <li><a href="#s2"><span>2</span>떠나기 전</a></li>
