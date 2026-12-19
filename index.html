@@ -749,7 +749,11 @@ img{max-width:100%}
 #home4 .mf-table tr.sum th,#home4 .mf-table tr.sum td{border-bottom:0;font-weight:700}
 #home4 .mf-who{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0!important;color:var(--ink)!important}
 #home4 .mf-who span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px}
-@media (min-width:621px){ #home4.guest .page > .my-world{margin-top:20px;padding-top:0;border-top:0} #home4.guest .page > .my-world > :not(.share-row){display:none} }
+/* 🔴 12/19 모드니(영아 09:34 「my 월드는 이 동영상을 편집해서 넣어 줘」): 로그인 전에도 my 월드를 보여 줌 = 왼쪽 글·단추 + 오른쪽 앱 화면 영상 */
+#home4 .mw-demo{margin:0 0 16px;max-width:300px}
+#home4 .mw-demo video{display:block;width:100%;height:auto;aspect-ratio:480/624;border:1px solid var(--line);border-radius:20px;background:#f7f4ee;box-shadow:0 10px 30px rgba(31,47,39,.10)}
+#home4 .mw-demo figcaption{margin-top:8px;font-size:12px;line-height:18px;color:var(--sub);text-align:center}
+@media (min-width:900px){ #home4 .my-world{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-content:start} #home4 .my-world > *{grid-column:1} #home4 .my-world > .mw-demo{grid-column:2;grid-row:1 / span 12;margin:0} }
 .brand .word-modni{color:var(--orange);font-weight:700}
 @media (max-width:359px){.brand .word-modni{display:none}}
 #home4 .hero-sub{display:flex;align-items:center;gap:8px}
@@ -902,7 +906,8 @@ img{max-width:100%}
 
       <!-- ④ my 월드 — 이어서 할 여행 · 추천코드(로그인 뒤) · 620 이하 = 지구본·지역 목록도 여기 -->
       <section class="my-world" id="myworld" aria-labelledby="myworld-h">
-        <div class="section-head"><h2 id="myworld-h">my 월드</h2><button type="button" class="more" data-act="world-globe" id="world-globe-btn">내 여행 지구본 →</button></div>
+        <figure class="mw-demo"><video id="mw-video" muted loop playsinline preload="none" poster="assets/home/myworld-globe.jpg" aria-label="앱의 내 여행 지도 화면 — 다녀온 도시마다 집이 선 지구본을 돌려 보는 모습"><source src="assets/home/myworld-globe.mp4" type="video/mp4"></video><figcaption id="mw-cap">앱 「내 여행 지도」 — 다녀온 도시마다 집이 생겨요</figcaption></figure>
+        <div class="section-head"><h2 id="myworld-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니와 쌓는 my 월드</h2><button type="button" class="more" data-act="world-globe" id="world-globe-btn">내 여행 지구본 →</button></div>
         <div class="world-summary"><p id="myworld-sub">다녀온 곳도, 가고 싶은 곳도.<br>나의 여행이 차곡차곡 쌓여요.</p><div class="world-links"><button type="button" class="more" data-act="world-list" id="world-list-btn">나의 여행 펼치기 →</button><span class="count" id="world-count" hidden></span></div></div>
         <div class="world-slot" id="world-slot"></div>
         <div id="continue-slot"></div>
@@ -927,7 +932,7 @@ img{max-width:100%}
           <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><div class="mf-ex"><span id="mf-guide-s">구엘공원 · 바르셀로나</span><b id="mf-guide-b">안 팔린 주택지가 모두의 공원이 된 곳</b><em class="mf-body" id="mf-guide-x">부자들의 주택지로 시작했다가 안 팔려서 모두의 공원이 되었어요. 구엘 백작이 영국의 전원도시를 본떠 구상했어요. 그래서 이름도 카탈루냐어 파르크가 아니라 영어식 파크예요. …</em></div><button type="button" class="mf-btn" data-sound="guide"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-guide-t">해설 들어 보기</span></button></article>
           <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진</span><b id="mf-docent-b">모나리자 — 웃는 얼굴 앞의 유리</b><em class="mf-body" id="mf-docent-x">모나리자는 두꺼운 유리 뒤에 걸려 있어요. 1911년에 도난당한 적이 있고, 그 뒤로도 여러 번 공격을 받았기 때문이에요. …</em></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
           <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><div class="mf-ex"><span id="mf-menu-s">「야키토리 하나랑 생맥주 하나 주세요」</span><b id="mf-menu-b">焼き鳥を一つと、生ビールを一つください。</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><div class="mf-ex"><span id="mf-talk-s">「이 근처 약국이 어디예요?」</span><b id="mf-talk-b">この近くに薬局はありますか？</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">일본어로 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><div class="mf-ex"><span id="mf-talk-s">「이 근처 약국이 어디예요?」</span><b id="mf-talk-b">Où est la pharmacie la plus proche ?</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">프랑스어로 들어 보기</span></button></article>
           <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 화면 시안 크게 보기"><span class="mf-thumbs"><i style="background-position:50% 36%"></i><i style="background-position:12% 71%"></i><i style="background-position:88% 71%"></i></span><span id="mf-diary-s">DAY 2 · 바르셀로나 — 타일 벤치에 잠시 앉아, 바르셀로나를 내려다봤다</span></button></article>
           <article class="mf-card mf-wide"><details class="mf-settle" open><summary><span><strong id="mf-cost-h">비용과 정산</strong><span id="mf-cost-p">예약 금액과 영수증이 모여서, 여행이 끝나면 누가 누구에게 얼마인지까지</span></span><i class="mf-btn" aria-hidden="true"><span class="when-closed" id="mf-cost-o">정산서 보기 ▾</span><span class="when-open" id="mf-cost-c">정산서 접기 ▴</span></i></summary>
             <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나</p>
@@ -1440,7 +1445,7 @@ function renderReady(){
   $("#ready-cards").innerHTML = pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3).map(x => readyCardHtml(x.c, L)).join(""); armReadyCards();
   // 지구본: 그 계절에 좋은 코스가 있는 대륙 = 연노랑 + 딱지 「다가오는 봄에 좋은 곳」
   S.goodRegions = new Set(cur.list.map(x => x.region).filter(Boolean));
-  if (note && S.goodRegions.size){ note.innerHTML = `<i aria-hidden="true"></i>${esc(L === "en" ? `Good for ${cur.short} · ${cur.span}` : `${cur.short}에 좋은 곳 · ${cur.span} 출발`)}`; }
+  if (note && S.goodRegions.size){ note.innerHTML = `<i aria-hidden="true"></i>${esc(L === "en" ? `Yellow = good for ${cur.short}` : `노란 곳 = ${cur.short}에 좋은 곳`)}`; }
 }
 function renderBand(){
   // 🆕 v4.1 A: 입력 아래 카드 → 🔴 12/18 모드니: 맨 위 얇은 띠(자리만 옮김 · 내용·열기 길 그대로) — D-day · 전체 여행명(2줄) · 출발일·박수 · 「열기 →」(종전 openTripId 길 그대로)
@@ -1775,7 +1780,7 @@ function renderDiscovery(){
   // D: 「전체」 + 7개 항상(로딩·실패·0개여도 골격 그대로) · 🆕 12/18 모드니: 4칸 두 줄 격자 + 칸마다 수(불러오는 중·실패·로그인 전 내 여행 = 수 ✗)
   const counts = {}; items.forEach(it => { counts[it.region] = (counts[it.region] || 0) + 1; });
   const num = (n) => loading || failed || (S.tab === "mine" && !currentUser) ? "" : `<span class="n">${n}</span>`;
-  regionsEl.innerHTML = `<button type="button" data-region="all" aria-pressed="${S.region === "all"}">${L === "en" ? "All" : "전체"}${num(items.length)}</button>` + REGIONS.map(r => `<button type="button" data-region="${r.id}" aria-pressed="${S.region === r.id}">${esc(L === "en" ? r.en : r.name)}${num(counts[r.id] || 0)}</button>`).join("");
+  regionsEl.innerHTML = `<button type="button" data-region="all" aria-pressed="${S.region === "all"}">${L === "en" ? "All" : "전체"}${num(items.length)}</button>` + REGIONS.filter(r => (counts[r.id] || 0) > 0 || S.region === r.id).map(r => `<button type="button" data-region="${r.id}" aria-pressed="${S.region === r.id}">${esc(L === "en" ? r.en : r.name)}${num(counts[r.id] || 0)}</button>`).join("");
   const region = REGIONS.find(r => r.id === S.region), rname = region ? (L === "en" ? region.en : region.name) : "";
   const heading = $("#picks-title"), count = $("#picks-count");
   if (heading) heading.textContent = S.tab === "mine" ? [rname, L === "en" ? "My trips" : "내 여행"].filter(Boolean).join(" · ")
@@ -1868,7 +1873,7 @@ const MF_SOUND = {
   guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/04496648-0f7f-4de9-b89e-c72b3f605266_v2.mp3" },
   docent: { lang: "ko-KR", text: "모나리자는 두꺼운 유리 뒤에 걸려 있어요. 1911년에 도난당한 적이 있고, 그 뒤로도 여러 번 공격을 받았기 때문이에요." },
   menu: { lang: "ja-JP", text: "焼き鳥を一つと、生ビールを一つください。" },
-  talk: { lang: "ja-JP", text: "この近くに薬局はありますか？" } };
+  talk: { lang: "fr-FR", text: "Où est la pharmacie la plus proche ?" } };
 let mfAudio = null, mfBtn = null;
 function mfStop(){ if (mfAudio){ mfAudio.pause(); mfAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); if (mfBtn){ mfBtn.removeAttribute("aria-pressed"); mfBtn = null; } }
 function mfPlay(btn){
@@ -1882,6 +1887,9 @@ function mfPlay(btn){
 }
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sound]"); if (b) mfPlay(b); });
 if (!("speechSynthesis" in window)) document.querySelectorAll('[data-sound]:not([data-sound="guide"])').forEach(b => { b.hidden = true; });
+{ const v = document.getElementById("mw-video");   // 보일 때만 돌고 안 보이면 멈춤 · 움직임 줄이기 = 멈춘 그림 + 재생 단추
+  if (v){ if (reduceMotion || !("IntersectionObserver" in window)) v.controls = true;
+    else new IntersectionObserver((es) => { for (const e of es){ if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); } }, { threshold: .35 }).observe(v); } }
 function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else window.open("assets/home/diary-barcelona-concept.jpg", "_blank", "noopener"); }
 function closeDiary(){ const d = $("#diary-dialog"); if (d && d.open) d.close(); }
 function renderPopular(){
@@ -2155,7 +2163,7 @@ const EN_TEXTS = [
 ],
 [
 "#myworld-h",
-"My world"
+"<span class=\"face-shell h-face\" aria-hidden=\"true\"><img src=\"assets/home/modni-a-refined.svg\" alt=\"\"></span>My world, built with Modni"
 ],
 [
 "#myworld-sub",
@@ -2271,7 +2279,7 @@ const EN_TEXTS = [
 ],
 [
 "#mf-talk-t",
-"Hear it in Japanese"
+"Hear it in French"
 ],
 [
 "#mf-diary-h",
@@ -2308,6 +2316,10 @@ const EN_TEXTS = [
 [
 "#mf-cost-w",
 "Who pays whom"
+],
+[
+"#mw-cap",
+"My travel map in the app — a house appears in every city you visit"
 ],
 [
 "#feat-sub",
