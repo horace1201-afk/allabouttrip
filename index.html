@@ -778,12 +778,12 @@ img{max-width:100%}
 #home4 .search4 .search-row textarea::placeholder{color:#b3aea6}   /* 🔴 12/19 영아 17:21 「5월에… 이 글씨가 좀 더 흐려야 해」 — 예시 글은 쓴 글처럼 보이지 않게 */
 #home4 .mf-shot{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f4f1ea}
 #home4 .mf-shot img{display:block;width:100%;height:auto}
-#home4 .mf-card:nth-child(n+4) .mf-shot{max-width:420px}
+#home4 .mf-card:nth-child(n+5) .mf-shot{max-width:420px}
 #home4 .mf-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(244,88,28,.28);border:2px solid rgba(244,88,28,.75);opacity:0;pointer-events:none}
-#home4 .mf-card:has(.mf-btn[aria-pressed="true"]) .mf-tap{animation:mfTap .9s ease-out 1}
+
 @keyframes mfTap{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1)}60%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.9)}}
 #home4 .mf-playing{position:absolute;left:10px;bottom:10px;display:none;align-items:flex-end;gap:3px;height:26px;padding:6px 9px;border-radius:999px;background:rgba(31,47,39,.78)}
-#home4 .mf-card:has(.mf-btn[aria-pressed="true"]) .mf-playing{display:inline-flex}
+#home4 .mf-card:has([data-sound][aria-pressed="true"]) .mf-playing{display:inline-flex}
 #home4 .mf-playing b{width:3px;height:6px;border-radius:2px;background:#fff;animation:mfBar .7s ease-in-out infinite alternate}
 #home4 .mf-playing b:nth-child(2){animation-delay:.15s}#home4 .mf-playing b:nth-child(3){animation-delay:.3s}#home4 .mf-playing b:nth-child(4){animation-delay:.45s}
 @keyframes mfBar{to{height:14px}}
@@ -836,6 +836,18 @@ img{max-width:100%}
 /* ═══ 12/19 모드니(영아 19:41 「추억 일기 예시 = 날짜·장소·사진+일기 · 더 길게」 「정산표 = 실제 앱 · 멤버마다 보내는 정산표」) ═══ */
 #home4 .howto-more{margin:16px 0 0;text-align:center}
 #home4 .howto-more a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid var(--green-line);border-radius:999px;background:var(--panel);font-size:14px;font-weight:700;color:var(--green);text-decoration:none}
+/* 12/19 모드니(영아 20:51 「아래 단추 말고 그림 속 단추를 누르면 나오게 · 실제 앱 쓰는 느낌」): 그림 속 단추 자리에 투명 단추 */
+#home4 .mf-hot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+#home4 .mf-hot::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid rgba(217,99,50,.85);animation:mfHot 1.8s ease-in-out infinite}
+#home4 .mf-hot[aria-pressed="true"]::after{animation:none;border-color:rgba(217,99,50,.95);box-shadow:0 0 0 4px rgba(217,99,50,.22)}
+#home4 .mf-hot:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@keyframes mfHot{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+#home4 .mf-hot-menu{background:#2f6b4a;color:#fff}
+#home4 .mf-hot-menu .mf-hot-l{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;font-size:clamp(13px,1.25vw,17px);font-weight:700}
+#home4 .mf-hot-menu[aria-pressed="true"]{background:transparent}#home4 .mf-hot-menu[aria-pressed="true"] .mf-hot-l{visibility:hidden}
+#home4 .mf-hint{margin:0!important;font-size:13px!important;line-height:20px!important;color:var(--sub)!important}
+#home4 .mf-playing{left:auto;right:10px;top:10px;bottom:auto}
+@media (prefers-reduced-motion:reduce){#home4 .mf-hot::after{animation:none;opacity:.8}}
 #home4 .mf-diary{display:flex;flex-direction:column;gap:8px;text-align:left}
 #home4 .mf-dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;line-height:20px;color:var(--sub)}
 #home4 .mf-dhead b{font-size:15px;font-weight:700;color:var(--ink)}
@@ -1014,10 +1026,10 @@ img{max-width:100%}
         <p class="feat-sub" id="feat-sub">계획만 짜고 끝나지 않아요. 가서 쓰는 기능을 직접 눌러 보세요.</p>
         <!-- 🔴 12/19 모드니(영아 07:36 「옛날 것이 왜 들어가 있어 · 통역·메뉴판까지 다 넣기로 했잖아」 · 목업 05 · 지시서_대문_첫화면보강 1절 9): 여섯 칸 = 여행 가이드 · 찍어서 도슨트 · 메뉴판 읽기 · 통역 · 일기와 추억영상 · 비용과 정산(넓은 한 줄) · 소리는 누를 때만 · 한 번에 하나 -->
         <div class="mf-cards" id="mf-cards">
-          <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><span class="mf-shot"><img src="assets/home/gate-guide.jpg" width="640" height="auto" loading="lazy" alt="앱의 장소 카드 — 알함브라 궁전 사진과 음성 가이드 단추"><i class="mf-tap" style="left:20%;top:89%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-guide-s">알함브라 궁전 · 그라나다</span><b id="mf-guide-b">항복으로 넘겨져 손상 없이 남은 궁전</b><em class="mf-body" id="mf-guide-x">알함브라는 공격으로 함락된 게 아니라 항복으로 넘겨졌고, 그 덕에 궁전 자체는 손상 없이 남았어요. 나스르 왕조의 무함마드 일세가 짓기 시작한 이 궁정의 이름은 아랍어로 ‘붉은 요새’인데, 점토의 산화철 때문에 붉은빛을 띤다고 설명돼요. …</em></div><button type="button" class="mf-btn" data-sound="guide"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-guide-t">해설 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><span class="mf-shot"><img src="assets/home/gate-docent.jpg" width="640" height="auto" loading="lazy" alt="앱의 찍어서 도슨트 화면 — 찍은 사진에서 모나리자를 알아보고 「하루 만에 유명해진 초상화」 이야기를 들려주는 모습"><i class="mf-tap" style="left:50%;top:93%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진 · 모나리자</span><b id="mf-docent-b">하루 만에 유명해진 초상화</b><em class="mf-body" id="mf-docent-x">이 그림에는 눈썹이 없어요. 얼굴을 가까이 들여다보면 이마 위에 털 한 올 보이지 않죠. 원래 없던 건지, 오랜 세월 닦이고 덧칠을 지우는 사이 사라진 건지는 아직도 말이 갈려요. …</em></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><span class="mf-shot"><img src="assets/home/gate-menu.jpg" width="640" height="auto" loading="lazy" alt="앱의 메뉴판 읽기 화면 — 메뉴 12개를 우리말로 읽어 준 목록"><i class="mf-tap" style="left:50%;top:60%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-menu-s">「야키토리 하나랑 생맥주 하나 주세요」</span><b id="mf-menu-b">焼き鳥を一つと、生ビールを一つください。</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><span class="mf-shot"><img src="assets/home/gate-talk.jpg" width="640" height="auto" loading="lazy" alt="앱의 통역 화면 — 한국어로 말하면 일본어로 바꿔 주는 대화"><i class="mf-tap" style="left:86%;top:48%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-talk-s">「가라아게 매워요?」</span><b id="mf-talk-b">唐揚げは辛いですか？</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">일본어로 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><span class="mf-shot"><img src="assets/home/gate-guide.jpg" width="640" height="auto" loading="lazy" alt="앱의 장소 카드 — 알함브라 궁전 사진과 음성 가이드 단추"><button type="button" class="mf-hot" data-sound="guide" style="left:4.4%;top:82.4%;width:31%;height:12.9%;border-radius:999px" aria-label="알함브라 궁전 음성 가이드 듣기"></button><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-guide-s">알함브라 궁전 · 그라나다</span><b id="mf-guide-b">항복으로 넘겨져 손상 없이 남은 궁전</b><em class="mf-body" id="mf-guide-x">알함브라는 공격으로 함락된 게 아니라 항복으로 넘겨졌고, 그 덕에 궁전 자체는 손상 없이 남았어요. 나스르 왕조의 무함마드 일세가 짓기 시작한 이 궁정의 이름은 아랍어로 ‘붉은 요새’인데, 점토의 산화철 때문에 붉은빛을 띤다고 설명돼요. …</em></div><p class="mf-hint" id="mf-guide-t">그림 속 「▶ 음성 가이드」를 눌러 보세요</p></article>
+          <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><span class="mf-shot"><img src="assets/home/gate-docent.jpg" width="640" height="auto" loading="lazy" alt="앱의 찍어서 도슨트 화면 — 찍은 사진에서 모나리자를 알아보고 「하루 만에 유명해진 초상화」 이야기를 들려주는 모습"><button type="button" class="mf-hot" data-sound="docent" style="left:6.7%;top:89.7%;width:86.9%;height:8.7%;border-radius:14px" aria-label="모나리자 이야기 듣기"></button><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진 · 모나리자</span><b id="mf-docent-b">하루 만에 유명해진 초상화</b><em class="mf-body" id="mf-docent-x">이 그림에는 눈썹이 없어요. 얼굴을 가까이 들여다보면 이마 위에 털 한 올 보이지 않죠. 원래 없던 건지, 오랜 세월 닦이고 덧칠을 지우는 사이 사라진 건지는 아직도 말이 갈려요. …</em></div><p class="mf-hint" id="mf-docent-t">그림 속 「듣기」를 눌러 보세요</p></article>
+          <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><span class="mf-shot"><img src="assets/home/gate-menu.jpg" width="640" height="auto" loading="lazy" alt="앱의 주문 화면 — 「注文お願いします。これをください。」와 고른 메뉴 목록, 점원에게 읽어 주기 단추"><button type="button" class="mf-hot mf-hot-menu" data-sound="menu" style="left:4.9%;top:43.7%;width:90.3%;height:12.9%;border-radius:14px" aria-label="점원에게 읽어 주기"><span class="mf-hot-l"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span id="mf-menu-hl">점원에게 읽어 주기</span></span></button><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-menu-s">「주문할게요. 이거 주세요.」</span><b id="mf-menu-b">注文お願いします。これをください。</b></div><p class="mf-hint" id="mf-menu-t">그림 속 「점원에게 읽어 주기」를 눌러 보세요</p></article>
+          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><span class="mf-shot"><img src="assets/home/gate-talk.jpg" width="640" height="auto" loading="lazy" alt="앱의 통역 화면 — 한국어로 말하면 일본어로 바꿔 주는 대화"><button type="button" class="mf-hot" data-sound="talk" style="left:58%;top:49%;width:36%;height:26%;border-radius:18px" aria-label="일본어로 들어 보기"></button><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-talk-s">「가라아게 매워요?」</span><b id="mf-talk-b">唐揚げは辛いですか？</b></div><p class="mf-hint" id="mf-talk-t">그림 속 초록 말풍선을 눌러 보세요</p></article>
           <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 예시 전체 보기"><span class="mf-dhead"><b id="mf-diary-d">2일차 · 5월 14일 목요일</b><span id="mf-diary-c">바르셀로나</span></span><span class="mf-thumbs"><i style="background:url(assets/home/diary-s1.jpg) center/cover"></i><i style="background:url(assets/home/diary-s2.jpg) center/cover"></i><i style="background:url(assets/home/diary-s3.jpg) center/cover"></i></span><span class="mf-dplace" id="mf-diary-pl">구엘공원 · 오전 9시 30분</span><span class="mf-dtext" id="mf-diary-s">아침 일찍 올라오길 잘했다. 타일 벤치에 앉으니 바르셀로나가 한눈에 내려다보이고, 멀리 바다까지 반짝였다. 깨진 타일 조각을 하나하나 붙여 만들었다는 벤치는 생각보다 등이 편해서, 넷이 한참을 말없이 앉아 있었다.</span><span class="mf-dmore" id="mf-diary-m">일기 전체 보기 ›</span><span class="mf-vlabel" id="mf-diary-v">이날 사진으로 만든 추억영상 · 예시 10초</span><video class="mf-memvid" data-autoplay muted loop playsinline preload="none" poster="assets/home/memory-day.jpg" aria-label="추억영상 예시 — 제목 화면에 이어 그날 사진 세 장이 장소 이름과 함께 지나가는 10초 영상"><source src="assets/home/memory-day.mp4" type="video/mp4"></video></button></article>
           <article class="mf-card mf-wide"><details class="mf-settle"><summary><span><strong id="mf-cost-h">비용과 정산</strong><span id="mf-cost-p">예약 금액과 영수증이 모여서, 여행이 끝나면 누가 누구에게 얼마인지까지</span><span class="st-mini" id="st-mini"></span></span><i class="mf-btn" aria-hidden="true"><span class="when-closed" id="mf-cost-o">정산서 보기 ▾</span><span class="when-open" id="mf-cost-c">정산서 접기 ▴</span></i></summary>
             <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나(정희) · 함께한 사람끼리만 나눠요</p>
@@ -1995,7 +2007,7 @@ function renderSchedule(){
 const MF_SOUND = {   // 🔴 12/19 모드니(영아 17:22 「구엘공원 음성과 글이 달라 · 모나리자가 기계음 → 구글 음성으로」): 넷 다 **구글 음성(Chirp3-HD)으로 미리 만든 파일** · 화면에 보이는 글 그대로 읽음 · 누를 때 새로 만들지 않음(비용 0)
   guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/seed-audio/place_story_g2/9b013471-fb3c-4c67-ae52-225119b36748/n1/8fa75a3b8b8388f993e668be53c29ec934232fd16884f9b4fe5c74ec990364a9/Aoede-r1-pause100.mp3" },   // 알함브라 궁전 실제 해설(앱에서 듣는 그 파일)
   docent: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/a2/a2615b76edc220a2b798e29806d93abb5e245b24f5cf5e459e73d462e40b70c5.mp3" },   // 모나리자 실제 도슨트 글(docent_work_jobs 6cc54ad0 · 「하루 만에 유명해진 초상화」) 앞 다섯 문장
-  menu: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/c4/c44d5d435df6375958a1e09f35a9b7df913a28a9c469dfb6d4f6f1b31a441a0f.mp3" },
+  menu: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/3a/3a08496faef60f12fa2556691bf89f036da7f3416275e47eac2da8eb41bbdeb3.mp3" },
   talk: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/70/70d358236e2087da4bc73b6ac2432099dae3f4b395db5cfdbd9c84a8ba2d9317.mp3" } };
 let mfAudio = null, mfBtn = null;
 function mfStop(){ if (mfAudio){ mfAudio.pause(); mfAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); if (mfBtn){ mfBtn.removeAttribute("aria-pressed"); mfBtn = null; } }
@@ -2390,7 +2402,7 @@ const EN_TEXTS = [
 ],
 [
 "#mf-guide-t",
-"Listen to the guide (Korean)"
+"Tap “▶ 음성 가이드” in the picture (Korean audio)"
 ],
 [
 "#mf-docent-h",
@@ -2410,7 +2422,7 @@ const EN_TEXTS = [
 ],
 [
 "#mf-docent-t",
-"Listen to the story (Korean)"
+"Tap “듣기” in the picture (Korean audio)"
 ],
 [
 "#mf-menu-h",
@@ -2422,10 +2434,14 @@ const EN_TEXTS = [
 ],
 [
 "#mf-menu-s",
-"\"One yakitori and one draft beer, please.\""
+"\"I'd like to order. This one, please.\""
 ],
 [
 "#mf-menu-t",
+"Tap the green button in the picture"
+],
+[
+"#mf-menu-hl",
 "Read it to the waiter"
 ],
 [
@@ -2442,7 +2458,7 @@ const EN_TEXTS = [
 ],
 [
 "#mf-talk-t",
-"Hear it in Japanese"
+"Tap the green bubble in the picture"
 ],
 [
 "#mf-diary-h",
