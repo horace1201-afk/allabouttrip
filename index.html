@@ -2005,8 +2005,8 @@ function renderSchedule(){
 /* 🆕 10/11 창3(목업 v9 · 영아 20:19): 추천코드 입력 줄(문구 표 · 그리기 · 보내기 · referral_redeem RPC 호출) 삭제 — 앱·웹 같게 · 공유코드 줄만 남김 */
 /* ── 일기 시안 크게 보기(닫기 · Esc · 연 단추로 초점 복귀) ── */
 const MF_SOUND = {   // 🔴 12/19 모드니(영아 17:22 「구엘공원 음성과 글이 달라 · 모나리자가 기계음 → 구글 음성으로」): 넷 다 **구글 음성(Chirp3-HD)으로 미리 만든 파일** · 화면에 보이는 글 그대로 읽음 · 누를 때 새로 만들지 않음(비용 0)
-  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/seed-audio/place_story_g2/9b013471-fb3c-4c67-ae52-225119b36748/n1/8fa75a3b8b8388f993e668be53c29ec934232fd16884f9b4fe5c74ec990364a9/Aoede-r1-pause100.mp3" },   // 알함브라 궁전 실제 해설(앱에서 듣는 그 파일)
-  docent: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/a2/a2615b76edc220a2b798e29806d93abb5e245b24f5cf5e459e73d462e40b70c5.mp3" },   // 모나리자 실제 도슨트 글(docent_work_jobs 6cc54ad0 · 「하루 만에 유명해진 초상화」) 앞 다섯 문장
+  guide: { rate: 1.2, url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/seed-audio/place_story_g2/9b013471-fb3c-4c67-ae52-225119b36748/n1/8fa75a3b8b8388f993e668be53c29ec934232fd16884f9b4fe5c74ec990364a9/Aoede-r1-pause100.mp3" },   // 알함브라 궁전 실제 해설(앱에서 듣는 그 파일)
+  docent: { rate: 1.2, url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/a2/a2615b76edc220a2b798e29806d93abb5e245b24f5cf5e459e73d462e40b70c5.mp3" },   // 모나리자 실제 도슨트 글(docent_work_jobs 6cc54ad0 · 「하루 만에 유명해진 초상화」) 앞 다섯 문장
   menu: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/3a/3a08496faef60f12fa2556691bf89f036da7f3416275e47eac2da8eb41bbdeb3.mp3" },
   talk: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/70/70d358236e2087da4bc73b6ac2432099dae3f4b395db5cfdbd9c84a8ba2d9317.mp3" } };
 let mfAudio = null, mfBtn = null;
@@ -2015,7 +2015,7 @@ function mfPlay(btn){
   const was = mfBtn === btn; mfStop(); if (was) return;
   const s = MF_SOUND[btn.dataset.sound]; if (!s) return;
   const done = () => { if (mfBtn === btn){ btn.removeAttribute("aria-pressed"); mfBtn = null; mfAudio = null; } };
-  if (s.url){ mfAudio = new Audio(s.url); mfAudio.addEventListener("ended", done); mfAudio.addEventListener("error", done); mfAudio.play().catch(done); }
+  if (s.url){ mfAudio = new Audio(s.url); if (s.rate){ mfAudio.defaultPlaybackRate = s.rate; mfAudio.playbackRate = s.rate; mfAudio.preservesPitch = true; } mfAudio.addEventListener("ended", done); mfAudio.addEventListener("error", done); mfAudio.play().catch(done); }
   else if ("speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(s.text), t0 = Date.now(); u.lang = s.lang; u.rate = .95;
     const fin = () => { done(); if (Date.now() - t0 < 500){ const t = btn.querySelector("span"); if (t) t.textContent = lang === "en" ? "No voice for this language on this device" : "이 기기에는 이 말을 읽는 목소리가 없어요"; } };   // 바로 끝남 = 그 말 목소리가 없는 기기 → 눌렀는데 아무 일 없는 것처럼 보이지 않게 알림
     u.onend = fin; u.onerror = fin; window.speechSynthesis.speak(u); }
