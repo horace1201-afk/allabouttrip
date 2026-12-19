@@ -810,7 +810,8 @@ img{max-width:100%}
 #home4 .schedule-sample,#home4 .guide-sample{border:0;border-radius:12px;background:var(--soft)}
 #home4 .sample-audio{justify-content:flex-start;margin-top:10px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
 #home4 .diary-image{border-radius:12px}
-@media (min-width:621px){ #home4.guest .page{display:flex;flex-direction:column} #home4.guest .page > .my-world{order:3} #home4.guest .page > .app-footer{order:4} }
+/* 🔴 12/19 모드니(영아 17:18 「내 여행 지도와 여행 중에도 순서가 바뀌었어」): 로그인해도 같은 순서 = 「여행 중에도」 → 「내 여행 지도」(그림으로 확인받은 순서 · 폰 폭은 지구본이 내 여행 지도 안이라 종전 그대로) */
+@media (min-width:621px){ #home4 .page{display:flex;flex-direction:column} #home4 .page > .my-world{order:3} #home4 .page > .app-footer{order:4} }
 </style>
 </head>
 <body>
