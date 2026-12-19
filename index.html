@@ -1523,8 +1523,8 @@ function routeArtSvg(c){
   const P = xy.map(q => q.map(v => v.toFixed(1)).join(",")).join(" "), n = xy.length, dur = n > 1 ? Math.min(.5 + n * .12, 1.1) : .4;
   // 이동 화살표 = 구간 가운데 작은 세모(가는 쪽을 봄 · 선이 지나갈 때 나타남)
   const arrows = xy.slice(1).map((q, i) => { const p0 = xy[i], dx = q[0] - p0[0], dy = q[1] - p0[1]; if (Math.hypot(dx, dy) < 22) return "";
-    return `<path class="lb ar" style="--i:${i + .5}" d="M-4.500 -4L4.500 0L-4.500 4z" fill="#286044" stroke="#fff" stroke-width="1" stroke-linejoin="round" transform="translate(${(p0[0] + dx / 2).toFixed(1)} ${(p0[1] + dy / 2).toFixed(1)}) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)})"/>`; }).join("");
-  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>${arrows}<circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${xy[0][0].toFixed(1)}" cy="${xy[0][1].toFixed(1)}" r="7" fill="none" stroke="#286044" stroke-width="1.500"/>`;
+    return `<path class="lb ar" style="--i:${i + .5}" d="M-3 -2.200L3.600 0L-3 2.200z" fill="#286044" stroke="#fff" stroke-width=".7" stroke-linejoin="round" transform="translate(${(p0[0] + dx / 2).toFixed(1)} ${(p0[1] + dy / 2).toFixed(1)}) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)})"/>`; }).join("");
+  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>${arrows}<circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${xy[0][0].toFixed(1)}" cy="${xy[0][1].toFixed(1)}" r="7" fill="none" stroke="#286044" stroke-width="1.500"/>`;
   // 도시 이름 + 박 수 딱지(같은 도시는 한 번 · 위/아래는 가운데 줄 기준 · 가장자리는 안쪽으로 맞춤)
   const nights = cityNights(c), seenName = new Set(), only = !pts.length ? (firstCity(c) || "") : "", unit = lang === "en" ? "n" : "박";
   // 글자끼리 겹치지 않게: 위/아래 → 반대쪽 → 한 줄 더 떨어뜨림 순으로 빈 자리를 찾고, 끝내 없으면 그 도시 글은 뺌(점은 남음)
@@ -1537,7 +1537,7 @@ function routeArtSvg(c){
       boxes.push(bx);
       return `<text class="lb" style="--i:${o.i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(o.name)}${nn ? ` <tspan class="nn">${nn}${unit}</tspan>` : ""}</text>`; }
     return ""; }).join("");
-  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 5.5 : 4.5}" fill="#286044" stroke="#fff" stroke-width="2"/>`).join("")}${lab}</svg>`;
+  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 4.5 : 3.6}" fill="#286044" stroke="#fff" stroke-width="1.600"/>`).join("")}${lab}</svg>`;
 }
 function readyCardHtml(c, L){
   const n = c.nights, scene = String(c.scene_line || "").trim(), good = monthsLabel(bestMonthsOf(c), L);
