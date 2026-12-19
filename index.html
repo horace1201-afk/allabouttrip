@@ -1907,11 +1907,11 @@ function renderSchedule(){
 }
 /* 🆕 10/11 창3(목업 v9 · 영아 20:19): 추천코드 입력 줄(문구 표 · 그리기 · 보내기 · referral_redeem RPC 호출) 삭제 — 앱·웹 같게 · 공유코드 줄만 남김 */
 /* ── 일기 시안 크게 보기(닫기 · Esc · 연 단추로 초점 복귀) ── */
-const MF_SOUND = {
-  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/04496648-0f7f-4de9-b89e-c72b3f605266_v2.mp3" },
-  docent: { lang: "ko-KR", text: "모나리자는 두꺼운 유리 뒤에 걸려 있어요. 1911년에 도난당한 적이 있고, 그 뒤로도 여러 번 공격을 받았기 때문이에요." },
-  menu: { lang: "ja-JP", text: "焼き鳥を一つと、生ビールを一つください。" },
-  talk: { lang: "fr-FR", text: "Où est la pharmacie la plus proche ?" } };
+const MF_SOUND = {   // 🔴 12/19 모드니(영아 17:22 「구엘공원 음성과 글이 달라 · 모나리자가 기계음 → 구글 음성으로」): 넷 다 **구글 음성(Chirp3-HD)으로 미리 만든 파일** · 화면에 보이는 글 그대로 읽음 · 누를 때 새로 만들지 않음(비용 0)
+  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/2e/2e6df30b71a55bc67cafe3bdac305106edcd4be426113bf0bd67eaae0e4749b9.mp3" },
+  docent: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/c1/c1d2786c97400e4bdf15747a648b67f2b4f680d7d823593dca6cb0eee6b8d7da.mp3" },
+  menu: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/c4/c44d5d435df6375958a1e09f35a9b7df913a28a9c469dfb6d4f6f1b31a441a0f.mp3" },
+  talk: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/f4/f4c1ccef32505fb7ea4e08a7e6061d195885fe16a485dea8a2f25030ca659985.mp3" } };
 let mfAudio = null, mfBtn = null;
 function mfStop(){ if (mfAudio){ mfAudio.pause(); mfAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); if (mfBtn){ mfBtn.removeAttribute("aria-pressed"); mfBtn = null; } }
 function mfPlay(btn){
@@ -1926,7 +1926,6 @@ function mfPlay(btn){
   mfBtn = btn; btn.setAttribute("aria-pressed", "true");
 }
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sound]"); if (b) mfPlay(b); });
-if (!("speechSynthesis" in window)) document.querySelectorAll('[data-sound]:not([data-sound="guide"])').forEach(b => { b.hidden = true; });
 { const v = document.getElementById("mw-video");   // 보일 때만 돌고 안 보이면 멈춤 · 움직임 줄이기 = 멈춘 그림 + 재생 단추
   if (v){ if (reduceMotion || !("IntersectionObserver" in window)) v.controls = true;
     else new IntersectionObserver((es) => { for (const e of es){ if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); } }, { threshold: .35 }).observe(v); } }
