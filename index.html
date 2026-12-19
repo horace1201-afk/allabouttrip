@@ -776,6 +776,26 @@ img{max-width:100%}
 #home4 .try-ex{display:flex;flex-direction:column;min-width:0}
 @media (max-width:620px){#home4 .try-line{flex-direction:column;gap:2px}}
 #home4 .search4 .search-row textarea::placeholder{color:#b3aea6}   /* 🔴 12/19 영아 17:21 「5월에… 이 글씨가 좀 더 흐려야 해」 — 예시 글은 쓴 글처럼 보이지 않게 */
+#home4 .mf-shot{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f4f1ea}
+#home4 .mf-shot img{display:block;width:100%;height:auto}
+#home4 .mf-card:nth-child(n+4) .mf-shot{max-width:420px}
+#home4 .mf-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(244,88,28,.28);border:2px solid rgba(244,88,28,.75);opacity:0;pointer-events:none}
+#home4 .mf-card:has(.mf-btn[aria-pressed="true"]) .mf-tap{animation:mfTap .9s ease-out 1}
+@keyframes mfTap{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1)}60%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.9)}}
+#home4 .mf-playing{position:absolute;left:10px;bottom:10px;display:none;align-items:flex-end;gap:3px;height:26px;padding:6px 9px;border-radius:999px;background:rgba(31,47,39,.78)}
+#home4 .mf-card:has(.mf-btn[aria-pressed="true"]) .mf-playing{display:inline-flex}
+#home4 .mf-playing b{width:3px;height:6px;border-radius:2px;background:#fff;animation:mfBar .7s ease-in-out infinite alternate}
+#home4 .mf-playing b:nth-child(2){animation-delay:.15s}#home4 .mf-playing b:nth-child(3){animation-delay:.3s}#home4 .mf-playing b:nth-child(4){animation-delay:.45s}
+@keyframes mfBar{to{height:14px}}
+@media (prefers-reduced-motion:reduce){#home4 .mf-tap,#home4 .mf-playing b{animation:none!important}}
+#home4 .mf-memvid{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e9efdf}
+.resume4.up-pill{display:inline-flex;align-items:center;gap:8px;max-width:420px;min-height:32px;margin:0 0 0 14px;padding:3px 12px;border:1px solid #cfe0d4;border-radius:999px;background:#eef5ef;vertical-align:middle;white-space:nowrap}
+.resume4.up-pill[hidden]{display:none}
+.resume4.up-pill .resume-copy{display:flex;align-items:baseline;gap:8px;min-width:0}
+.resume4.up-pill small{display:inline-flex;gap:6px;margin:0;font-size:12px;font-weight:700;color:#286044}
+.resume4.up-pill strong{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:#292724}
+.resume4.up-pill p{display:none}
+.resume4.up-pill .up-open{font-size:12px;color:#286044;text-decoration:none}
 #home4 .notice-fold{margin-top:10px}
 #home4 .notice-fold > summary{display:inline-flex;min-height:32px;padding:6px 0;font-size:12px;color:var(--sub);list-style:none}
 #home4 .notice-fold > summary::-webkit-details-marker{display:none}
@@ -939,11 +959,11 @@ img{max-width:100%}
         <p class="feat-sub" id="feat-sub">계획만 짜고 끝나지 않아요. 가서 쓰는 기능을 직접 눌러 보세요.</p>
         <!-- 🔴 12/19 모드니(영아 07:36 「옛날 것이 왜 들어가 있어 · 통역·메뉴판까지 다 넣기로 했잖아」 · 목업 05 · 지시서_대문_첫화면보강 1절 9): 여섯 칸 = 여행 가이드 · 찍어서 도슨트 · 메뉴판 읽기 · 통역 · 일기와 추억영상 · 비용과 정산(넓은 한 줄) · 소리는 누를 때만 · 한 번에 하나 -->
         <div class="mf-cards" id="mf-cards">
-          <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><div class="mf-ex"><span id="mf-guide-s">구엘공원 · 바르셀로나</span><b id="mf-guide-b">안 팔린 주택지가 모두의 공원이 된 곳</b><em class="mf-body" id="mf-guide-x">부자들의 주택지로 시작했다가 안 팔려서 모두의 공원이 되었어요. 구엘 백작이 영국의 전원도시를 본떠 구상했어요. 그래서 이름도 카탈루냐어 파르크가 아니라 영어식 파크예요. …</em></div><button type="button" class="mf-btn" data-sound="guide"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-guide-t">해설 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진</span><b id="mf-docent-b">모나리자 — 웃는 얼굴 앞의 유리</b><em class="mf-body" id="mf-docent-x">모나리자는 두꺼운 유리 뒤에 걸려 있어요. 1911년에 도난당한 적이 있고, 그 뒤로도 여러 번 공격을 받았기 때문이에요. …</em></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><div class="mf-ex"><span id="mf-menu-s">「야키토리 하나랑 생맥주 하나 주세요」</span><b id="mf-menu-b">焼き鳥を一つと、生ビールを一つください。</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><div class="mf-ex"><span id="mf-talk-s">「이 근처 약국이 어디예요?」</span><b id="mf-talk-b">Où est la pharmacie la plus proche ?</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">프랑스어로 들어 보기</span></button></article>
-          <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 화면 시안 크게 보기"><span class="mf-thumbs"><i style="background-position:50% 36%"></i><i style="background-position:12% 71%"></i><i style="background-position:88% 71%"></i></span><span id="mf-diary-s">DAY 2 · 바르셀로나 — 타일 벤치에 잠시 앉아, 바르셀로나를 내려다봤다</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-guide-h">여행 가이드</h3><p id="mf-guide-p">일정에 든 곳마다 읽을거리와 들을 거리</p></div><span class="mf-shot"><img src="assets/home/gate-guide.jpg" width="640" height="auto" loading="lazy" alt="앱의 장소 카드 — 알함브라 궁전 사진과 음성 가이드 단추"><i class="mf-tap" style="left:21%;top:93%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-guide-s">알함브라 궁전 · 그라나다</span><b id="mf-guide-b">항복으로 넘겨져 손상 없이 남은 궁전</b><em class="mf-body" id="mf-guide-x">알함브라는 공격으로 함락된 게 아니라 항복으로 넘겨졌고, 그 덕에 궁전 자체는 손상 없이 남았어요. 나스르 왕조의 무함마드 일세가 짓기 시작한 이 궁정의 이름은 아랍어로 ‘붉은 요새’인데, 점토의 산화철 때문에 붉은빛을 띤다고 설명돼요. …</em></div><button type="button" class="mf-btn" data-sound="guide"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-guide-t">해설 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-docent-h">찍어서 도슨트</h3><p id="mf-docent-p">작품을 찍으면 그 작품 이야기를 들려줘요</p></div><span class="mf-shot"><img src="assets/home/gate-docent.jpg" width="640" height="auto" loading="lazy" alt="앱의 찍어서 도슨트 화면 — 모나리자를 알아보고 이야기를 들려주는 모습"><i class="mf-tap" style="left:13%;top:96%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-docent-s">루브르에서 찍은 사진 · 모나리자</span><b id="mf-docent-b">웃는 얼굴 앞의 유리</b><em class="mf-body" id="mf-docent-x">이 얼굴은 웃고 있는 걸까요? 입가만 보면 알 듯하다가도, 눈을 보면 다시 망설이게 돼요. 먼저 문제 하나예요. 모나리자는 어디에 그린 그림일까요? …</em></div><button type="button" class="mf-btn" data-sound="docent"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-docent-t">이야기 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-menu-h">메뉴판 읽기</h3><p id="mf-menu-p">메뉴판을 찍으면 우리말로, 주문은 현지 말로</p></div><span class="mf-shot"><img src="assets/home/gate-menu.jpg" width="640" height="auto" loading="lazy" alt="앱의 메뉴판 읽기 화면 — 메뉴 12개를 우리말로 읽어 준 목록"><i class="mf-tap" style="left:50%;top:60%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-menu-s">「야키토리 하나랑 생맥주 하나 주세요」</span><b id="mf-menu-b">焼き鳥を一つと、生ビールを一つください。</b></div><button type="button" class="mf-btn" data-sound="menu"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-menu-t">점원에게 읽어 주기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-talk-h">통역</h3><p id="mf-talk-p">말하면 현지 말로 바꿔 소리 내 줘요</p></div><span class="mf-shot"><img src="assets/home/gate-talk.jpg" width="640" height="auto" loading="lazy" alt="앱의 통역 화면 — 한국어로 말하면 일본어로 바꿔 주는 대화"><i class="mf-tap" style="left:86%;top:48%" aria-hidden="true"></i><i class="mf-playing" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><div class="mf-ex"><span id="mf-talk-s">「가라아게 매워요?」</span><b id="mf-talk-b">唐揚げは辛いですか？</b></div><button type="button" class="mf-btn" data-sound="talk"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span id="mf-talk-t">일본어로 들어 보기</span></button></article>
+          <article class="mf-card"><div><h3 id="mf-diary-h">일기와 추억영상</h3><p id="mf-diary-p">사진을 고르면 그날 일정에 맞춰 일기가 돼요</p></div><button type="button" class="mf-ex mf-diary" id="diary-open" aria-haspopup="dialog" aria-label="여행 일기 화면 시안 크게 보기"><span class="mf-thumbs"><i style="background-position:50% 36%"></i><i style="background-position:12% 71%"></i><video class="mf-memvid" data-autoplay muted loop playsinline preload="none" poster="assets/home/memory-sample.jpg" aria-label="추억영상 예시 — 그날 사진이 이어지는 짧은 영상"><source src="assets/home/memory-sample.mp4" type="video/mp4"></video></span><span id="mf-diary-s">DAY 2 · 바르셀로나 — 타일 벤치에 잠시 앉아, 바르셀로나를 내려다봤다</span></button></article>
           <article class="mf-card mf-wide"><details class="mf-settle" open><summary><span><strong id="mf-cost-h">비용과 정산</strong><span id="mf-cost-p">예약 금액과 영수증이 모여서, 여행이 끝나면 누가 누구에게 얼마인지까지</span></span><i class="mf-btn" aria-hidden="true"><span class="when-closed" id="mf-cost-o">정산서 보기 ▾</span><span class="when-open" id="mf-cost-c">정산서 접기 ▴</span></i></summary>
             <p class="mf-note" id="mf-cost-n">예시 · 스페인 10박 · 네 명 · 총무 = 나</p>
             <div class="mf-table"><table><thead><tr><th scope="col">항목</th><th scope="col">결제한 사람</th><th scope="col">금액</th><th scope="col">나</th><th scope="col">영숙</th><th scope="col">영자</th><th scope="col">옥순</th></tr></thead><tbody><tr><th scope="row">항공</th><td>나</td><td><b>4,800,000</b></td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td><td>1,200,000</td></tr><tr><th scope="row">호텔</th><td>영숙</td><td><b>2,400,000</b></td><td>600,000</td><td>600,000</td><td>600,000</td><td>600,000</td></tr><tr><th scope="row">액티비티</th><td>나</td><td><b>640,000</b></td><td>160,000</td><td>160,000</td><td>160,000</td><td>160,000</td></tr><tr><th scope="row">먹은 것 · 각자 먹은 만큼</th><td>나</td><td><b>1,160,000</b></td><td>250,000</td><td>320,000</td><td>380,000</td><td>210,000</td></tr><tr class="sum"><th scope="row">한 사람이 낼 돈</th><td></td><td><b>9,000,000</b></td><td>2,210,000</td><td>2,280,000</td><td>2,340,000</td><td>2,170,000</td></tr></tbody></table></div>
@@ -1908,10 +1928,10 @@ function renderSchedule(){
 /* 🆕 10/11 창3(목업 v9 · 영아 20:19): 추천코드 입력 줄(문구 표 · 그리기 · 보내기 · referral_redeem RPC 호출) 삭제 — 앱·웹 같게 · 공유코드 줄만 남김 */
 /* ── 일기 시안 크게 보기(닫기 · Esc · 연 단추로 초점 복귀) ── */
 const MF_SOUND = {   // 🔴 12/19 모드니(영아 17:22 「구엘공원 음성과 글이 달라 · 모나리자가 기계음 → 구글 음성으로」): 넷 다 **구글 음성(Chirp3-HD)으로 미리 만든 파일** · 화면에 보이는 글 그대로 읽음 · 누를 때 새로 만들지 않음(비용 0)
-  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/2e/2e6df30b71a55bc67cafe3bdac305106edcd4be426113bf0bd67eaae0e4749b9.mp3" },
-  docent: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/c1/c1d2786c97400e4bdf15747a648b67f2b4f680d7d823593dca6cb0eee6b8d7da.mp3" },
+  guide: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/seed-audio/place_story_g2/9b013471-fb3c-4c67-ae52-225119b36748/n1/8fa75a3b8b8388f993e668be53c29ec934232fd16884f9b4fe5c74ec990364a9/Aoede-r1-pause100.mp3" },   // 알함브라 궁전 실제 해설(앱에서 듣는 그 파일)
+  docent: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/ca/caf6a66db14f62449b528a97dd7b859039c685e19c95aa0d9af8b70692870fd1.mp3" },
   menu: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/c4/c44d5d435df6375958a1e09f35a9b7df913a28a9c469dfb6d4f6f1b31a441a0f.mp3" },
-  talk: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/f4/f4c1ccef32505fb7ea4e08a7e6061d195885fe16a485dea8a2f25030ca659985.mp3" } };
+  talk: { url: "https://gecmrywieyntzzwthvlg.supabase.co/storage/v1/object/public/bucket-audio/menu-speak/70/70d358236e2087da4bc73b6ac2432099dae3f4b395db5cfdbd9c84a8ba2d9317.mp3" } };
 let mfAudio = null, mfBtn = null;
 function mfStop(){ if (mfAudio){ mfAudio.pause(); mfAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); if (mfBtn){ mfBtn.removeAttribute("aria-pressed"); mfBtn = null; } }
 function mfPlay(btn){
@@ -1926,9 +1946,17 @@ function mfPlay(btn){
   mfBtn = btn; btn.setAttribute("aria-pressed", "true");
 }
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sound]"); if (b) mfPlay(b); });
-{ const v = document.getElementById("mw-video");   // 보일 때만 돌고 안 보이면 멈춤 · 움직임 줄이기 = 멈춘 그림 + 재생 단추
-  if (v){ if (reduceMotion || !("IntersectionObserver" in window)) v.controls = true;
-    else new IntersectionObserver((es) => { for (const e of es){ if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); } }, { threshold: .35 }).observe(v); } }
+{ const vs = [...document.querySelectorAll("#mw-video, video[data-autoplay]")];   // 보일 때만 돌고 안 보이면 멈춤 · 움직임 줄이기 = 멈춘 그림 + 재생 단추
+  if (reduceMotion || !("IntersectionObserver" in window)) vs.forEach(v => { v.controls = true; });
+  else { const io = new IntersectionObserver((es) => { for (const e of es){ const v = e.target; if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); } }, { threshold: .35 }); vs.forEach(v => io.observe(v)); } }
+/* 🔴 12/19 모드니(영아 17:29 「다가오는 여행을 상단 호텔 예약 옆으로 · 작게 — 본문이 너무 나뉘어 보인다」): 폭 1000↑ = 맨 위 메뉴 줄 알약 · 좁으면 종전 자리(본문 맨 위 띠) */
+function placeUpCard(){
+  const card = document.getElementById("up-card"), nav = document.getElementById("navHotel"), page = document.querySelector("#home4 .page"); if (!card || !nav || !page) return;
+  const top = window.innerWidth >= 1000;
+  if (top && card.parentNode !== nav.parentNode){ nav.insertAdjacentElement("afterend", card); card.classList.add("up-pill"); }
+  else if (!top && card.parentNode !== page){ page.insertBefore(card, page.firstChild); card.classList.remove("up-pill"); }
+}
+placeUpCard(); window.addEventListener("resize", placeUpCard);
 function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else window.open("assets/home/diary-barcelona-concept.jpg", "_blank", "noopener"); }
 function closeDiary(){ const d = $("#diary-dialog"); if (d && d.open) d.close(); }
 function renderPopular(){
@@ -2250,19 +2278,19 @@ const EN_TEXTS = [
 ],
 [
 "#mf-guide-s",
-"Park Güell · Barcelona"
+"Alhambra · Granada"
 ],
 [
 "#mf-guide-b",
-"The unsold housing estate that became everyone's park"
+"The palace that was handed over, not stormed — and so survived"
 ],
 [
 "#mf-guide-x",
-"It began as a housing estate for the wealthy, did not sell, and became a park for everyone. Count Güell modelled it on the English garden city — which is why it is called Park, the English way. …"
+"The Alhambra was not taken by assault but surrendered, which is why the palace itself survived intact. Its name means ‘the red fortress’ in Arabic, from the iron oxide in its clay. …"
 ],
 [
 "#mf-docent-x",
-"The Mona Lisa hangs behind thick glass. It was stolen in 1911 and has been attacked several times since. …"
+"Is she smiling? Look at the mouth and you think so; look at the eyes and you hesitate again. First, a question: what was the Mona Lisa painted on? …"
 ],
 [
 "#mf-guide-t",
@@ -2278,11 +2306,11 @@ const EN_TEXTS = [
 ],
 [
 "#mf-docent-s",
-"A photo taken at the Louvre"
+"A photo taken at the Louvre · Mona Lisa"
 ],
 [
 "#mf-docent-b",
-"Mona Lisa — the glass in front of the smile"
+"The glass in front of the smile"
 ],
 [
 "#mf-docent-t",
@@ -2314,11 +2342,11 @@ const EN_TEXTS = [
 ],
 [
 "#mf-talk-s",
-"\"Where is a pharmacy near here?\""
+"“Is the fried chicken spicy?”"
 ],
 [
 "#mf-talk-t",
-"Hear it in French"
+"Hear it in Japanese"
 ],
 [
 "#mf-diary-h",
