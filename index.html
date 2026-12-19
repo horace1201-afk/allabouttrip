@@ -1899,7 +1899,9 @@ function mfPlay(btn){
   const s = MF_SOUND[btn.dataset.sound]; if (!s) return;
   const done = () => { if (mfBtn === btn){ btn.removeAttribute("aria-pressed"); mfBtn = null; mfAudio = null; } };
   if (s.url){ mfAudio = new Audio(s.url); mfAudio.addEventListener("ended", done); mfAudio.addEventListener("error", done); mfAudio.play().catch(done); }
-  else if ("speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(s.text); u.lang = s.lang; u.rate = .95; u.onend = done; u.onerror = done; window.speechSynthesis.speak(u); }
+  else if ("speechSynthesis" in window){ const u = new SpeechSynthesisUtterance(s.text), t0 = Date.now(); u.lang = s.lang; u.rate = .95;
+    const fin = () => { done(); if (Date.now() - t0 < 500){ const t = btn.querySelector("span"); if (t) t.textContent = lang === "en" ? "No voice for this language on this device" : "이 기기에는 이 말을 읽는 목소리가 없어요"; } };   // 바로 끝남 = 그 말 목소리가 없는 기기 → 눌렀는데 아무 일 없는 것처럼 보이지 않게 알림
+    u.onend = fin; u.onerror = fin; window.speechSynthesis.speak(u); }
   else return;
   mfBtn = btn; btn.setAttribute("aria-pressed", "true");
 }
