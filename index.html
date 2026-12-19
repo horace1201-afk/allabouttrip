@@ -785,7 +785,7 @@ img{max-width:100%}
 #home4 .rc-route .pt,#home4 .rc-route .rg{transform-box:fill-box;transform-origin:center}
 #home4 .rc-route .pt{transform:scale(0)}
 #home4 .rc-route .mv,#home4 .rc-route .rg,#home4 .rc-route .lb{opacity:0}
-#home4 .rc-route .lb{font-size:11.5px;font-weight:500;fill:#292724;paint-order:stroke;stroke:#eef3e4;stroke-width:3px;stroke-linejoin:round}
+#home4 .rc-route text.lb{font-size:11.5px;font-weight:600;fill:#292724;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 #home4 .rc-route .lb .nn{fill:#286044;font-weight:700}
 #home4 .ready-card.go .lb{animation:rcFade .3s ease-out calc(var(--w,0s) + var(--i,0) * var(--step,0s) + .1s) forwards}
 @keyframes rcFade{to{opacity:1}}
@@ -1405,22 +1405,39 @@ function cityNights(c){
   return out;
 }
 function routeArtSvg(c){
-  const pts = courseRoute[c.id] || [], W = 280, H = 112, padX = 62, padY = 30, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12);
-  let xy = [[W / 2, H / 2]];
-  if (pts.length > 1){
+  // 🔴 12/19 모드니(영아 10:39 「지도가 왜 이럴까 — 실제 지도 + 도시 + 박 수 + 이동 화살표(움직임)」): 빈 타원 대신 **실제 지도**(지구본과 같은 나라 땅 모양 · 그 코스 둘레만 잘라 그림) 위에 동선
+  const pts = courseRoute[c.id] || [], W = 280, H = 112, padX = 58, padY = 28, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  let xy = [[W / 2, H / 2]], land = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W * .4}" ry="${H * .43}" fill="#eef3e4"/>`;
+  if (pts.length && typeof COUNTRIES !== "undefined" && COUNTRIES){
+    let lon0 = Math.min(...pts.map(q => q[0])), lon1 = Math.max(...pts.map(q => q[0])), lat0 = Math.min(...pts.map(q => q[1])), lat1 = Math.max(...pts.map(q => q[1]));
+    const minLon = 9, minLat = 4;   // 도시 하나·가까운 도시들 = 너무 당겨지지 않게(둘레 나라가 보이도록)
+    if (lon1 - lon0 < minLon){ const m = (lon0 + lon1) / 2; lon0 = m - minLon / 2; lon1 = m + minLon / 2; }
+    if (lat1 - lat0 < minLat){ const m = (lat0 + lat1) / 2; lat0 = m - minLat / 2; lat1 = m + minLat / 2; }
+    const proj = d3.geoMercator().fitExtent([[padX, padY], [W - padX, H - padY]], { type: "MultiPoint", coordinates: [[lon0, lat0], [lon1, lat1]] }).clipExtent([[-2, -2], [W + 2, H + 2]]);
+    const d = d3.geoPath(proj)(COUNTRIES);
+    land = `<rect width="${W}" height="${H}" fill="#dbe9e6"/>${d ? `<path d="${d}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".7" stroke-linejoin="round"/>` : ""}`; xy = pts.map(q => proj(q));   // 작은 섬(땅 모양 자료에 없음) = 바다만
+  } else if (pts.length > 1){
     const lat0 = pts.reduce((s, q) => s + q[1], 0) / pts.length, k = Math.cos(lat0 * Math.PI / 180) || 1, X = pts.map(q => q[0] * k), Y = pts.map(q => -q[1]);
     const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), sc = Math.min((W - padX * 2) / Math.max(x1 - x0, 1e-6), (H - padY * 2) / Math.max(y1 - y0, 1e-6));
     xy = pts.map((q, i) => [W / 2 + (X[i] - (x0 + x1) / 2) * sc, H / 2 + (Y[i] - (y0 + y1) / 2) * sc]);
   }
   const P = xy.map(q => q.map(v => v.toFixed(1)).join(",")).join(" "), n = xy.length, dur = n > 1 ? Math.min(.5 + n * .12, 1.1) : .4;
-  const land = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W * .4}" ry="${H * .43}" fill="#eef3e4"/><path d="M${W * .14} ${H * .5}Q${W * .5} ${H * .32} ${W * .86} ${H * .5}M${W * .2} ${H * .72}Q${W * .5} ${H * .58} ${W * .8} ${H * .72}M${W * .2} ${H * .28}Q${W * .5} ${H * .16} ${W * .8} ${H * .28}" fill="none" stroke="#dfe8d2" stroke-width="1"/>`;
-  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${W / 2}" cy="${H / 2}" r="7" fill="none" stroke="#286044" stroke-width="1.5"/>`;
+  // 이동 화살표 = 구간 가운데 작은 세모(가는 쪽을 봄 · 선이 지나갈 때 나타남)
+  const arrows = xy.slice(1).map((q, i) => { const p0 = xy[i], dx = q[0] - p0[0], dy = q[1] - p0[1]; if (Math.hypot(dx, dy) < 22) return "";
+    return `<path class="lb ar" style="--i:${i + .5}" d="M-4.500 -4L4.500 0L-4.500 4z" fill="#286044" stroke="#fff" stroke-width="1" stroke-linejoin="round" transform="translate(${(p0[0] + dx / 2).toFixed(1)} ${(p0[1] + dy / 2).toFixed(1)}) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)})"/>`; }).join("");
+  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>${arrows}<circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${xy[0][0].toFixed(1)}" cy="${xy[0][1].toFixed(1)}" r="7" fill="none" stroke="#286044" stroke-width="1.500"/>`;
   // 도시 이름 + 박 수 딱지(같은 도시는 한 번 · 위/아래는 가운데 줄 기준 · 가장자리는 안쪽으로 맞춤)
   const nights = cityNights(c), seenName = new Set(), only = !pts.length ? (firstCity(c) || "") : "", unit = lang === "en" ? "n" : "박";
+  // 글자끼리 겹치지 않게: 위/아래 → 반대쪽 → 한 줄 더 떨어뜨림 순으로 빈 자리를 찾고, 끝내 없으면 그 도시 글은 뺌(점은 남음)
+  const boxes = [], tw = (s) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 11.5 : 6.3), 0);
   const lab = (pts.length ? xy.map((q, i) => ({ q, i, name: pts[i] && pts[i].n })) : [{ q: xy[0], i: 0, name: only }]).filter(o => o.name && !seenName.has(o.name) && seenName.add(o.name)).map(o => {
-    const nn = nights.get(o.name) || (n === 1 ? c.nights : 0), txt = esc(o.name) + (nn ? ` <tspan class="nn">${nn}${unit}</tspan>` : ""), up = n > 1 ? o.q[1] <= H / 2 : false;
-    const anchor = o.q[0] < W * .3 ? "start" : o.q[0] > W * .7 ? "end" : "middle", dx = anchor === "start" ? -6 : anchor === "end" ? 6 : 0;
-    return `<text class="lb" style="--i:${o.i}" x="${(o.q[0] + dx).toFixed(1)}" y="${(o.q[1] + (up ? -10 : 19)).toFixed(1)}" text-anchor="${anchor}">${txt}</text>`; }).join("");
+    const nn = nights.get(o.name) || (n === 1 ? c.nights : 0), plain = o.name + (nn ? ` ${nn}${unit}` : ""), w = tw(plain) + 4, up = n > 1 ? o.q[1] <= H / 2 : false;
+    const anchor = o.q[0] < W * .3 ? "start" : o.q[0] > W * .7 ? "end" : "middle", dx = anchor === "start" ? -6 : anchor === "end" ? 6 : 0, x = o.q[0] + dx, left = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
+    for (const dy of (up ? [-10, 19, -23, 32] : [19, -10, 32, -23])){ const y = o.q[1] + dy, bx = [left, y - 11, left + w, y + 3];
+      if (bx[1] < 0 || bx[3] > H || boxes.some(k => bx[0] < k[2] && bx[2] > k[0] && bx[1] < k[3] && bx[3] > k[1])) continue;
+      boxes.push(bx);
+      return `<text class="lb" style="--i:${o.i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(o.name)}${nn ? ` <tspan class="nn">${nn}${unit}</tspan>` : ""}</text>`; }
+    return ""; }).join("");
   return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 5.5 : 4.5}" fill="#286044" stroke="#fff" stroke-width="2"/>`).join("")}${lab}</svg>`;
 }
 function readyCardHtml(c, L){
@@ -2156,7 +2173,7 @@ async function applyAuth(session){
 }
 async function boot(){
   renderAll();
-  fetch("assets/home/world-110m.json").then(r => r.json()).then(topo => { sharedWorld = AatGlobe.decodeWorldTopology(topo); LAND = sharedWorld.land; COUNTRIES = sharedWorld.countries; for (const f of COUNTRIES.features){ const ko = KO[f.properties.name] || f.properties.name; const a2 = Object.keys(A2_KO).find(k => A2_KO[k] === ko); f.properties.ko = ko; f.properties.a2 = a2; f.properties.region = a2 ? REGION_OF_GROUP[groupOf(a2)] : undefined; } draw(); renderGlobeState(); }).catch(() => { $("#globe-loading").textContent = "지구본을 불러오지 못했어요"; });
+  fetch("assets/home/world-110m.json").then(r => r.json()).then(topo => { sharedWorld = AatGlobe.decodeWorldTopology(topo); LAND = sharedWorld.land; COUNTRIES = sharedWorld.countries; setTimeout(() => { try { if (S.load === "ok") renderReady(); } catch (e) {} }, 0);   /* 카드 지도 = 땅 모양이 온 뒤 다시 그림 */ for (const f of COUNTRIES.features){ const ko = KO[f.properties.name] || f.properties.name; const a2 = Object.keys(A2_KO).find(k => A2_KO[k] === ko); f.properties.ko = ko; f.properties.a2 = a2; f.properties.region = a2 ? REGION_OF_GROUP[groupOf(a2)] : undefined; } draw(); renderGlobeState(); }).catch(() => { $("#globe-loading").textContent = "지구본을 불러오지 못했어요"; });
   const { data: { session } } = await sb.auth.getSession();
   await applyAuth(session);
   loadMarket();
