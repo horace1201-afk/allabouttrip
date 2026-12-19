@@ -551,6 +551,15 @@ function groupMonthly(daily){
   return Object.values(m).sort((a,b)=>a.month.localeCompare(b.month)).slice(-12);
 }
 
+/* 🆕 12/16 코드창2 #23(영아 23:03 「추천대로」): 플레이 설치 카드 — admin_dashboard_stats().play(마지막 날짜 한 줄) · 없으면 null(칸 안 그림)
+   「플레이 설치 N · 활성 기기 M · 12/14 기준」 · 빈 값 = 「-」(0 으로 지어내지 않음) */
+function playKpi(p){
+  if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date || "")) return null;
+  const num = (v) => (v == null || v === "" || !isFinite(Number(v))) ? "-" : nf.format(Number(v));
+  const [, m, d] = p.date.split("-").map(Number);
+  return { lb:"플레이 설치", v: num(p.total_user_installs), sub: p.total_user_installs == null ? "" : "명", v2: `활성 기기 ${num(p.active_device_installs)} · ${m}/${d} 기준` };
+}
+
 /* ═══ 렌더 ═══ */
 function render(s){
   const t = s.today || {};
@@ -569,6 +578,8 @@ function render(s){
     { lb:"오늘 예약 클릭", v: nf.format(t.booking_clicks||0), sub:"회" },
     { lb:"오늘 예약 인증", v: nf.format(t.booking_verified||0), sub:"건" },
   ];
+  const pk = playKpi(s.play);   // 🆕 12/16 코드창2 #23: 플레이 설치 수(통계 대량 보고서 · 하루~이틀 늦음) · 값 없으면 칸 없음
+  if (pk) kpis.push(pk);
   $("kpiRow").innerHTML = kpis.map(k =>
     `<div class="kpi${k.accent?" accent":""}">
        <div class="lb">${k.lb}</div>
