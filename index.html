@@ -677,10 +677,10 @@ img{max-width:100%}
 #home4 .ready-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #home4 .ready-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
 #home4 .ready-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #28604414}
-#home4 .rc-art{display:grid;grid-template-columns:1fr;gap:2px;height:112px;background:var(--line)}
+#home4 .rc-art{display:grid;grid-template-columns:1fr;gap:2px;aspect-ratio:5/3;background:var(--line)}
 #home4 .rc-art.two{grid-template-columns:1fr 1fr}
-#home4 .rc-art svg{display:block;width:100%;height:112px;background:#dfeae3}
-#home4 .rc-art img{display:block;width:100%;height:112px;object-fit:cover}
+#home4 .rc-art svg{display:block;width:100%;height:100%;background:#dfeae3}
+#home4 .rc-art img{display:block;width:100%;height:100%;object-fit:cover}
 #home4 .rc-copy{display:flex;flex-direction:column;gap:3px;padding:11px 13px 13px}
 #home4 .rc-copy strong{font-size:16px;line-height:24px;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
 #home4 .rc-scene{font-size:13px;line-height:20px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -692,7 +692,7 @@ img{max-width:100%}
 @container home4 (max-width:1040px){#home4 .ready-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container home4 (max-width:740px){
   #home4 .ready-cards{display:flex;gap:10px;margin:0 -20px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  #home4 .ready-card{flex:0 0 72%;scroll-snap-align:start}
+  #home4 .ready-card{flex:0 0 86%;scroll-snap-align:start}
   #home4 .ready-head h2{font-size:18px;line-height:26px}
 }
 @media (prefers-reduced-motion:reduce){#home4 .ready-card{transition:none}#home4 .ready-card:hover{transform:none}}
@@ -702,7 +702,7 @@ img{max-width:100%}
   #home4 .hero4{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:3.5%}
   #home4 .explorer{width:100%;max-width:620px;justify-self:end}
   #home4 .globe-box{max-width:400px}
-  #home4 .rc-art,#home4 .rc-art svg,#home4 .rc-art img{height:124px}
+  #home4 .rc-art svg,#home4 .rc-art img{height:100%}
 }
 /* 지구본 칸 코스 줄 = 목업처럼 가볍게: 제목 + 오른쪽 「몇 박」 한 줄(그림·딱지·담기 수는 이 칸에서만 접음 · 코스 상세에 그대로) */
 #home4 .explorer .country-list .course-row{min-height:46px;padding:10px 4px;gap:12px}
@@ -806,7 +806,10 @@ img{max-width:100%}
 #home4 .rc-route .pt,#home4 .rc-route .rg{transform-box:fill-box;transform-origin:center}
 #home4 .rc-route .pt{transform:scale(0)}
 #home4 .rc-route .mv,#home4 .rc-route .rg,#home4 .rc-route .lb{opacity:0}
-#home4 .rc-route text.lb{font-size:11.5px;font-weight:600;fill:#292724;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+#home4 .rc-route text.lb{font-size:13px;font-weight:600;fill:#292724;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+#home4 .rc-route text.lb.nm{font-size:10.5px;font-weight:700;fill:#fff;stroke:none}
+#home4 .rc-route text.tg{font-size:13px;font-weight:700;fill:#286044}
+#home4 .rc-legend{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:21px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere;margin-bottom:2px}
 #home4 .rc-route .lb .nn{fill:#286044;font-weight:700}
 #home4 .ready-card.go .lb{animation:rcFade .3s ease-out calc(var(--w,0s) + var(--i,0) * var(--step,0s) + .1s) forwards}
 @keyframes rcFade{to{opacity:1}}
@@ -1503,46 +1506,87 @@ function cityNights(c){
   days.forEach((v, i) => { if (v && i < days.length - 1) out.set(v, (out.get(v) || 0) + 1); });
   return out;
 }
-function routeArtSvg(c){
-  // 🔴 12/19 모드니(영아 10:39 「지도가 왜 이럴까 — 실제 지도 + 도시 + 박 수 + 이동 화살표(움직임)」): 빈 타원 대신 **실제 지도**(지구본과 같은 나라 땅 모양 · 그 코스 둘레만 잘라 그림) 위에 동선
-  const pts = courseRoute[c.id] || [], W = 280, H = 112, padX = 58, padY = 28, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12);
+/** 🆕 12/21 모드니(영아 19:53 「도시여행은 장소를 보여주는 걸로」 · 앱 lib/home/appGate.cityPlacesOf 와 같은 규칙): 도시 하나짜리 코스 = 일정의 꼭 가 볼 곳(visit · mustVisit · 좌표)을 날마다 고르게 max 곳 · 차례는 일정 순 · 괄호 원어는 뗌 */
+function cityPlaces(days, max){
+  const perDay = [], seen = new Set(); let o = 0; max = max || 6;
+  for (const d of Array.isArray(days) ? days : []){ const row = [];
+    for (const sl of Array.isArray(d && d.slots) ? d.slots : []){
+      if (!sl || sl.kind !== "visit" || sl.cat !== "mustVisit" || sl.lat == null || sl.lng == null) continue;
+      const lat = Number(sl.lat), lng = Number(sl.lng), name = String(sl.title || sl.name || "").replace(/\s*[（(][^（()）]*[)）]\s*/g, " ").replace(/\s+/g, " ").trim();
+      if (!name || !isFinite(lat) || !isFinite(lng) || seen.has(name)) continue;
+      seen.add(name); const q = [lng, lat]; q.n = name; q.o = o++; row.push(q); }
+    if (row.length) perDay.push(row); }
+  const all = perDay.flat(); if (all.length <= max) return all;
+  const pick = []; for (let i = 0; pick.length < max; i++){ let any = false; for (const row of perDay){ if (row[i] && pick.length < max){ pick.push(row[i]); any = true; } } if (!any) break; }
+  return pick.sort((a, b) => a.o - b.o);
+}
+let coursePlaces = {};   // id → 꼭 가 볼 곳 [[lng, lat](.n 이름)] — 도시 하나짜리 카드만(ensureCardDays 가 채움)
+const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
+/** 카드 지도 한 장의 재료 — 🔴 12/21 모드니(영아 19:21~19:53 「도시가 너무 생략됨 · 이동이 다 보이게 사이즈도 키우고 · 도시여행은 장소」): 앱 lib/home/routeMap.routeMapModel 과 같은 규칙
+ *  실제 땅 모양 · 점 · 이름 자리(여섯 자리 중 안 겹치는 곳 · 없으면 지도에서만 빠짐) · 번호 줄(전부) */
+function routeModel(c){
+  const places = coursePlaces[c.id] || [], inCity = places.length >= 2, pts = inCity ? places : (courseRoute[c.id] || []);
+  const W = 320, H = 192, padX = 64, padY = inCity ? 42 : 34, fs = 13, unit = lang === "en" ? "n" : "박";
   let xy = [[W / 2, H / 2]], land = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W * .4}" ry="${H * .43}" fill="#eef3e4"/>`;
   if (pts.length && typeof COUNTRIES !== "undefined" && COUNTRIES){
     let lon0 = Math.min(...pts.map(q => q[0])), lon1 = Math.max(...pts.map(q => q[0])), lat0 = Math.min(...pts.map(q => q[1])), lat1 = Math.max(...pts.map(q => q[1]));
-    const minLon = 9, minLat = 4;   // 도시 하나·가까운 도시들 = 너무 당겨지지 않게(둘레 나라가 보이도록)
+    const minLon = inCity ? .05 : 9, minLat = inCity ? .03 : 4;   // 도시 사이 = 둘레 나라가 보이게 · 도시 안 = 곳들이 펼쳐지게
     if (lon1 - lon0 < minLon){ const m = (lon0 + lon1) / 2; lon0 = m - minLon / 2; lon1 = m + minLon / 2; }
     if (lat1 - lat0 < minLat){ const m = (lat0 + lat1) / 2; lat0 = m - minLat / 2; lat1 = m + minLat / 2; }
     const proj = d3.geoMercator().fitExtent([[padX, padY], [W - padX, H - padY]], { type: "MultiPoint", coordinates: [[lon0, lat0], [lon1, lat1]] }).clipExtent([[-2, -2], [W + 2, H + 2]]);
     const d = d3.geoPath(proj)(COUNTRIES);
-    land = `<rect width="${W}" height="${H}" fill="#dbe9e6"/>${d ? `<path d="${d}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".7" stroke-linejoin="round"/>` : ""}`; xy = pts.map(q => proj(q));   // 작은 섬(땅 모양 자료에 없음) = 바다만
+    land = `<rect width="${W}" height="${H}" fill="#dbe9e6"/>${d ? `<path d="${d}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".8" stroke-linejoin="round"/>` : ""}`; xy = pts.map(q => proj(q));   // 작은 섬(땅 모양 자료에 없음) = 바다만
   } else if (pts.length > 1){
     const lat0 = pts.reduce((s, q) => s + q[1], 0) / pts.length, k = Math.cos(lat0 * Math.PI / 180) || 1, X = pts.map(q => q[0] * k), Y = pts.map(q => -q[1]);
     const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), sc = Math.min((W - padX * 2) / Math.max(x1 - x0, 1e-6), (H - padY * 2) / Math.max(y1 - y0, 1e-6));
     xy = pts.map((q, i) => [W / 2 + (X[i] - (x0 + x1) / 2) * sc, H / 2 + (Y[i] - (y0 + y1) / 2) * sc]);
   }
-  const P = xy.map(q => q.map(v => v.toFixed(1)).join(",")).join(" "), n = xy.length, dur = n > 1 ? Math.min(.5 + n * .12, 1.1) : .4;
+  const n = xy.length, nights = inCity ? new Map() : cityNights(c), only = !pts.length ? (firstCity(c) || "") : "";
+  const nameAt = (i) => pts.length ? (pts[i] && pts[i].n) || "" : only, textOf = (name) => { const nn = nights.get(name) || (!inCity && n === 1 ? c.nights : 0); return { name, nn }; };
+  // 같은 도시로 돌아오는 코스 = 번호·이름은 처음 한 번
+  const firstNo = new Map(); let no = 0; const nos = xy.map((q, i) => { const nm = nameAt(i); if (!nm) return 0; if (!firstNo.has(nm)) firstNo.set(nm, ++no); return firstNo.get(nm); });
+  const uniq = [...firstNo.entries()].map(([name, k]) => ({ name, no: k, idx: nos.indexOf(k) }));
+  const tw = (t) => [...t].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? fs : fs * .56), 0), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const r = 7, dots = xy.map(q => [q[0] - r, q[1] - r, q[0] + r, q[1] + r]), placed = [], labels = [], last = n - 1;
+  for (const u of [...uniq].sort((a, b) => (a.idx === 0 ? 0 : a.idx === last ? 1 : 2) - (b.idx === 0 ? 0 : b.idx === last ? 1 : 2) || a.idx - b.idx)){
+    const q = xy[u.idx], t = textOf(u.name), plain = t.name + (t.nn ? ` ${t.nn}${unit}` : ""), w = tw(plain) + 6, up = n > 1 && q[1] <= H / 2;
+    const A = (d) => [q[0], q[1] - d, "middle"], B = (d) => [q[0], q[1] + d + fs * .8, "middle"], R = [q[0] + r + 5, q[1] + fs * .36, "start"], L = [q[0] - r - 5, q[1] + fs * .36, "end"];
+    for (const [cx, y, anchor] of (up ? [A(12), B(12), R, L, A(12 + fs + 3), B(12 + fs + 3)] : [B(12), A(12), R, L, B(12 + fs + 3), A(12 + fs + 3)])){
+      let x0 = anchor === "start" ? cx : anchor === "end" ? cx - w : cx - w / 2; if (anchor === "middle") x0 = Math.max(3, Math.min(W - 3 - w, x0));
+      const b = [x0, y - fs, x0 + w, y + 4];
+      if (b[0] < 1 || b[2] > W - 1 || b[1] < (inCity ? 34 : 1) || b[3] > H - 1) continue;   // 도시 안 = 왼쪽 위 딱지 줄 비움
+      if (placed.some(k => hit(b, k)) || dots.some((d, i) => i !== u.idx && nameAt(i) !== u.name && hit(b, d))) continue;
+      placed.push(b); labels.push({ idx: u.idx, x: anchor === "middle" ? x0 + w / 2 : cx, y, anchor, name: t.name, nn: t.nn }); break; }
+  }
+  const legend = uniq.length > 1 ? uniq.map(u => { const t = textOf(u.name); return { no: u.no, text: t.name + (t.nn ? ` ${t.nn}${unit}` : "") }; }) : [];
+  const tag = inCity ? (firstCity(c) || "") + (c.nights ? ` ${c.nights}${unit}` : "") : "";
+  return { W, H, land, xy, nos, labels, legend, numbered: uniq.length >= 4 || labels.length < uniq.length, tag, unit, tw };
+}
+function routeArtSvg(c, m){
+  m = m || routeModel(c);
+  const { W, H, xy } = m, n = xy.length, id = "rcm" + String(c.id).replace(/[^a-z0-9]/gi, "").slice(0, 12), dur = n > 1 ? Math.min(.5 + n * .12, 1.2) : .4;
+  const P = xy.map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
   // 이동 화살표 = 구간 가운데 작은 세모(가는 쪽을 봄 · 선이 지나갈 때 나타남)
-  const arrows = xy.slice(1).map((q, i) => { const p0 = xy[i], dx = q[0] - p0[0], dy = q[1] - p0[1]; if (Math.hypot(dx, dy) < 22) return "";
-    return `<path class="lb ar" style="--i:${i + .5}" d="M-3 -2.200L3.600 0L-3 2.200z" fill="#286044" stroke="#fff" stroke-width=".7" stroke-linejoin="round" transform="translate(${(p0[0] + dx / 2).toFixed(1)} ${(p0[1] + dy / 2).toFixed(1)}) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)})"/>`; }).join("");
-  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>${arrows}<circle class="mv" r="4" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${xy[0][0].toFixed(1)}" cy="${xy[0][1].toFixed(1)}" r="7" fill="none" stroke="#286044" stroke-width="1.500"/>`;
-  // 도시 이름 + 박 수 딱지(같은 도시는 한 번 · 위/아래는 가운데 줄 기준 · 가장자리는 안쪽으로 맞춤)
-  const nights = cityNights(c), seenName = new Set(), only = !pts.length ? (firstCity(c) || "") : "", unit = lang === "en" ? "n" : "박";
-  // 글자끼리 겹치지 않게: 위/아래 → 반대쪽 → 한 줄 더 떨어뜨림 순으로 빈 자리를 찾고, 끝내 없으면 그 도시 글은 뺌(점은 남음)
-  const boxes = [], tw = (s) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 11.5 : 6.3), 0);
-  const lab = (pts.length ? xy.map((q, i) => ({ q, i, name: pts[i] && pts[i].n })) : [{ q: xy[0], i: 0, name: only }]).filter(o => o.name && !seenName.has(o.name) && seenName.add(o.name)).map(o => {
-    const nn = nights.get(o.name) || (n === 1 ? c.nights : 0), plain = o.name + (nn ? ` ${nn}${unit}` : ""), w = tw(plain) + 4, up = n > 1 ? o.q[1] <= H / 2 : false;
-    const anchor = o.q[0] < W * .3 ? "start" : o.q[0] > W * .7 ? "end" : "middle", dx = anchor === "start" ? -6 : anchor === "end" ? 6 : 0, x = o.q[0] + dx, left = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
-    for (const dy of (up ? [-10, 19, -23, 32] : [19, -10, 32, -23])){ const y = o.q[1] + dy, bx = [left, y - 11, left + w, y + 3];
-      if (bx[1] < 0 || bx[3] > H || boxes.some(k => bx[0] < k[2] && bx[2] > k[0] && bx[1] < k[3] && bx[3] > k[1])) continue;
-      boxes.push(bx);
-      return `<text class="lb" style="--i:${o.i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(o.name)}${nn ? ` <tspan class="nn">${nn}${unit}</tspan>` : ""}</text>`; }
-    return ""; }).join("");
-  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${land}${line}${xy.map((q, i) => `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i === 0 || i === n - 1 ? 4.5 : 3.6}" fill="#286044" stroke="#fff" stroke-width="1.600"/>`).join("")}${lab}</svg>`;
+  const arrows = xy.slice(1).map((q, i) => { const p0 = xy[i], dx = q[0] - p0[0], dy = q[1] - p0[1]; if (Math.hypot(dx, dy) < 30) return "";
+    return `<path class="lb ar" style="--i:${i + .5}" d="M-3.400 -2.600L4.200 0L-3.400 2.600z" fill="#286044" stroke="#fff" stroke-width=".7" stroke-linejoin="round" transform="translate(${(p0[0] + dx / 2).toFixed(1)} ${(p0[1] + dy / 2).toFixed(1)}) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)})"/>`; }).join("");
+  const line = n > 1 ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><polyline class="ln" points="${P}" pathLength="1" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></mask><polyline points="${P}" mask="url(#${id})" fill="none" stroke="#286044" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>${arrows}<circle class="mv" r="4.500" fill="#d96332" style="offset-path:path('M${xy.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}')"/>` : `<circle class="rg" cx="${xy[0][0].toFixed(1)}" cy="${xy[0][1].toFixed(1)}" r="7" fill="none" stroke="#286044" stroke-width="1.500"/>`;
+  const seenNo = new Set(), dots = xy.map((q, i) => { const first = m.nos[i] && !seenNo.has(m.nos[i]); if (first) seenNo.add(m.nos[i]);
+    const r = m.numbered ? 8.5 : (i === 0 || i === n - 1 ? 5.5 : 4.5);
+    if (!first && m.nos[i]){ const k = m.nos.indexOf(m.nos[i]); if (k >= 0 && k < i && Math.hypot(xy[k][0] - q[0], xy[k][1] - q[1]) < 1) return ""; }   // 같은 도시로 돌아옴 = 점을 덧그리지 않음(번호가 가려짐)
+    return `<circle class="pt" style="--i:${i}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="#286044" stroke="#fff" stroke-width="2"/>${m.numbered && first ? `<text class="lb nm" style="--i:${i}" x="${q[0].toFixed(1)}" y="${(q[1] + 3.7).toFixed(1)}" text-anchor="middle">${m.nos[i]}</text>` : ""}`; }).join("");
+  const lab = m.labels.map(l => `<text class="lb" style="--i:${l.idx}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" text-anchor="${l.anchor}">${esc(l.name)}${l.nn ? ` <tspan class="nn">${l.nn}${m.unit}</tspan>` : ""}</text>`).join("");
+  const tag = m.tag ? `<rect x="8" y="8" width="${(m.tw(m.tag) + 16).toFixed(1)}" height="24" rx="12" fill="#fff" stroke="#e8e3dc"/><text class="tg" x="16" y="24.500">${esc(m.tag)}</text>` : "";
+  return `<svg class="rc-route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--d:${dur.toFixed(2)}s;--step:${(n > 1 ? dur / (n - 1) : 0).toFixed(3)}s">${m.land}${line}${dots}${lab}${tag}</svg>`;
+}
+/** 번호 줄 — 도시(곳) 전부 · 점에 번호가 붙는 카드만(넷 이상이거나 지도에 이름이 못 들어간 것이 있을 때) */
+function routeLegendHtml(m){
+  return m.numbered && m.legend.length > 1 ? `<span class="rc-legend">${m.legend.map((g, i) => `${i ? " → " : ""}${CIRCLED[g.no - 1] || g.no + "."} ${esc(g.text)}`).join("")}</span>` : "";
 }
 function readyCardHtml(c, L){
   const n = c.nights, scene = String(c.scene_line || "").trim(), good = monthsLabel(bestMonthsOf(c), L);
   const days = n != null ? (L === "en" ? `${n} nights` : `${n}박 ${n + 1}일`) : "";
-  return `<a class="ready-card" href="${courseHref(c.id)}"><span class="rc-art">${routeArtSvg(c)}</span><span class="rc-copy"><strong>${esc(titleOf(c))}</strong>${scene ? `<span class="rc-scene">${esc(scene)}</span>` : ""}<span class="rc-meta">${esc([days, good].filter(Boolean).join(" · "))}</span></span></a>`;
+  const m = routeModel(c);
+  return `<a class="ready-card" href="${courseHref(c.id)}"><span class="rc-art">${routeArtSvg(c, m)}</span><span class="rc-copy">${routeLegendHtml(m)}<strong>${esc(titleOf(c))}</strong>${scene ? `<span class="rc-scene">${esc(scene)}</span>` : ""}<span class="rc-meta">${esc([days, good].filter(Boolean).join(" · "))}</span></span></a>`;
 }
 /** 🆕 12/19 모드니(영아 07:27 · 지시서 5절 「코스 지도는 보일 때 한 번 도시→도시 선이 그어짐」): 카드가 보이면 한 장씩 차례로 선 그리기 · 올리면 한 번 더 · 움직임 줄이기 = 멈춘 그림 */
 let readyIO = null;
@@ -1554,6 +1598,10 @@ async function ensureCardDays(list){
     const cols = "id, " + Array.from({ length: 30 }, (_, i) => `d${i}:itinerary_snapshot->days->${i}->>city`).join(", ");
     const { data } = await sb.from("market_courses").select(cols).in("id", ids);
     let hit = false; for (const r of (data || [])){ const c = courses.find(x => x.id === r.id); if (c && r.d0 != null){ Object.assign(c, r); hit = true; } }
+    // 🆕 12/21 모드니(영아 19:53): 도시 하나짜리 코스만 일정의 곳 줄을 읽어 카드 지도에 꼭 가 볼 곳을 그림(읽기 실패 = 종전 점 하나)
+    const solo = ids.filter(id => (courseRoute[id] || []).length <= 1 && !coursePlaces[id]);
+    if (solo.length){ try { const r2 = await sb.from("market_courses").select("id, days:itinerary_snapshot->days").in("id", solo);
+      for (const r of (r2.data || [])){ const pl = cityPlaces(r.days, 6); coursePlaces[r.id] = pl; if (pl.length >= 2) hit = true; } } catch (e) {} }
     if (hit) renderReady();
   } catch (e) {}
 }
