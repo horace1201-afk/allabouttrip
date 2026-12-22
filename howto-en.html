@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use MODNI — All About Trip</title>
+<meta name="description" content="How to use MODNI (All About Trip): from planning a trip to before you go, on the road and after you are back — shown in trip order with short videos and real app screens.">
+<link rel="canonical" href="https://allabouttrip.app/howto-en.html">
+<link rel="alternate" hreflang="ko" href="https://allabouttrip.app/howto.html">
+<link rel="alternate" hreflang="en" href="https://allabouttrip.app/howto-en.html">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 12/19 모드니(영아 20:33 「모드니 사용법 — 릴스를 순서대로」 · 20:34 「해줘」): 여행 순서 묶음 넷 · 운영에 나온 기능만 · 영상은 눌러야 재생 */
+:root{--bg:#faf8f5;--ink:#292724;--sub:#706b65;--green:#286044;--line:#e8e3dc;--orange:#d96332;--soft:#f3f6f2;--panel:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.top{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand img{width:26px;height:26px}.brand b{color:var(--orange)}
+.top a.home{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+h1{margin:0;font-size:30px;line-height:40px;letter-spacing:-.6px}
+h1 b{color:var(--orange)}
+.lead{margin:8px 0 0;color:var(--sub)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.intro .media{flex:0 0 auto;border:0;border-right:1px solid var(--line);padding:14px}
+.intro .media video{max-height:380px;border-radius:14px;border:1px solid var(--line)}
+.intro .body{flex:1 1 280px}
+@media (max-width:620px){.intro .media{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line)}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;font-weight:700;text-decoration:none}
+.jump a span{margin-right:6px;color:var(--orange)}
+section{margin-top:44px;scroll-margin-top:76px}
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-size:22px;line-height:32px;letter-spacing:-.4px}
+h2 span{font-size:14px;font-weight:700;color:var(--orange)}
+section>p{margin:0 0 16px;font-size:14px;line-height:22px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.media{background:var(--soft);border-bottom:1px solid var(--line)}
+.media img,.media video{display:block;width:100%;height:auto}
+.media.tall{display:flex;justify-content:center;padding:14px 14px 0}
+.media.tall img,.media.tall video{width:auto;max-width:100%;max-height:420px;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;background:#fff}
+.body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:999px;background:var(--soft);font-size:12px;line-height:20px;font-weight:700;color:var(--green)}
+.tag.reel{background:#fbece4;color:#b24a1e}
+h3{margin:0;font-size:18px;line-height:27px;letter-spacing:-.3px}
+.body p{margin:0;font-size:15px;line-height:24px}
+.where{font-size:13px!important;line-height:21px!important;color:var(--sub)}
+.where b{color:var(--ink)}
+.end{margin-top:52px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-align:center}
+.end p{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:4px;padding:10px 22px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+.btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--green)}
+@media (max-width:620px){h1{font-size:25px;line-height:34px}main{padding-top:20px}}
+.tr{display:inline-flex;align-items:center;gap:16px}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/"><img src="assets/modni_symbol.png" alt="">All About Trip <b>– MODNI</b></a><span class="tr"><a class="home" href="howto.html" lang="ko" hreflang="ko">한국어</a><a class="home" href="/">Home ›</a></span></div></header>
+<main>
+  <h1>How to use <b>MODNI</b></h1>
+  <p class="lead">Just follow the order of a trip. Videos play only when you tap them, and every picture is a real app screen. The app itself is in Korean for now, so the screens and menu names are shown in Korean.</p>
+  <div class="intro"><div class="media tall"><video controls playsinline preload="none" poster="assets/howto/intro.jpg" aria-label="MODNI intro video — an itinerary from one sentence, menu reading, receipt splitting and hotel booking, 43 seconds"><source src="assets/howto/intro.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">Intro video · 43 sec</span><h3>Everything MODNI does, at a glance</h3><p>Say what you want and you get an itinerary; it reads menus for you; photograph a receipt and it works out who owes what. Watch this video for the whole picture, then go through each step below in trip order.</p></div></div>
+  <ul class="jump">
+    <li><a href="#s1"><span>1</span>Plan a trip</a></li>
+    <li><a href="#s2"><span>2</span>Before you go</a></li>
+    <li><a href="#s3"><span>3</span>On the trip</a></li>
+    <li><a href="#s4"><span>4</span>After the trip</a></li>
+  </ul>
+
+  <section id="s1" aria-labelledby="h1x">
+    <h2 id="h1x"><span>1</span>Plan a trip</h2>
+    <p>There are two ways: describe the trip in your own words, or pick a ready-made course.</p>
+    <div class="grid">
+      <article class="card"><div class="body"><span class="tag">Make your own</span><h3>One sentence becomes an itinerary</h3><p>Write one sentence such as “A train trip around Switzerland with my parents in March”, and MODNI plans the days, places to stay and travel times. You can edit any day afterwards.</p><p class="where"><b>Where</b> Home screen, “어디로 떠나고 싶어요?” (Where do you want to go?)</p></div></article>
+      <article class="card"><div class="body"><span class="tag">Pick a course</span><h3>Take a ready-made course as it is</h3><p>Spin the globe and pick a region to see MODNI’s recommended courses. Tap “내 여행에 담기” (Add to my trips) on one you like and it becomes your own itinerary.</p><p class="where"><b>Where</b> Globe on the home screen · “여행 찾기” (Find a trip)</p></div></article>
+    </div>
+  </section>
+
+  <section id="s2" aria-labelledby="h2x">
+    <h2 id="h2x"><span>2</span>Before you go</h2>
+    <p>Keep bookings, packing and budget in one place.</p>
+    <div class="grid">
+      <article class="card"><div class="body"><span class="tag">Bookings</span><h3>All booking confirmations in one place</h3><p>Upload your flight and hotel confirmations and pull them up in the app whenever you need to show them.</p><p class="where"><b>Where</b> My trip → “예약” (Bookings) tab</p></div></article>
+      <article class="card"><div class="body"><span class="tag">Packing</span><h3>Tick off your packing list</h3><p>A packing list is made for your destination and season. Tap each item as you pack it.</p><p class="where"><b>Where</b> My trip → “준비물” (Packing) tab</p></div></article>
+      <article class="card"><div class="body"><span class="tag">Costs</span><h3>See the budget in advance</h3><p>Once the itinerary is made you get estimated costs by item — flights, stays, meals. During the trip, photograph receipts to record what you spend.</p><p class="where"><b>Where</b> My trip → “비용” (Costs) tab</p></div></article>
+    </div>
+  </section>
+
+  <section id="s3" aria-labelledby="h3x">
+    <h2 id="h3x"><span>3</span>On the trip</h2>
+    <p>Tools for when you are there. Your phone is all you need.</p>
+    <div class="grid">
+      <article class="card"><div class="media tall"><video controls playsinline preload="none" poster="assets/howto/menu-reel.jpg" aria-label="Menu reader reel — real screens of photographing a Japanese izakaya menu, reading it and ordering"><source src="assets/howto/menu-reel.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">Video · 27 sec</span><h3>Menu reader</h3><p>Photograph a menu and it is read out in Korean with prices in won. The dishes you choose are written in the local language and can be read aloud to the staff.</p><p class="where"><b>Where</b> Home screen “여행 도구” (Travel tools) → 메뉴판 (Menu)</p></div></article>
+      <article class="card"><div class="media"><img src="assets/home/gate-guide.jpg" alt="A place card in the app — a photo of the Alhambra and an audio guide button" width="640" height="523" loading="lazy"></div><div class="body"><span class="tag">Guide</span><h3>Something to read and listen to at every place</h3><p>Tap a place in your itinerary for photos and its story. Tap “음성 가이드” (Audio guide) to listen as you walk.</p><p class="where"><b>Where</b> My trip → “일정표” (Itinerary) → a place</p></div></article>
+      <article class="card"><div class="media tall"><img src="assets/home/gate-docent.jpg" alt="The snap-a-photo docent screen — recognising the Mona Lisa in a photo and telling its story" width="640" height="983" loading="lazy"></div><div class="body"><span class="tag">Snap-a-photo docent</span><h3>Photograph an artwork and hear its story</h3><p>In a museum, photograph a work and MODNI recognises it and tells its story in text and audio.</p><p class="where"><b>Where</b> Home screen “여행 도구” (Travel tools) → 도슨트 (Docent)</p></div></article>
+      <article class="card"><div class="media tall"><img src="assets/home/gate-talk.jpg" alt="The interpreter screen — Korean speech shown translated into Japanese" loading="lazy"></div><div class="body"><span class="tag">Interpreter</span><h3>Speak, and it says it in the local language</h3><p>Put the phone between you and face each other. What you say comes out in the local language, and what they say comes back in Korean.</p><p class="where"><b>Where</b> Home screen “여행 도구” (Travel tools) → 통역 (Interpreter)</p></div></article>
+    </div>
+  </section>
+
+  <section id="s4" aria-labelledby="h4x">
+    <h2 id="h4x"><span>4</span>After the trip</h2>
+    <p>Keep the memories, split the costs and collect the places you have been.</p>
+    <div class="grid">
+      <article class="card"><div class="media tall"><img src="assets/home/diary-sample-top.jpg" alt="Travel diary example — Thursday 14 May, Barcelona, with a photo of Park Güell and a diary entry" width="720" height="1128" loading="lazy"></div><div class="body"><span class="tag">Diary · example</span><h3>Photos and notes by date and place</h3><p>Choose your photos and they are grouped by date and place to match that day’s itinerary. Add a line for each place and you have your own travel diary.</p><p class="where"><b>Where</b> Home screen “여행 도구” (Travel tools) → 일기 (Diary) · My info → Trips</p></div></article>
+      <article class="card"><div class="media"><video controls muted playsinline preload="none" poster="assets/home/memory-day.jpg" aria-label="Memory video example — a 10-second video with a title screen followed by three photos and their place names"><source src="assets/home/memory-day.mp4" type="video/mp4"></video></div><div class="body"><span class="tag">Memory video · 10-sec example</span><h3>Your photos become a short film</h3><p>Make a short memory video from your trip photos and share it with the people you travelled with.</p><p class="where"><b>Where</b> My trip → “추억” (Memories) tab</p></div></article>
+      <article class="card"><div class="body"><span class="tag">Settle up</span><h3>Who owes whom, and how much</h3><p>Enter who travelled and who paid, and each expense is split among the people who shared it — then you see who should send how much to whom.</p><p class="where"><b>Where</b> My trip → “비용” (Costs) tab → ⋯ → “정산하기” (Settle up) · <a href="/#mf-cards">See an example</a></p></div></article>
+      <article class="card"><div class="media"><video controls muted playsinline preload="none" poster="assets/home/myworld-globe.jpg" aria-label="My travel map — a real app screen with the places you have visited marked on a globe"><source src="assets/home/myworld-globe.mp4" type="video/mp4"></video></div><div class="body"><span class="tag reel">Video · 10 sec</span><h3>My travel map</h3><p>The countries and cities you have visited build up on a globe. The more you travel, the more city stamps you collect.</p><p class="where"><b>Where</b> My info → “내 여행 지도” (My travel map)</p></div></article>
+    </div>
+  </section>
+
+  <div class="end"><p>New videos are added here as they are posted on Instagram.</p><a class="btn" href="/">Start planning a trip</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.allabouttrip" target="_blank" rel="noopener">Get the app on Google Play</a><a class="btn ghost" href="https://www.instagram.com/allabouttrip.app/" target="_blank" rel="noopener">See our Instagram</a></div>
+</main>
+<script>
+/* one video at a time */
+document.addEventListener("play", e => { document.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }); }, true);
+</script>
+</body>
+</html>
