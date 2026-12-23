@@ -49,6 +49,7 @@ function setup() {
     line('const stripPrefix ='), line('const firstCity ='), line('const titleOf ='),
     line('const WEB_APP_URL ='), line('const courseHref ='),
     line('function globeTab('), line('function renderTabs('),
+    slice('const FAM_COUNTRY_HEADS =', 'const onePerFamily ='), slice('function familyNameOf(c){', 'const READY_REGION_OF_GROUP ='),   // 12/23 코드창 69: 지구본 옆 목록 = 같은 지역 박 수 판 한 줄
     slice('function tabItems(){', 'function regionCounts('),
     slice('function homeGlobeState(){', 'function draw(){'),
     `function selectTab(el){\n${handler}\n}`,
