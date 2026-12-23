@@ -552,12 +552,15 @@ function groupMonthly(daily){
 }
 
 /* 🆕 12/16 코드창2 #23(영아 23:03 「추천대로」): 플레이 설치 카드 — admin_dashboard_stats().play(마지막 날짜 한 줄) · 없으면 null(칸 안 그림)
-   「플레이 설치 N · 활성 기기 M · 12/14 기준」 · 빈 값 = 「-」(0 으로 지어내지 않음) */
+   🔴 12/22 코드창2 48: 구글이 total_user_installs 를 늘 0 으로 줌(17줄 전부 0) → 큰 숫자 = 활성 기기(active_device_installs · 마지막 날 값)
+   · 작은 글 = 일 설치 합(RPC 가 daily_user_installs_sum 을 주면 · sql 초안 sql_관리화면_플레이설치합_20261222.sql) · 없으면 그날 설치 수 · 빈 값 = 「-」(0 으로 지어내지 않음) */
 function playKpi(p){
   if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date || "")) return null;
-  const num = (v) => (v == null || v === "" || !isFinite(Number(v))) ? "-" : nf.format(Number(v));
+  const has = (v) => !(v == null || v === "" || !isFinite(Number(v)));
+  const num = (v) => has(v) ? nf.format(Number(v)) : "-";
   const [, m, d] = p.date.split("-").map(Number);
-  return { lb:"플레이 설치", v: num(p.total_user_installs), sub: p.total_user_installs == null ? "" : "명", v2: `활성 기기 ${num(p.active_device_installs)} · ${m}/${d} 기준` };
+  const inst = has(p.daily_user_installs_sum) ? `설치 합 ${num(p.daily_user_installs_sum)}` : `그날 설치 ${num(p.daily_user_installs)}`;
+  return { lb:"플레이 활성 기기", v: num(p.active_device_installs), sub: has(p.active_device_installs) ? "대" : "", v2: `${inst} · ${m}/${d} 기준` };
 }
 
 /* ═══ 렌더 ═══ */
