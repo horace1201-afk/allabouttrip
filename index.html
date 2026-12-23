@@ -1497,6 +1497,18 @@ function cityPlaces(days, max){
   const pick = []; for (let i = 0; pick.length < max; i++){ let any = false; for (const row of perDay){ if (row[i] && pick.length < max){ pick.push(row[i]); any = true; } } if (!any) break; }
   return pick.sort((a, b) => a.o - b.o);
 }
+// 🆕 12/23 코드창(일감함 58 · 영아 12/23 10:18 「도시 바탕 그림 추천으로 가자」): 한 도시 코스 카드 = 도시 안 바탕(OSM 물·공원 · 큰길 뺌 · 표 city_basemap) · 앱 lib/home/cityBasemap 과 같은 규칙
+//   표가 없거나 줄이 없거나 카드 칸을 덮지 못하면 = 지금 그림 그대로 · 바탕이 뜰 때만 구석에 「© OpenStreetMap」
+let cityBasemap = {}, basemapOff = false;   // 도시 → 줄(null = 없음)
+const soloCityOf = (c) => { const l = routeCities(c); return l.length === 1 ? l[0] : ""; };
+function basemapLayer(b, proj, W, H){
+  const v0 = proj.invert([0, H]), v1 = proj.invert([W, 0]); if (!v0 || !v1) return "";
+  const sx = (v1[0] - v0[0]) * .03, sy = (v1[1] - v0[1]) * .03, bb = b.bbox;
+  if (!(v0[0] >= bb[0] - sx && v0[1] >= bb[1] - sy && v1[0] <= bb[2] + sx && v1[1] <= bb[3] + sy)) return "";   // 칸을 못 덮음 = 지금 그림
+  const gp = d3.geoPath(proj), poly = (rs) => (Array.isArray(rs) && rs.length ? gp({ type: "MultiPolygon", coordinates: rs.map(r => [r]) }) || "" : ""), lines = (ls) => (Array.isArray(ls) && ls.length ? gp({ type: "MultiLineString", coordinates: ls }) || "" : "");
+  const landD = b.land == null ? null : poly(b.land), green = poly(b.green), water = poly(b.water), rivers = lines(b.rivers);
+  return `<rect width="${W}" height="${H}" fill="${landD === null ? "#f1f4e6" : "#dbe9e6"}"/>${landD ? `<path d="${landD}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".8" stroke-linejoin="round"/>` : ""}${green ? `<path d="${green}" fill="#dce7d3"/>` : ""}${water ? `<path d="${water}" fill="#dbe9e6"/>` : ""}${rivers ? `<path d="${rivers}" fill="none" stroke="#dbe9e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}<text x="${W - 5}" y="${H - 5}" text-anchor="end" font-size="8" fill="#657063">© OpenStreetMap</text>`;
+}
 let coursePlaces = {};   // id → 꼭 가 볼 곳 [[lng, lat](.n 이름)] — 도시 하나짜리 카드만(ensureCardDays 가 채움)
 const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 /** 카드 지도 한 장의 재료 — 🔴 12/21 모드니(영아 19:21~19:53 「도시가 너무 생략됨 · 이동이 다 보이게 사이즈도 키우고 · 도시여행은 장소」): 앱 lib/home/routeMap.routeMapModel 과 같은 규칙
@@ -1526,8 +1538,8 @@ function routeModel(c){
     if (lon1 - lon0 < minLon){ const m = (lon0 + lon1) / 2; lon0 = m - minLon / 2; lon1 = m + minLon / 2; }
     if (lat1 - lat0 < minLat){ const m = (lat0 + lat1) / 2; lat0 = m - minLat / 2; lat1 = m + minLat / 2; }
     const proj = d3.geoMercator().fitExtent([[padX, padY], [W - padX, H - padY]], { type: "MultiPoint", coordinates: [[lon0, lat0], [lon1, lat1]] }).clipExtent([[-2, -2], [W + 2, H + 2]]);
-    const d = d3.geoPath(proj)(COUNTRIES);
-    land = `<rect width="${W}" height="${H}" fill="#dbe9e6"/>${d ? `<path d="${d}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".8" stroke-linejoin="round"/>` : ""}`; xy = pts.map(q => proj(q));   // 작은 섬(땅 모양 자료에 없음) = 바다만
+    const d = d3.geoPath(proj)(COUNTRIES), bm = inCity ? cityBasemap[soloCityOf(c)] : null, base = bm ? basemapLayer(bm, proj, W, H) : "";
+    land = base || `<rect width="${W}" height="${H}" fill="#dbe9e6"/>${d ? `<path d="${d}" fill="#f1f4e6" stroke="#c9d8bd" stroke-width=".8" stroke-linejoin="round"/>` : ""}`; xy = pts.map(q => proj(q));   // 작은 섬(땅 모양 자료에 없음) = 바다만
   } else if (pts.length > 1){
     const lat0 = pts.reduce((s, q) => s + q[1], 0) / pts.length, k = Math.cos(lat0 * Math.PI / 180) || 1, X = pts.map(q => q[0] * k), Y = pts.map(q => -q[1]);
     const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), sc = Math.min((W - padX * 2) / Math.max(x1 - x0, 1e-6), (H - padY * 2) / Math.max(y1 - y0, 1e-6));
@@ -1595,6 +1607,10 @@ async function ensureCardDays(list){
     const solo = ids.filter(id => (courseRoute[id] || []).length <= 1 && !coursePlaces[id]);
     if (solo.length){ try { const r2 = await sb.from("market_courses").select("id, days:itinerary_snapshot->days").in("id", solo);
       for (const r of (r2.data || [])){ const pl = cityPlaces(r.days, 6); coursePlaces[r.id] = pl; if (pl.length >= 2) hit = true; } } catch (e) {} }
+    // 🆕 12/23 코드창(일감함 58): 곳 점이 둘 이상인 한 도시 카드 = 그 도시 바탕 한 번 읽기(기억 · 표가 없으면 끄고 다시 안 부름)
+    const want = [...new Set(ids.filter(id => (coursePlaces[id] || []).length >= 2).map(id => { const c = courses.find(x => x.id === id); return c ? soloCityOf(c) : ""; }).filter(nm => nm && !(nm in cityBasemap)))];
+    if (want.length && !basemapOff){ try { const r3 = await sb.from("city_basemap").select("city, bbox, land, water, rivers, green").in("city", want);
+      if (r3.error) basemapOff = true; else { want.forEach(nm => { cityBasemap[nm] = null; }); for (const r of (r3.data || [])){ if (r && r.city && Array.isArray(r.bbox) && r.bbox.length === 4){ cityBasemap[r.city] = r; hit = true; } } } } catch (e) { basemapOff = true; } }
     if (hit) renderReady();
   } catch (e) {}
 }
