@@ -1601,7 +1601,11 @@ async function ensureCardDays(list){
 function armReadyCards(){
   const cards = $$("#ready-cards .ready-card"); if (readyIO){ readyIO.disconnect(); readyIO = null; }
   if (reduceMotion || !("IntersectionObserver" in window)){ cards.forEach(el => el.classList.add("go")); return; }
-  readyIO = new IntersectionObserver((es) => { for (const e of es){ if (!e.isIntersecting) continue; const el = e.target, i = cards.indexOf(el); el.style.setProperty("--w", (Math.max(i, 0) % 3 * .35).toFixed(2) + "s"); el.classList.add("go"); readyIO.unobserve(el); } }, { threshold: .4 });
+  // 🆕 12/23 코드창2(영아 09:32 「화살표 애니가 딱 한 번만 보이고 멈춰 있어」 → 09:33 「가운데」): 화면에서 다 나갔다가 다시 40% 넘게 들어오면 한 번 더(차례 늦춤 없이) · 보이는 채로 되풀이 ✗
+  readyIO = new IntersectionObserver((es) => { for (const e of es){ const el = e.target;
+    if (!e.isIntersecting){ if (el.classList.contains("go")){ el.classList.remove("go"); el.dataset.again = "1"; } continue; }
+    if (e.intersectionRatio < .4 || el.classList.contains("go")) continue;
+    const i = cards.indexOf(el); el.style.setProperty("--w", el.dataset.again ? "0s" : (Math.max(i, 0) % 3 * .35).toFixed(2) + "s"); el.classList.add("go"); } }, { threshold: [0, .4] });
   cards.forEach(el => { readyIO.observe(el);
     el.addEventListener("mouseenter", () => { if (!el.classList.contains("go")) return; el.classList.remove("go"); void el.offsetWidth; el.style.setProperty("--w", "0s"); el.classList.add("go"); }); });
 }
