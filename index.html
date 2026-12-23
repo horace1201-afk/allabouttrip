@@ -1468,12 +1468,59 @@ function readyCourses(season){
     const p = coursePlace[c.id], region = p ? REGION_OF_GROUP[p.g] || null : null, lead = NEAR_REGIONS.has(region) && !(c.nights >= 5) ? 1 : 3;   // 가까운 곳 = 가까운 대륙 묶음이면서 짧은 여행(5박 미만) · 그 밖(먼 대륙 · 긴 여행) = 석 달 뒤부터(총괄창 12/19 06:50 「박 수 + 대륙 묶음」)
     return { c, region, fit: hit.some(m => want.get(m) >= lead) ? 1 : 0, sc: (String(c.scene_line || "").trim() ? 1 : 0) + ((courseRoute[c.id] || []).length > 1 ? 2 : 0), h: dayHash(c.id + day) }; }).filter(Boolean).sort((a, b) => b.fit - a.fit || b.sc - a.sc || a.h - b.h);   // 🆕 12/19 모드니(목업 05 = 카드마다 동선 선 + 그림 + 장면 한 줄): 셋을 많이 갖춘 코스가 앞 — 점 하나뿐인 카드·그림 없는 카드가 섞여 허전하던 것   // 장면 한 줄이 있는 코스 먼저(값이 다 찰 때까지 카드가 비어 보이지 않게 · 총괄창 12/19 06:45)
 }
-function pickReady(list, n){
-  const out = [], seen = new Set();
-  const pool = list;   // 🔴 12/19 모드니(영아 07:27 「카드 그림 빼고 지도에 움직임을 · 원래 안대로」): 그림으로 고르던 것 없앰 — 카드 = 동선 지도만
-  for (const x of pool){ if (out.length >= n) break; if (x.region && seen.has(x.region)) continue; seen.add(x.region); out.push(x); }   // 대륙이 안 겹치게 먼저
-  for (const x of pool){ if (out.length >= n) break; if (!out.includes(x)) out.push(x); }
+/** 🆕 12/23 코드창 68(영아 19:11 「추천코스가 너무 비슷해」): 같은 지역(도시 줄)·같은 출처 = 한 가족 — 대문 줄은 가족당 한 장(앱 lib/marketplace/courseFamily.courseFamilyKey 와 같은 규칙) */
+const FAM_COUNTRY_HEADS = new Set(["한국", "대한민국", "일본", "베트남", "태국", "대만", "중국", "미국", "프랑스", "이탈리아", "스페인", "스위스", "호주", "필리핀", "말레이시아", "인도네시아", "싱가포르", "아랍에미리트", "영국", "독일"]);
+function courseFamilyKey(c){
+  const cs = []; for (const raw of String(c.region || "").split(/[·,→>\/]/)){ const n = raw.trim(); if (n && cs[cs.length - 1] !== n) cs.push(n); }
+  while (cs.length > 1 && FAM_COUNTRY_HEADS.has(cs[0])) cs.shift();
+  if (cs.length > 1 && cs[cs.length - 1] === cs[0]) cs.pop();
+  if (!cs.length) return "id:" + c.id;
+  return (c.is_sample ? "m" : "p:" + (c.publisher_id || "")) + "|" + cs.join("·");
+}
+/** 가족당 한 장(목록 순서 그대로 · 처음 온 판 = 얼굴) */
+const onePerFamily = (list, get) => { const seen = new Set(); return list.filter(x => { const k = courseFamilyKey(get ? get(x) : x); if (seen.has(k)) return false; seen.add(k); return true; }); };
+/** 같은 나라가 연달아 오지 않게(다음이 앞과 같은 나라면 뒤에서 다른 나라 첫 카드를 당겨 옴 · 나라 모름 = 거름 없음) */
+function spreadCountries(list, countryOf){
+  const rest = list.slice(), out = [];
+  while (rest.length){ const prev = out.length ? countryOf(out[out.length - 1]) : null; let i = 0;
+    if (prev){ const j = rest.findIndex(x => { const k = countryOf(x); return !k || k !== prev; }); if (j > 0) i = j; }
+    out.push(rest.splice(i, 1)[0]); }
   return out;
+}
+const countryOfCourse = (c) => (coursePlace[c.id] && coursePlace[c.id].a2) || null;
+/** 🆕 12/23 코드창 69 ③: 카드 큰 글 = 지역 이름(앱 courseFamily.familyNameOf 와 같은 규칙 · 첫날 도시부터) */
+function familyNameOf(c){
+  const cs = []; for (const raw of String(c.region || "").split(/[·,→>\/]/)){ const n = raw.trim(); if (n && cs[cs.length - 1] !== n) cs.push(n); }
+  while (cs.length > 1 && FAM_COUNTRY_HEADS.has(cs[0])) cs.shift();
+  if (cs.length > 1 && cs[cs.length - 1] === cs[0]) cs.pop();
+  const first = String(c.first_city || "").trim(), i = first ? cs.indexOf(first) : -1;
+  return (i > 0 ? cs.slice(i).concat(cs.slice(0, i)) : cs).join("·");
+}
+/** 🆕 12/23 코드창 69 ①②: 가족 묶기(앱 familiesOf 와 같음 · 얼굴 = 목록 맨 앞 판 · 같은 박 수가 또 오면 새 가족) → [{ face, members(박 수 오름차순) }] */
+function familiesOf(list){
+  const out = [], open = new Map();
+  for (const c of list){ const k = courseFamilyKey(c), n = Number(c.nights) || 0, fams = open.get(k) || [];
+    const f = k.startsWith("id:") || !n ? null : fams.find(f => !f.members.some(m => (Number(m.nights) || 0) === n));
+    if (f){ f.members.push(c); continue; }
+    const nf = { key: k, face: c, members: [c] }; fams.push(nf); open.set(k, fams); out.push(nf); }
+  out.forEach(f => f.members.sort((a, b) => (Number(a.nights) || 0) - (Number(b.nights) || 0)));
+  return out;
+}
+/** 🆕 12/23 코드창 69 ④: 대문 줄 권역 = 앱 여행 찾기 알약과 같은 나눔(국내·일본·중화권·동남아·유럽·미주·대양주·중동·아프리카·기타) */
+const READY_REGION_OF_GROUP = { "국내": "korea", "일본": "japan", "동북아": "greaterchina", "동남아": "seasia", "유럽": "europe", "미주": "americas", "오세아니아": "oceania", "중동·아프리카": "mea", "남·중앙아": "other" };
+const readyRegionOf = (c) => { const p = coursePlace[c.id]; return (p && READY_REGION_OF_GROUP[p.g]) || "other"; };
+/** 권역마다 한 장씩 먼저 → 남으면 둘째 장(앱 courseFamily.pickByRegionRounds 와 같은 몸) */
+function pickByRegionRounds(list, n, regionOf){
+  const by = new Map(); list.forEach(x => { const k = regionOf(x) || "other"; if (!by.has(k)) by.set(k, []); by.get(k).push(x); });
+  const out = []; for (let r = 0; out.length < n; r++){ let added = false; for (const a of by.values()){ if (out.length >= n) break; if (a[r] !== undefined){ out.push(a[r]); added = true; } } if (!added) break; }
+  return out;
+}
+function pickReady(list, n){
+  const out = [];
+  list = onePerFamily(list, x => x.c);   // 🆕 12/23 코드창 68: 같은 지역 박 수 판들 = 한 장
+  const pool = list;   // 🔴 12/19 모드니(영아 07:27 「카드 그림 빼고 지도에 움직임을 · 원래 안대로」): 그림으로 고르던 것 없앰 — 카드 = 동선 지도만
+  out.push(...pickByRegionRounds(pool, n, x => readyRegionOf(x.c)));   // 🆕 12/23 코드창 69 ④(영아 19:58 「지역별로 추천」): 권역마다 한 장씩 먼저 → 남으면 둘째 장(종전 = 지구본 대륙 하나씩 뒤 아무거나)
+  return spreadCountries(out, x => countryOfCourse(x.c));   // 🆕 12/23 코드창 68: 같은 나라 연달아 ✗
 }
 /** 동선 선 그림(도시 → 도시 점선 · 도시 하나 = 점 하나) — 지도 호출 ✗ */
 /** 도시별 박 수 — 날마다의 도시(d0…)를 이어 센다: 그 도시에 있은 날 수 · 마지막 날(돌아오는 날)은 뺌 → 합 = 전체 박 수. 값이 없으면 빈 Map */
@@ -1635,7 +1682,7 @@ function renderReady(){
   if (!(S.season < seasons.length)) S.season = 0;
   const cur = seasons[S.season || 0];
   $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Modni's picks — good trips to plan now" : "모드니가 고른, 지금 준비하기 좋은 여행") + `<span class="way-chip">${L === "en" ? "Pick &amp; save" : "골라 담기"}</span>`;
-  { const cnt = marketCourses().length; $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
+  { const cnt = familiesOf(marketCourses()).length; /* 🆕 12/23 코드창 69 ②: 여행지(가족) 수 */ $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
   $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}">${esc(sn.label)}</button>`).join("");
   // 지구본에서 지역을 열어 오른쪽 칸이 길어지면 한 줄 더(세 장 → 여섯 장 · 영아 20:46)
   $("#ready-cards").innerHTML = pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3).map(x => readyCardHtml(x.c, L)).join(""); armReadyCards(); ensureCardDays(pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3));
@@ -1774,9 +1821,11 @@ function tabItems(){
     return MY.filter(t => t.a2 && t.country && t.city && t.at).filter(t => !S.city || cityKeyOf(t) === S.city.key /* 🆕 v4.2 ③: 도시 보기 = 그 도시 여행만 */).map(t => ({ trip: t.id, label: `${t.title} · ${t.st}`, region: REGION_OF_GROUP[t.g] || null, country: t.country, a2: t.a2, city: t.city, at: t.at, visited: t.visited })).filter(t => t.region);
   }
   if (S.load !== "ok") return [];
-  const list = marketCourses();
-  return list.map(c => { const p = coursePlace[c.id]; if (!p || !p.a2 || !A2_KO[p.a2]) return null;   // 나라 값 없음 = 지역 미확인
-    return { id: c.id, label: titleOf(c), region: REGION_OF_GROUP[p.g] || null, country: A2_KO[p.a2], a2: p.a2, city: p.city, at: p.at, n: c.download_count || 0 }; }).filter(it => it && it.region);
+  // 🆕 12/23 코드창 69 ①②(영아 19:58 「그래도 중복」): 같은 지역 박 수 판 = 한 줄(얼굴 = 담기 많은 판) · 숫자(권역·지구본·코스 N) = 여행지(가족) 수
+  const list = familiesOf(marketCourses().slice().sort((a, b) => (b.download_count || 0) - (a.download_count || 0) || (b.hearts || 0) - (a.hearts || 0)));
+  return list.map(f => { const c = f.face, p = coursePlace[c.id]; if (!p || !p.a2 || !A2_KO[p.a2]) return null;   // 나라 값 없음 = 지역 미확인
+    const fam = f.members.length > 1 ? { name: familyNameOf(c) || titleOf(c), nights: f.members.map(m => m.nights).filter(n => n != null), ids: f.members.map(m => m.id) } : null;
+    return { id: c.id, label: fam ? fam.name : titleOf(c), fam, region: REGION_OF_GROUP[p.g] || null, country: A2_KO[p.a2], a2: p.a2, city: p.city, at: p.at, n: f.members.reduce((s, m) => s + (m.download_count || 0), 0) }; }).filter(it => it && it.region);
 }
 function regionCounts(items){ const m = {}; items.forEach(it => { m[it.region] = (m[it.region] || 0) + 1; }); return m; }
 /** 정면(지구본 가운데)에 가장 가까운 대륙 — onlyWithData = 처음 고를 때(데이터 있는 대륙 먼저) · 돌릴 때는 7개 전부 */
@@ -2030,9 +2079,9 @@ function discoveryRowHtml(it, L){
   const art = c ? cardArtHtml(c, "course-art") : '<span class="course-art noart" aria-hidden="true"><i class="face"></i></span>';
   const badge = c ? (c.is_sample ? (L === "en" ? "Modni" : "모드니") : ringOf(c) === "v" ? (L === "en" ? "Visited" : "다녀옴") : (L === "en" ? "Traveler" : "여행자")) : "";
   const tier = c ? (c.fixed_course === true ? (L === "en" ? "Official" : "정식") : (L === "en" ? "β Beta" : "β 베타")) : "";
-  const meta = c ? courseMeta(c) : t?.sub || "";
+  const meta = c ? (it.fam ? [it.fam.nights.join("·") + (L === "en" ? " nights" : "박"), titleOf(c)].join(" · ") : courseMeta(c)) : t?.sub || "";   // 🆕 12/23 코드창 69 ①: 가족 = 「4·5·6박 · 판 제목」
   const stats = c ? (L === "en" ? `Saves ${c.download_count ?? 0} · Hearts ${c.hearts ?? 0}` : `담기 ${c.download_count ?? 0} · 하트 ${c.hearts ?? 0}`) : t?.st || "";
-  const content = `${art}<span class="course-copy"><strong class="course-title">${esc(title)}</strong><span class="course-meta">${badge ? `<span class="course-badge${c.is_sample ? " modni" : ""}">${esc(badge)}</span>` : ""}${c ? `<span class="course-badge">${tier}</span><span class="course-badge">${L === "en" ? "Free" : "무료"}</span>` : ""}<span>${esc(meta)}</span></span><span class="course-stats">${esc(stats)}</span></span><span class="course-nights">${esc(c ? (c.nights != null ? (L === "en" ? `${c.nights} nights` : `${c.nights}박`) : "") : (t?.st || ""))}</span><span class="course-arrow" aria-hidden="true">›</span>`;   // 🆕 12/19 모드니: 오른쪽 끝 「몇 박」(지구본 칸 = 목업처럼 제목 + 몇 박 한 줄)
+  const content = `${art}<span class="course-copy"><strong class="course-title">${esc(title)}</strong><span class="course-meta">${badge ? `<span class="course-badge${c.is_sample ? " modni" : ""}">${esc(badge)}</span>` : ""}${c ? `<span class="course-badge">${tier}</span><span class="course-badge">${L === "en" ? "Free" : "무료"}</span>` : ""}<span>${esc(meta)}</span></span><span class="course-stats">${esc(stats)}</span></span><span class="course-nights">${esc(c && it.fam ? it.fam.nights.join("·") + (L === "en" ? " nights" : "박") : c ? (c.nights != null ? (L === "en" ? `${c.nights} nights` : `${c.nights}박`) : "") : (t?.st || ""))}</span><span class="course-arrow" aria-hidden="true">›</span>`;   // 🆕 12/19 모드니: 오른쪽 끝 「몇 박」(지구본 칸 = 목업처럼 제목 + 몇 박 한 줄)
   return it.trip ? `<button type="button" class="course-row" data-trip="${esc(it.trip)}">${content}</button>` : `<a class="course-row" href="${courseHref(it.id)}">${content}</a>`;
 }
 function renderGlobeState(){ $("#globe-loading").hidden = !!LAND; }
@@ -2117,7 +2166,7 @@ renderSettle();
 function openDiary(){ const d = $("#diary-dialog"); if (d && d.showModal){ d.showModal(); $("#diary-close").focus(); } else d && (d.hidden = false); }
 function closeDiary(){ const d = $("#diary-dialog"); if (d && d.open) d.close(); }
 function renderPopular(){
-  const top = marketCourses().slice().sort((a, b) => (b.hearts || 0) - (a.hearts || 0)).slice(0, 3);
+  const top = onePerFamily(marketCourses().slice().sort((a, b) => (b.hearts || 0) - (a.hearts || 0))).slice(0, 3);   // 🆕 12/23 코드창 68: 같은 지역 한 장
   $("#dsub-pop").innerHTML = top.map(c => `<li><a href="${courseHref(c.id)}" class="pop">${cardArtHtml(c, "pop-art")}${esc(titleOf(c))} <small style="color:var(--sub)">♥ ${c.hearts || 0}</small></a></li>`).join("");
   paintFaces($("#dsub-pop"));
 }
