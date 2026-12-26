@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여행의 모든것 · 모드니 초대장</title>
+  <!-- 🆕 12/26 영아 09:39: 카톡 초대 링크 한 주소 = allabouttrip.app/invite
+       카톡에 이 주소를 붙이면 미리보기에 초대장 가로 카드(assets/invite-card.png)가 뜬다.
+       누르면: 안드로이드 폰 = 구글 플레이 · 아이폰·아이패드 = 앱스토어 · 그 밖(PC) = 대문(allabouttrip.app)
+       /app(추억영상 QR 용 · 스토어 스위치 따름)과 다른 주소 — 이쪽은 두 스토어 출시 뒤에 만든 초대 전용이라 스위치를 읽지 않는다. -->
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta name="theme-color" content="#286044">
+  <link rel="canonical" href="https://allabouttrip.app/invite">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="여행의 모든것">
+  <meta property="og:title" content="여행의 모든것 · 모드니"><meta property="og:description" content="말만 하면 일정표가 쭉. 가이드·통역·정산까지 무료">
+  <meta property="og:url" content="https://allabouttrip.app/invite"><meta property="og:image" content="https://allabouttrip.app/assets/invite-card.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="600">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="noindex,follow" />
+  <style>
+    html,body{margin:0;height:100%}
+    body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#FFFFFF;color:#292724;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+    main{text-align:center;padding:32px;max-width:360px}
+    img{width:96px;height:96px}
+    p{margin:16px 0 4px;font-size:16px}
+    a{display:block;margin-top:12px;padding:14px 24px;border-radius:14px;background:#286044;color:#FFFFFF;text-decoration:none;font-weight:700;min-height:20px}
+    a.sub{background:#FFFFFF;color:#286044;border:2px solid #286044;padding:12px 22px}
+  </style>
+</head>
+<body>
+<main>
+  <img src="/assets/modni_symbol.png" alt="모드니">
+  <p id="msg">여행의 모든것으로 이동하고 있어요</p>
+  <a id="go" href="https://allabouttrip.app/">바로 가기</a>
+  <!-- 스크립트가 꺼져 있거나 이동이 막힌 브라우저용 — 직접 고르기 -->
+  <noscript>
+    <a href="https://play.google.com/store/apps/details?id=app.allabouttrip">갤럭시 · Google Play</a>
+    <a href="https://apps.apple.com/kr/app/id6769257324">아이폰 · App Store</a>
+    <a class="sub" href="https://allabouttrip.app/">웹에서 일정 짜기</a>
+  </noscript>
+</main>
+<script>
+  // ── 갈 곳 고르기(순수 · tests/invite-link.test.mjs 가 그대로 돌린다) ──
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.allabouttrip';
+  const APPSTORE_URL = 'https://apps.apple.com/kr/app/id6769257324';
+  const HOME_URL = 'https://allabouttrip.app/';
+  const isAndroidUa = ua => /Android/i.test(String(ua || ''));
+  // 아이패드는 iPadOS 13+ 에서 맥처럼 보이는 UA 를 쓴다 → 터치 점 수로 가린다(맥 = 0)
+  const isIosUa = (ua, touchPoints) => /iPhone|iPad|iPod/i.test(String(ua || '')) || (/Macintosh/i.test(String(ua || '')) && Number(touchPoints) > 1);
+  const inviteTarget = (ua, touchPoints) => isAndroidUa(ua) ? PLAY_URL : isIosUa(ua, touchPoints) ? APPSTORE_URL : HOME_URL;
+
+  function goInvite(env) {
+    const target = inviteTarget(env.ua, env.touchPoints);
+    env.go(target);
+    return target;
+  }
+  if (typeof window !== 'undefined' && window.location && !window.__INVITE_TEST__) {
+    goInvite({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints, go: url => {
+      document.getElementById('go').href = url;
+      window.location.replace(url);
+    } });
+  }
+</script>
+</body>
+</html>
