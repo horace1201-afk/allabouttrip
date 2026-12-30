@@ -53,7 +53,7 @@ test('goInvite = 고른 곳으로 한 번만 보낸다', () => {
 });
 
 test('카톡 미리보기 재료 = 제목·설명·가로 카드 · 검색 제외 · 서버 읽기·쓰기 ✗ · 스크립트 꺼짐 = 직접 고르기', () => {
-  assert.ok(html.includes('<meta property="og:image" content="https://allabouttrip.app/assets/invite-card-v2.png">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://allabouttrip.app/assets/invite-card-v3.png">'));
   assert.ok(html.includes('<meta property="og:title" content="여행의 모든것 · 모드니">'));
   assert.ok(html.includes('<meta property="og:url" content="https://allabouttrip.app/invite">'));
   assert.ok(html.includes('<meta name="robots" content="noindex,follow" />'));
@@ -61,5 +61,5 @@ test('카톡 미리보기 재료 = 제목·설명·가로 카드 · 검색 제�
   assert.ok(!/http-equiv="refresh"/i.test(html));
   const ns = html.slice(html.indexOf('<noscript>'), html.indexOf('</noscript>'));
   assert.ok(ns.includes(PLAY) && ns.includes(APPSTORE) && ns.includes(HOME));
-  assert.ok(fs.existsSync(new URL('../assets/invite-card-v2.png', import.meta.url)));
+  assert.ok(fs.existsSync(new URL('../assets/invite-card-v3.png', import.meta.url)));
 });
