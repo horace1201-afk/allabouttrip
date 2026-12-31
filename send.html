@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카톡으로 초대장 보내기 · 여행의 모든것</title>
+  <!-- 🆕 12/31 영아: 큰 세로 초대장 카드(카카오톡 공유 · 피드) 보내는 곳 = allabouttrip.app/send
+       링크 미리보기(/invite)는 카톡이 가로 2:1 로 자르므로, 큰 카드는 카카오톡 공유로만 보낼 수 있다.
+       JavaScript 키는 웹에 공개되는 키(카카오 앱 1432028 · 등록한 도메인에서만 동작). 다른 키는 여기에 넣지 않는다. -->
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <meta name="theme-color" content="#286044">
+  <link rel="canonical" href="https://allabouttrip.app/send">
+  <meta name="robots" content="noindex,follow" />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F3F6F4;color:#292724;word-break:keep-all;-webkit-font-smoothing:antialiased}
+    main{max-width:400px;margin:0 auto;padding:24px 20px 32px;text-align:center}
+    h1{font-size:22px;margin:0 0 16px}
+    img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+    button{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:#FEE500;color:#191919;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.5;cursor:default}
+    button:focus-visible{outline:3px solid #286044;outline-offset:2px}
+    p{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4d5a52}
+    #msg{color:#B3340A;font-weight:700}
+  </style>
+</head>
+<body>
+<main>
+  <h1>친구에게 초대장 보내기</h1>
+  <img src="/assets/invite-big.png" width="1080" height="1440" alt="여행의 모든것 초대장. 여행 일정, 말만 하면 쭉. 앱은 무료.">
+  <button id="send" type="button">카톡으로 초대장 보내기</button>
+  <p>단추를 누르고 보낼 친구나 채팅방을 골라 주세요.</p>
+  <p id="msg" role="status"></p>
+</main>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+  const KAKAO_JS_KEY = 'a870d21edcc7405826976d340b927b3e';
+  const INVITE_URL = 'https://allabouttrip.app/invite';
+  // 그림과 겹치는 글은 넣지 않는다(영아 12/31) — 제목·설명 없이 그림 + 단추 하나
+  const inviteMessage = () => {
+    const link = { mobileWebUrl: INVITE_URL, webUrl: INVITE_URL };
+    return {
+      objectType: 'feed',
+      content: { imageUrl: 'https://allabouttrip.app/assets/invite-big.png', imageWidth: 1080, imageHeight: 1440, link },
+      buttons: [{ title: '앱 받기', link }],
+    };
+  };
+  const FAIL = '카톡을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  function sendInvite(kakao, show) {
+    try {
+      if (!kakao.isInitialized()) kakao.init(KAKAO_JS_KEY);
+      show('');
+      kakao.Share.sendDefault(inviteMessage());
+      return true;
+    } catch (e) { console.error('[send]', e); show(FAIL); return false; }
+  }
+  if (typeof document !== 'undefined') {
+    const msg = document.getElementById('msg'), show = t => { msg.textContent = t; };
+    document.getElementById('send').addEventListener('click', () => window.Kakao ? sendInvite(window.Kakao, show) : show(FAIL));
+  }
+</script>
+</body>
+</html>
