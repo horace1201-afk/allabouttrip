@@ -18,7 +18,7 @@ const PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 function load() {
   const ctx = vm.createContext({ window: { __INVITE_TEST__: true, location: {} } });
-  vm.runInContext(script + '\n;globalThis.__api = { inviteTarget, goInvite, isIosUa, PLAY_URL, APPSTORE_URL, HOME_URL };', ctx);
+  vm.runInContext(script + '\n;globalThis.__api = { inviteTarget, openTarget, externalUrl, goInvite, isIosUa, PLAY_URL, APPSTORE_URL, HOME_URL };', ctx);
   return ctx.__api;
 }
 
@@ -63,4 +63,14 @@ test('카톡 미리보기 재료 = 제목 한 줄·가로 카드 · 검색 제�
   const ns = html.slice(html.indexOf('<noscript>'), html.indexOf('</noscript>'));
   assert.ok(ns.includes(PLAY) && ns.includes(APPSTORE) && ns.includes(HOME));
   assert.ok(fs.existsSync(new URL('../assets/invite-card-v3.png', import.meta.url)));
+});
+
+test('카톡 안 = 스토어 앱을 바로 여는 주소 · 카톡 밖 = 종전 그대로 (12/31)', () => {
+  const a = load();
+  assert.equal(a.openTarget(ANDROID_KAKAO, 5), 'market://details?id=app.allabouttrip');
+  assert.equal(a.openTarget(IPHONE_KAKAO, 5), 'itms-apps://apps.apple.com/kr/app/id6769257324');
+  assert.equal(a.openTarget(ANDROID, 5), PLAY);
+  assert.equal(a.openTarget(IPHONE, 5), APPSTORE);
+  assert.equal(a.openTarget(PC + ' KAKAOTALK', 0), HOME);
+  assert.equal(a.externalUrl(PLAY), 'kakaotalk://web/openExternal?url=' + encodeURIComponent(PLAY));
 });

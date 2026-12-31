@@ -27,6 +27,7 @@
     img{width:96px;height:96px}
     p{margin:16px 0 4px;font-size:16px}
     a{display:block;margin-top:12px;padding:14px 24px;border-radius:14px;background:#286044;color:#FFFFFF;text-decoration:none;font-weight:700;min-height:20px}
+    a[hidden]{display:none}
     a.sub{background:#FFFFFF;color:#286044;border:2px solid #286044;padding:12px 22px}
   </style>
 </head>
@@ -35,6 +36,7 @@
   <img src="/assets/modni_symbol.png" alt="모드니">
   <p id="msg">여행의 모든것으로 이동하고 있어요</p>
   <a id="go" href="https://allabouttrip.app/">바로 가기</a>
+  <a id="ext" class="sub" href="#" hidden>다른 브라우저로 열기</a>
   <!-- 스크립트가 꺼져 있거나 이동이 막힌 브라우저용 — 직접 고르기 -->
   <noscript>
     <a href="https://play.google.com/store/apps/details?id=app.allabouttrip">갤럭시 · Google Play</a>
@@ -52,15 +54,28 @@
   const isIosUa = (ua, touchPoints) => /iPhone|iPad|iPod/i.test(String(ua || '')) || (/Macintosh/i.test(String(ua || '')) && Number(touchPoints) > 1);
   const inviteTarget = (ua, touchPoints) => isAndroidUa(ua) ? PLAY_URL : isIosUa(ua, touchPoints) ? APPSTORE_URL : HOME_URL;
 
+  // 🆕 12/31 영아(카톡에서 누르면 스토어가 안 열림): 카톡 안 브라우저는 https 스토어 주소로 저절로 옮기면 스토어 앱이 안 뜰 수 있다
+  //   → 카톡에서는 스토어 앱을 바로 여는 주소로 연다. 막혀도 페이지가 남아 [앱 받기]·[다른 브라우저로 열기] 를 누를 수 있다.
+  const isKakaoUa = ua => /KAKAOTALK/i.test(String(ua || ''));
+  const STORE_APP = { [PLAY_URL]: 'market://details?id=app.allabouttrip', [APPSTORE_URL]: 'itms-apps://apps.apple.com/kr/app/id6769257324' };
+  const openTarget = (ua, touchPoints) => { const t = inviteTarget(ua, touchPoints); return isKakaoUa(ua) && STORE_APP[t] || t; };
+  const externalUrl = target => 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target);
+
   function goInvite(env) {
-    const target = inviteTarget(env.ua, env.touchPoints);
+    const target = openTarget(env.ua, env.touchPoints);
     env.go(target);
     return target;
   }
   if (typeof window !== 'undefined' && window.location && !window.__INVITE_TEST__) {
-    goInvite({ ua: navigator.userAgent, touchPoints: navigator.maxTouchPoints, go: url => {
+    const ua = navigator.userAgent, store = inviteTarget(ua, navigator.maxTouchPoints);
+    if (store !== HOME_URL) {
+      document.getElementById('msg').textContent = '스토어가 안 열리면 아래를 눌러 주세요';
+      document.getElementById('go').textContent = '앱 받기';
+      if (isKakaoUa(ua)) { const ext = document.getElementById('ext'); ext.href = externalUrl(store); ext.hidden = false; }
+    }
+    goInvite({ ua, touchPoints: navigator.maxTouchPoints, go: url => {
       document.getElementById('go').href = url;
-      window.location.replace(url);
+      if (isKakaoUa(ua)) window.location.href = url; else window.location.replace(url);
     } });
   }
 </script>
