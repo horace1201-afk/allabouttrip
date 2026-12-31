@@ -36,7 +36,7 @@ function setup() {
     A2_KO: { GR: '그리스' }, REGION_OF_GROUP: { 유럽: 'eu' },
     cityKeyOf: t => t.city, cityProj: null,
     $$: () => tabButtons,
-    renderDiscovery() {}, draw() {},
+    renderDiscovery() {}, renderReady() {}, draw() {},
     window: { innerWidth: 610 }, GW: 610, GH: 610, lang: 'ko',
     sharedWorld: { land: null, countries: { type: 'FeatureCollection', features: [] } },
     currentScene: null, sceneKey: '', sceneMy: null, sceneCourses: null, sceneUser: null, sceneWorld: null,

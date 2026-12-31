@@ -62,3 +62,14 @@ test('private rows keep trip IDs and summaries; signed-out tab does not show pub
   ctx.S.tab='mine';run('renderDiscovery()');
   assert.equal(get('#country-list').innerHTML,'');assert.equal(get('#my-empty').hidden,false);
 });
+
+test('region cards on the left follow the same country rotation as the list and reset the bundle with the region',()=>{
+  const {ctx,get,run}=setup();
+  ctx.items[1].country='스페인';ctx.items[2].country='스페인';ctx.S.region='eu';ctx.S.bundle='FR';ctx.S.bundleScope='modni|ea';
+  run('syncBundleScope()');assert.equal(ctx.S.bundle,'all');
+  const order=[...run('byCountryRounds(items.filter(it => it.region === "eu")).map(it => it.id)')];
+  assert.equal(order.length,6);assert.deepEqual(order.slice(0,4),['course-5','course-2','course-4','course-1']);
+  run('renderDiscovery()');
+  const rows=[...get('#country-list').innerHTML.matchAll(/marketId=(course-\d)/g)].map(m=>m[1]);
+  assert.deepEqual(rows,order.slice(0,5));
+});
