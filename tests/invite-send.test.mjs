@@ -6,13 +6,13 @@ const html = fs.readFileSync(new URL('../send.html', import.meta.url), 'utf8');
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const load = () => new Function('document', 'console', script + '\nreturn { inviteMessage, sendInvite, KAKAO_JS_KEY, FAIL };')(undefined, { error() {} });
 
-test('보내는 카드 = 큰 그림 + 「앱 받기」 · 겹치는 글 ✗ · 그림 파일 크기 일치', () => {
+test('보내는 카드 = 큰 그림 + 「앱 받기」·「친구에게 보내기」 · 겹치는 글 ✗ · 그림 파일 크기 일치', () => {
   const m = load().inviteMessage();
   assert.equal(m.objectType, 'feed');
   assert.equal(m.content.title, undefined);
   assert.equal(m.content.description, undefined);
   assert.equal(m.content.link.mobileWebUrl, 'https://allabouttrip.app/invite');
-  assert.deepEqual(m.buttons.map(b => [b.title, b.link.webUrl]), [['앱 받기', 'https://allabouttrip.app/invite']]);
+  assert.deepEqual(m.buttons.map(b => [b.title, b.link.webUrl]), [['앱 받기', 'https://allabouttrip.app/invite'], ['친구에게 보내기', 'https://allabouttrip.app/send']]);
   const png = fs.readFileSync(new URL('../' + new URL(m.content.imageUrl).pathname.slice(1), import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [m.content.imageWidth, m.content.imageHeight]);
 });
