@@ -37,13 +37,14 @@
 <script>
   const KAKAO_JS_KEY = 'a870d21edcc7405826976d340b927b3e';
   const INVITE_URL = 'https://allabouttrip.app/invite';
-  // 그림과 겹치는 글은 넣지 않는다(영아 12/31) — 제목·설명 없이 그림 + 단추 하나
+  const SEND_URL = 'https://allabouttrip.app/send';
+  // 그림과 겹치는 글은 넣지 않는다(영아 12/31) — 제목·설명 없이 그림 + 단추 둘(받은 사람도 같은 카드를 다시 보낼 수 있게)
   const inviteMessage = () => {
-    const link = { mobileWebUrl: INVITE_URL, webUrl: INVITE_URL };
+    const to = url => ({ mobileWebUrl: url, webUrl: url }), link = to(INVITE_URL);
     return {
       objectType: 'feed',
       content: { imageUrl: 'https://allabouttrip.app/assets/invite-big.png', imageWidth: 1080, imageHeight: 1440, link },
-      buttons: [{ title: '앱 받기', link }],
+      buttons: [{ title: '앱 받기', link }, { title: '친구에게 보내기', link: to(SEND_URL) }],
     };
   };
   const FAIL = '카톡을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.';
