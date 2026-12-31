@@ -1297,7 +1297,8 @@ function collapseVariants(list){
   return out;
 }
 /** 「모두의」 칸 = 모드니·공개 코스 — 로그인한 내가 올린 계획 중(검증 ✗) 코스는 뺌(종전 hgMarket 그대로) */
-const marketCourses = () => courses.filter(c => !(currentUser && c.publisher_id && c.publisher_id === currentUser.id && ringOf(c) === "p"));
+/* 🔴 12/31 영아 10:35: 골프 코스는 골프를 직접 찾을 때만(앱 lib/marketplace/golfTheme.ts 와 같은 기준 = 태그) */
+const marketCourses = (withGolf = false) => courses.filter(c => (withGolf || !(c.tags || []).some(t => String(t).includes("골프"))) && !(currentUser && c.publisher_id && c.publisher_id === currentUser.id && ringOf(c) === "p"));
 const CITY_EN = {};   // 도시 한글 이름 → 영어 이름(cities.city_en) — 영어 판 카드 지도용(12/22 모드니)
 async function cityCoords(names){
   const want = [...new Set(names.filter(Boolean))];
@@ -1376,7 +1377,7 @@ function interpret(q){
   if (nights) chips.push({ key: "nights", label: `${nights}박` });
   if (season) chips.push({ key: "season", label: season.label });
   if (who) chips.push({ key: "who", label: who.label });
-  const list = marketCourses();
+  const list = marketCourses(/골프|golf/i.test(s));
   const hay = (c) => [titleOf(c), c.region || "", firstCity(c), (c.tags || []).join(" ")].join(" ");
   const matches = city
     ? list.filter(c => city.country ? (coursePlace[c.id] && coursePlace[c.id].a2 === city.a2) || hay(c).includes(city.name) : hay(c).includes(city.name))
@@ -2073,7 +2074,7 @@ function renderDiscovery(){
   drawPins();
 }
 function discoveryRowHtml(it, L){
-  const c = it.trip ? null : marketCourses().find(c => c.id === it.id);
+  const c = it.trip ? null : marketCourses(true).find(c => c.id === it.id);
   const t = it.trip ? MY.find(t => t.id === it.trip) : null;
   const title = t ? t.title : it.label;
   const art = c ? cardArtHtml(c, "course-art") : '<span class="course-art noart" aria-hidden="true"><i class="face"></i></span>';
