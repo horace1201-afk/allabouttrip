@@ -9,7 +9,7 @@ const line = a => between(a, '\n');
 function setup() {
   const els = new Map();
   const get = id => {
-    if (!els.has(id)) els.set(id, { hidden: false, innerHTML: '', textContent: '', setAttribute(k,v) { this[k]=v; }, removeAttribute(k) { delete this[k]; } });
+    if (!els.has(id)) els.set(id, { hidden: false, innerHTML: '', textContent: '', dataset: {}, classList: { set: new Set(), add(...a) { a.forEach(x => this.set.add(x)); }, remove(...a) { a.forEach(x => this.set.delete(x)); }, toggle(x, on) { on ? this.set.add(x) : this.set.delete(x); } }, setAttribute(k,v) { this[k]=v; }, removeAttribute(k) { delete this[k]; } });
     return els.get(id);
   };
   const courses = Array.from({length: 7}, (_, i) => ({ id: `course-${i}`, market_title: `원문 ${i}`, nights: i, is_sample: true, fixed_course: i === 0, hearts: 0, download_count: i, tags: ['원자료'] }));
@@ -19,7 +19,8 @@ function setup() {
     REGIONS:[{id:'eu',name:'유럽',en:'Europe'},{id:'ea',name:'동아시아',en:'East Asia'}],
     CAPTION:{ko:{modni:'',mine:''},en:{modni:'',mine:''}},
     currentUser:null, MY:[], courses, items,
-    tabItems:()=>items, marketCourses:()=>courses, drawPins(){}, paintFaces(){},
+    tabItems:()=>items, marketCourses:()=>courses, drawPins(){}, paintFaces(){}, ensureCardDays(){},
+    cardCourses: its => its.map(it => ({c: courses.find(c => c.id === it.id)})), readyCardHtml: c => `<a class="ready-card" href="?marketId=${c.id}"></a>`, paintCards(el, html){ el.innerHTML = html; },
   });
   vm.runInContext([
     line('const esc ='), line('const ringOf ='), line('const stripPrefix ='), line('const firstCity ='), line('const titleOf ='), line('const artOf ='),
@@ -63,7 +64,7 @@ test('private rows keep trip IDs and summaries; signed-out tab does not show pub
   assert.equal(get('#country-list').innerHTML,'');assert.equal(get('#my-empty').hidden,false);
 });
 
-test('region cards on the left follow the same country rotation as the list and reset the bundle with the region',()=>{
+test('a chosen region shows map cards in country rotation, four first then six more, and resets the bundle',()=>{
   const {ctx,get,run}=setup();
   ctx.items[1].country='스페인';ctx.items[2].country='스페인';ctx.S.region='eu';ctx.S.bundle='FR';ctx.S.bundleScope='modni|ea';
   run('syncBundleScope()');assert.equal(ctx.S.bundle,'all');
@@ -71,5 +72,8 @@ test('region cards on the left follow the same country rotation as the list and 
   assert.equal(order.length,6);assert.deepEqual(order.slice(0,4),['course-5','course-2','course-4','course-1']);
   run('renderDiscovery()');
   const rows=[...get('#country-list').innerHTML.matchAll(/marketId=(course-\d)/g)].map(m=>m[1]);
-  assert.deepEqual(rows,order.slice(0,5));
+  assert.deepEqual(rows,order.slice(0,4));assert.ok(get('#country-list').classList.set.has('cards'));
+  assert.ok(get('#region-more').textContent.includes('더 보기 · 2개'));
+  ctx.S.expanded=1;run('renderDiscovery()');assert.ok(get('#region-more').textContent.includes('접기'));
+  ctx.S.region='all';run('renderDiscovery()');assert.ok(!get('#country-list').classList.set.has('cards'));
 });
