@@ -672,6 +672,9 @@ img{max-width:100%}
 #home4 .ready-head .more{font-size:14px;font-weight:500;color:var(--green);text-underline-offset:3px}
 #home4 .season-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
 #home4 .season-tabs button{min-height:40px;padding:0 14px;border:1px solid var(--green-line-soft);border-radius:999px;background:var(--panel);color:var(--green);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
+#home4 .season-tabs button{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 4px}
+#home4 .season-tabs img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+#home4 .season-credit{margin:8px 0 0;font-size:11px;line-height:16px;color:var(--sub)}
 #home4 .season-tabs button[aria-pressed="true"]{border-color:var(--green);background:#e6f0e9;font-weight:700}
 @media (pointer:coarse){#home4 .season-tabs button{min-height:44px}}
 #home4 .ready-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -985,9 +988,10 @@ img{max-width:100%}
           <p class="trust-line" id="trust-line" hidden></p>
           <!-- 🆕 12/18 모드니 4단계(영아 20:35 · 21:59 · 22:05 · 지시서_대문_첫화면보강_20261218 1절 7 · 6절): 「지금 준비하기 좋은 여행」 — 좋은 달(best_months)이 든 코스가 있을 때만 보임(칸이 없거나 비면 구획째 숨김) -->
           <section class="ready" id="ready" aria-labelledby="ready-h" hidden>
-            <div class="ready-head"><h2 id="ready-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니가 고른, 지금 준비하기 좋은 여행<span class="way-chip">골라 담기</span></h2><a class="more" id="ready-all" href="https://plan.allabouttrip.app/market">모드니 추천 모두 보기</a></div>
-            <div class="season-tabs" id="season-tabs" role="group" aria-label="떠나는 때"></div>
+            <div class="ready-head"><h2 id="ready-h"><span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>모드니가 고른 여행<span class="way-chip">골라 담기</span></h2><a class="more" id="ready-all" href="https://plan.allabouttrip.app/market">모드니 추천 모두 보기</a></div>
+            <div class="season-tabs" id="season-tabs" role="group" aria-label="계절과 테마"></div>
             <div class="ready-cards" id="ready-cards"></div>
+            <p class="season-credit" id="season-credit">사진 · Raita Futo(봄·겨울, CC BY 2.0) · 掬茶(여름, CC BY-SA 4.0) · Naokijp(가을, CC BY-SA 4.0) · Holger Uwe Schmitt(신혼여행, CC BY-SA 4.0) · Wikimedia Commons</p>
           </section>
           <div id="answer-slot"></div>
         </section>
@@ -1321,6 +1325,15 @@ function collapseVariants(list){
   }
   return out;
 }
+/** 🆕 1/2 영아 06:05 「테마는 계절, 신혼여행, 골프 등」 · 06:11 「테마별 사진 만들고」: 대문 「모드니가 고른 여행」 의 테마 칸 — 기준은 앱 lib/marketplace/courseFilterRows 와 같음(태그 · 13박 이상 두 도시 · 렌터카 판) */
+const READY_THEMES = [
+  { key: "honeymoon", ko: "신혼여행", en: "Honeymoon", noteKo: "신혼여행 코스가 있는 곳", noteEn: "honeymoon trips", img: "honeymoon", test: c => (c.tags || []).some(t => String(t).trim() === "신혼여행") },
+  { key: "golf", ko: "골프", en: "Golf", noteKo: "골프 코스가 있는 곳", noteEn: "golf trips", img: "golf", test: c => (c.tags || []).some(t => String(t).includes("골프")) },
+  { key: "longTour", ko: "2주 이상 일주", en: "2+ weeks", noteKo: "2주 이상 일주가 있는 곳", noteEn: "long tours", img: "longTour", test: c => c.nights >= 13 && new Set(routeCities(c)).size >= 2 && !(c.tags || []).some(t => String(t).includes("골프")) },
+  { key: "car", ko: "렌터카", en: "Rental car", noteKo: "렌터카 코스가 있는 곳", noteEn: "road trips", img: "car", test: c => (c.v_move === "car" || (!c.v_move && (c.tags || []).some(t => String(t).includes("렌터카")))) && !(c.tags || []).some(t => String(t).includes("골프")) },
+];
+let themeCourses = {}, courseById = new Map();
+const SEASON_IMG = ["winter", "spring", "summer", "autumn"];
 /** 「모두의」 칸 = 모드니·공개 코스 — 로그인한 내가 올린 계획 중(검증 ✗) 코스는 뺌(종전 hgMarket 그대로) */
 /* 🔴 12/31 영아 10:35: 골프 코스는 골프를 직접 찾을 때만(앱 lib/marketplace/golfTheme.ts 와 같은 기준 = 태그) */
 const marketCourses = (withGolf = false) => courses.filter(c => (withGolf || !(c.tags || []).some(t => String(t).includes("골프"))) && !(currentUser && c.publisher_id && c.publisher_id === currentUser.id && ringOf(c) === "p"));
@@ -1348,12 +1361,16 @@ async function loadMarket(){
     if (error) ({ data, error } = await readAll(MARKET_COLS));
     if (error) throw error;
     courses = collapseVariants(data || []);
+    // 🆕 1/2 영아 06:05·06:06 「테마는 계절, 신혼여행, 골프 등 · 웹도 같이」: 테마마다 맞는 판(신혼여행·렌터카는 대표 판에 표시가 없을 수 있음)을 카드로
+    themeCourses = Object.fromEntries(READY_THEMES.map(t => [t.key, collapseVariants((data || []).filter(t.test))]));
+    const drawn = [...new Map([...courses, ...Object.values(themeCourses).flat()].map(c => [c.id, c])).values()];
+    courseById = new Map(drawn.map(c => [c.id, c]));
     let at = {};
-    try { at = await cityCoords(courses.flatMap(routeCities)); } catch(e){ at = {}; }   // 🆕 12/18 모드니: 첫 도시뿐 아니라 동선 도시 전부(카드 선 그림)
+    try { at = await cityCoords(drawn.flatMap(routeCities)); } catch(e){ at = {}; }   // 🆕 12/18 모드니: 첫 도시뿐 아니라 동선 도시 전부(카드 선 그림)
     courseRoute = {};
-    for (const c of courses){ const pts = []; for (const n of routeCities(c)){ const r = at[n]; if (!r) continue; const q = [r.lng, r.lat], l = pts[pts.length - 1]; q.n = n; if (!l || l[0] !== q[0] || l[1] !== q[1]) pts.push(q); } courseRoute[c.id] = pts; }
+    for (const c of drawn){ const pts = []; for (const n of routeCities(c)){ const r = at[n]; if (!r) continue; const q = [r.lng, r.lat], l = pts[pts.length - 1]; q.n = n; if (!l || l[0] !== q[0] || l[1] !== q[1]) pts.push(q); } courseRoute[c.id] = pts; }
     coursePlace = {};
-    for (const c of courses){ const city = firstCity(c), r = at[city]; if (!r) continue;
+    for (const c of drawn){ const city = firstCity(c), r = at[city]; if (!r) continue;
       const a2 = String(r.country_code || "").toUpperCase(), g = groupOf(a2);
       coursePlace[c.id] = { city, a2, g, k: SINGLE.has(g) ? city : (A2_KO[a2] || a2 || "기타"), at: [r.lng, r.lat] }; }
     buildMarketData();
@@ -1541,6 +1558,12 @@ function pickByRegionRounds(list, n, regionOf){
   const out = []; for (let r = 0; out.length < n; r++){ let added = false; for (const a of by.values()){ if (out.length >= n) break; if (a[r] !== undefined){ out.push(a[r]); added = true; } } if (!added) break; }
   return out;
 }
+/** 테마 칸의 코스(순서 = 재료를 많이 갖춘 코스 먼저 · 날마다 조금씩 바뀜) · 내가 올린 코스 빼기 = marketCourses 와 같음 */
+function themeList(key){
+  const day = todayStr();
+  return (themeCourses[key] || []).filter(c => !(currentUser && c.publisher_id && c.publisher_id === currentUser.id && ringOf(c) === "p")).map(c => { const p = coursePlace[c.id];
+    return { c, region: p ? REGION_OF_GROUP[p.g] || null : null, sc: (String(c.scene_line || "").trim() ? 1 : 0) + ((courseRoute[c.id] || []).length > 1 ? 2 : 0), h: dayHash(c.id + day) }; }).sort((a, b) => b.sc - a.sc || a.h - b.h);
+}
 function pickReady(list, n){
   const out = [];
   list = onePerFamily(list, x => x.c);   // 🆕 12/23 코드창 68: 같은 지역 박 수 판들 = 한 장
@@ -1675,13 +1698,13 @@ async function ensureCardDays(list){
   try {
     const cols = "id, " + Array.from({ length: 30 }, (_, i) => `d${i}:itinerary_snapshot->days->${i}->>city`).join(", ");
     const { data } = await sb.from("market_courses").select(cols).in("id", ids);
-    let hit = false; for (const r of (data || [])){ const c = courses.find(x => x.id === r.id); if (c && r.d0 != null){ Object.assign(c, r); hit = true; } }
+    let hit = false; for (const r of (data || [])){ const c = courseById.get(r.id); if (c && r.d0 != null){ Object.assign(c, r); hit = true; } }
     // 🆕 12/21 모드니(영아 19:53): 도시 하나짜리 코스만 일정의 곳 줄을 읽어 카드 지도에 꼭 가 볼 곳을 그림(읽기 실패 = 종전 점 하나)
     const solo = ids.filter(id => (courseRoute[id] || []).length <= 1 && !coursePlaces[id]);
     if (solo.length){ try { const r2 = await sb.from("market_courses").select("id, days:itinerary_snapshot->days").in("id", solo);
       for (const r of (r2.data || [])){ const pl = cityPlaces(r.days, 6); coursePlaces[r.id] = pl; if (pl.length >= 2) hit = true; } } catch (e) {} }
     // 🆕 12/23 코드창(일감함 58): 곳 점이 둘 이상인 한 도시 카드 = 그 도시 바탕 한 번 읽기(기억 · 표가 없으면 끄고 다시 안 부름)
-    const want = [...new Set(ids.filter(id => (coursePlaces[id] || []).length >= 2).map(id => { const c = courses.find(x => x.id === id); return c ? soloCityOf(c) : ""; }).filter(nm => nm && !(nm in cityBasemap)))];
+    const want = [...new Set(ids.filter(id => (coursePlaces[id] || []).length >= 2).map(id => { const c = courseById.get(id); return c ? soloCityOf(c) : ""; }).filter(nm => nm && !(nm in cityBasemap)))];
     if (want.length && !basemapOff){ try { const r3 = await sb.from("city_basemap").select("city, bbox, land, water, rivers, green").in("city", want);
       if (r3.error) basemapOff = true; else { want.forEach(nm => { cityBasemap[nm] = null; }); for (const r of (r3.data || [])){ if (r && r.city && Array.isArray(r.bbox) && r.bbox.length === 4){ cityBasemap[r.city] = r; hit = true; } } } } catch (e) { basemapOff = true; } }
     if (hit){ renderReady(); if (S.region !== "all" && S.tab !== "mine") renderDiscovery(); }
@@ -1701,21 +1724,23 @@ function armReadyCards(){
 const MODNI_FACE = '<span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>';
 function renderReady(){
   const box = $("#ready"), note = $("#season-note"); if (!box) return;
-  const L = lang === "en" ? "en" : "ko", seasons = S.load === "ok" ? readySeasons(L).map(sn => ({ ...sn, list: readyCourses(sn) })).filter(sn => sn.list.length >= 3) : [];
+  const L = lang === "en" ? "en" : "ko", seasons = S.load === "ok" ? readySeasons(L).map(sn => ({ ...sn, list: readyCourses(sn) })).filter(sn => sn.list.length >= 3).map(sn => ({ ...sn, img: SEASON_IMG[sn.sn], note: L === "en" ? `good for ${sn.short}` : `${sn.short}에 좋은 곳` })) : [];
+  if (S.load === "ok") for (const t of READY_THEMES){ const list = themeList(t.key); if (list.length >= 3) seasons.push({ list, label: L === "en" ? t.en : t.ko, img: t.img, note: L === "en" ? t.noteEn : t.noteKo }); }   // 🆕 1/2: 계절 둘 뒤에 테마 넷(세 편이 안 되면 그 칸 ✗)
   S.readyOn = seasons.length > 0; S.goodRegions = null;
   box.hidden = !S.readyOn; if (note) note.hidden = true;
   if (!S.readyOn) return;
   if (!(S.season < seasons.length)) S.season = 0;
   const cur = seasons[S.season || 0];
-  $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Modni's picks — good trips to plan now" : "모드니가 고른, 지금 준비하기 좋은 여행") + `<span class="way-chip">${L === "en" ? "Pick &amp; save" : "골라 담기"}</span>`;
+  $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Trips picked by Modni" : "모드니가 고른 여행") + `<span class="way-chip">${L === "en" ? "Pick &amp; save" : "골라 담기"}</span>`;
   { const cnt = familiesOf(marketCourses()).length; /* 🆕 12/23 코드창 69 ②: 여행지(가족) 수 */ $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
-  $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}">${esc(sn.label)}</button>`).join("");
+  $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}"><img src="assets/theme/${sn.img}.webp" alt="" width="40" height="40" loading="lazy">${esc(sn.label)}</button>`).join("");
+  $("#season-credit").textContent = L === "en" ? "Photos · Raita Futo (spring, winter, CC BY 2.0) · 掬茶 (summer, CC BY-SA 4.0) · Naokijp (fall, CC BY-SA 4.0) · Holger Uwe Schmitt (honeymoon, CC BY-SA 4.0) · Wikimedia Commons" : "사진 · Raita Futo(봄·겨울, CC BY 2.0) · 掬茶(여름, CC BY-SA 4.0) · Naokijp(가을, CC BY-SA 4.0) · Holger Uwe Schmitt(신혼여행, CC BY-SA 4.0) · Wikimedia Commons";
   // 🆕 1/1 영아 「대륙을 누르면 왼쪽이 반응해 목록이 안 바뀐 줄 착각」: 처음부터 여섯 장 — 대륙을 골라도 왼쪽은 그대로(종전 = 세 장 → 여섯 장)
   const picks = pickReady(cur.list, 6);
   paintCards($("#ready-cards"), picks.map(x => readyCardHtml(x.c, L)).join("")); ensureCardDays(picks);
   // 지구본: 그 계절에 좋은 코스가 있는 대륙 = 연노랑 + 딱지 「다가오는 봄에 좋은 곳」
   S.goodRegions = new Set(cur.list.map(x => x.region).filter(Boolean));
-  if (note && S.goodRegions.size){ note.innerHTML = `<i aria-hidden="true"></i>${esc(L === "en" ? `Yellow = good for ${cur.short}` : `노란 곳 = ${cur.short}에 좋은 곳`)}`; }
+  if (note && S.goodRegions.size){ note.innerHTML = `<i aria-hidden="true"></i>${esc(L === "en" ? `Yellow = ${cur.note}` : `노란 곳 = ${cur.note}`)}`; }
 }
 /** 지도 카드 칸 채우기 — 그림이 그대로면 다시 안 그림(선 그리기가 처음부터 되풀이 ✗) */
 function paintCards(el, html){ if (el.dataset.painted === "1" && el._html === html) return false; el.innerHTML = html; el._html = html; el.dataset.painted = "1"; armReadyCards(); return true; }
