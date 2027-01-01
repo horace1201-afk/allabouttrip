@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.allabouttrip",
+      "sha256_cert_fingerprints": ["A0:AA:0E:DC:68:AE:49:C8:FA:91:B8:84:C3:E1:D3:12:25:F3:14:BE:9B:76:A5:4C:CA:11:CC:F8:F0:DB:F4:E5"]
+    }
+  }
+]

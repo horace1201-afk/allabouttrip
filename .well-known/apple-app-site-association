@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TW5BBN8437.app.allabouttrip"],
+        "components": [
+          { "/": "/shared/*" },
+          { "/": "/diary" },
+          { "/": "/course" },
+          { "/": "/place" },
+          { "/": "/map" }
+        ]
+      }
+    ]
+  }
+}
