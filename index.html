@@ -711,7 +711,7 @@ img{max-width:100%}
   #home4 .explorer{max-width:780px}
   #home4 .globe-box{max-width:480px}
 }
-/* 🆕 1/1 영아 「여행 목록도 지도 여행처럼」: 지구본 칸 안 = 고른 대륙의 코스를 왼쪽과 같은 지도 카드로(두 칸씩 · 좁은 칸 = 옆으로 넘김) */
+/* 🆕 1/1 영아 「여행 목록도 지도 여행처럼」: 지구본 칸 안 = 고른 대륙의 코스를 왼쪽과 같은 지도 카드로(넓은 칸 = 한 줄에 셋(영아 1/1 10:01 「왼쪽과 똑같이 3개씩」) · 그보다 좁으면 둘 · 폰 = 옆으로 넘김) */
 #home4 .explorer > .discovery .country-list.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;background:none;border-radius:0}
 #home4 .country-list.cards a.ready-card{display:flex;flex-direction:column;align-items:stretch;gap:0;width:auto;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-weight:400;text-align:left;text-decoration:none}
 #home4 .country-list.cards .rc-art{width:100%}
@@ -721,6 +721,10 @@ img{max-width:100%}
 #home4 .country-list.cards.swap .ready-card{animation:readySwap .35s ease-out backwards}
 @keyframes readySwap{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){#home4 .country-list.cards.swap .ready-card{animation:none}}
+@container explorer (min-width:600px){
+  #home4 .explorer > .discovery .country-list.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #home4 .country-list.cards .rc-copy{padding:10px 11px 11px}
+}
 @container explorer (max-width:400px){
   #home4 .explorer > .discovery .country-list.cards{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
   #home4 .country-list.cards a.ready-card{flex:0 0 84%;scroll-snap-align:start}
@@ -2012,7 +2016,7 @@ svg.on("mousemove", (e) => {
 }).on("mouseleave", () => { $("#ctip").hidden = true; pHover.attr("d", null); });
 
 /* ── 대륙 탭(7개 항상) + 지역 목록(처음 = 대륙 전체에서 3개 · 나라별로 나눠 · 「더보기 · N개 →」/「접기 ↑」) ── */
-const FIRST_N = 5, FIRST_CARDS = 4, MORE_CARDS = 6;
+const FIRST_N = 5, FIRST_CARDS = 6, MORE_CARDS = 6;
 /* 🆕 12/18 모드니 2단계 ③(영아 20:42 「유럽을 누르면 나라 + 조합으로 분류해서」 · 지시서_대문_첫화면보강 1절 11): 나라 묶음 표
    ⚠️ 마켓 나라 띠(지시서_모드니추천_마켓정리 0절 4)와 **같은 표 하나** — 마켓을 만들 때 이 표를 그대로 옮겨 쓸 것(두 벌로 갈라지면 안 됨)
    규칙: 표에 있는 나라 = 그 묶음(코스 있는 나라가 둘 이하면 「스페인+포르투갈」 꼴 · 셋부터는 묶음 이름) · 표에 없는 나라 = 나라 하나
@@ -2096,7 +2100,7 @@ function renderDiscovery(){
     bundlesEl.innerHTML = `<button type="button" data-bundle="all" aria-pressed="${!picked}">${L === "en" ? "All" : "전체"}</button>` + groups.map(g => `<button type="button" data-bundle="${esc(g.key)}" aria-pressed="${picked === g}">${esc(g.label)}<span class="n">${g.items.length}</span></button>`).join("");
   }
   const scoped = picked ? picked.items : inRegion;
-  // 🆕 1/1 영아: 모두의 여행에서 대륙을 고르면 = 지도 카드(처음 네 장 · 「더 보기」 여섯 장씩) · 「내 여행」·「전체」 = 종전 줄 목록
+  // 🆕 1/1 영아: 모두의 여행에서 대륙을 고르면 = 지도 카드(처음 여섯 장 · 「더 보기」 여섯 장씩) · 「내 여행」·「전체」 = 종전 줄 목록
   const asCards = !!region && S.tab !== "mine", ordered = byCountryRounds(scoped), first = asCards ? FIRST_CARDS : FIRST_N;
   const pick = asCards ? ordered.slice(0, FIRST_CARDS + MORE_CARDS * Number(S.expanded || 0)) : S.expanded ? scoped : ordered.slice(0, FIRST_N);
   if (asCards){

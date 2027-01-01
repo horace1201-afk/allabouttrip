@@ -64,7 +64,7 @@ test('private rows keep trip IDs and summaries; signed-out tab does not show pub
   assert.equal(get('#country-list').innerHTML,'');assert.equal(get('#my-empty').hidden,false);
 });
 
-test('a chosen region shows map cards in country rotation, four first then six more, and resets the bundle',()=>{
+test('a chosen region shows map cards in country rotation, six at a time, and resets the bundle',()=>{
   const {ctx,get,run}=setup();
   ctx.items[1].country='스페인';ctx.items[2].country='스페인';ctx.S.region='eu';ctx.S.bundle='FR';ctx.S.bundleScope='modni|ea';
   run('syncBundleScope()');assert.equal(ctx.S.bundle,'all');
@@ -72,8 +72,9 @@ test('a chosen region shows map cards in country rotation, four first then six m
   assert.equal(order.length,6);assert.deepEqual(order.slice(0,4),['course-5','course-2','course-4','course-1']);
   run('renderDiscovery()');
   const rows=[...get('#country-list').innerHTML.matchAll(/marketId=(course-\d)/g)].map(m=>m[1]);
-  assert.deepEqual(rows,order.slice(0,4));assert.ok(get('#country-list').classList.set.has('cards'));
-  assert.ok(get('#region-more').textContent.includes('더 보기 · 2개'));
+  assert.deepEqual(rows,order.slice(0,6));assert.ok(get('#country-list').classList.set.has('cards'));
+  assert.equal(get('#region-more').hidden,true);
+  ctx.items[6].region='eu';run('renderDiscovery()');assert.ok(get('#region-more').textContent.includes('더 보기 · 1개'));
   ctx.S.expanded=1;run('renderDiscovery()');assert.ok(get('#region-more').textContent.includes('접기'));
   ctx.S.region='all';run('renderDiscovery()');assert.ok(!get('#country-list').classList.set.has('cards'));
 });
