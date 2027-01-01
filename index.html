@@ -704,6 +704,31 @@ img{max-width:100%}
   #home4 .globe-box{max-width:400px}
   #home4 .rc-art svg,#home4 .rc-art img{height:100%}
 }
+/* 🆕 1/1 영아 「우측 지구본 여행 박스를 조금 더 늘여도 · 넓은 모니터」: 1600 부터 대문 폭·지구본 칸·지구본을 함께 키움 */
+@media(min-width:1600px){
+  #home4 .page{max-width:1800px}
+  #home4 .hero4{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+  #home4 .explorer{max-width:780px}
+  #home4 .globe-box{max-width:480px}
+}
+/* 🆕 1/1 영아 「여행 목록도 지도 여행처럼」: 지구본 칸 안 = 고른 대륙의 코스를 왼쪽과 같은 지도 카드로(넓은 칸 = 한 줄에 셋(영아 1/1 10:01 「왼쪽과 똑같이 3개씩」) · 그보다 좁으면 둘 · 폰 = 옆으로 넘김) */
+#home4 .explorer > .discovery .country-list.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;background:none;border-radius:0}
+#home4 .country-list.cards a.ready-card{display:flex;flex-direction:column;align-items:stretch;gap:0;width:auto;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-weight:400;text-align:left;text-decoration:none}
+#home4 .country-list.cards .rc-art{width:100%}
+#home4 .country-list.cards .rc-scene{display:none}
+#home4 .country-list.cards .rc-legend{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home4 .country-list.cards .rc-copy strong{font-size:15px;line-height:22px}
+#home4 .country-list.cards.swap .ready-card{animation:readySwap .35s ease-out backwards}
+@keyframes readySwap{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){#home4 .country-list.cards.swap .ready-card{animation:none}}
+@container explorer (min-width:600px){
+  #home4 .explorer > .discovery .country-list.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #home4 .country-list.cards .rc-copy{padding:10px 11px 11px}
+}
+@container explorer (max-width:400px){
+  #home4 .explorer > .discovery .country-list.cards{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  #home4 .country-list.cards a.ready-card{flex:0 0 84%;scroll-snap-align:start}
+}
 /* 지구본 칸 코스 줄 = 목업처럼 가볍게: 제목 + 오른쪽 「몇 박」 한 줄(그림·딱지·담기 수는 이 칸에서만 접음 · 코스 상세에 그대로) */
 #home4 .explorer .country-list .course-row{min-height:46px;padding:10px 4px;gap:12px}
 #home4 .explorer .country-list .course-art,#home4 .explorer .country-list .course-meta,#home4 .explorer .country-list .course-stats,#home4 .explorer .country-list .course-arrow{display:none}
@@ -1635,11 +1660,11 @@ function routeArtSvg(c, m){
 function routeLegendHtml(m){
   return m.numbered && m.legend.length > 1 ? `<span class="rc-legend">${m.legend.map((g, i) => `${i ? " → " : ""}${CIRCLED[g.no - 1] || g.no + "."} ${esc(g.text)}`).join("")}</span>` : "";
 }
-function readyCardHtml(c, L){
+function readyCardHtml(c, L, fam){   // fam = 같은 지역 박 수 판 묶음(지구본 칸) → 이름 = 지역 · 「7·8박」
   const n = c.nights, scene = String(c.scene_line || "").trim(), good = monthsLabel(bestMonthsOf(c), L);
-  const days = n != null ? (L === "en" ? `${n} nights` : `${n}박 ${n + 1}일`) : "";
+  const days = fam ? fam.nights.join("·") + (L === "en" ? " nights" : "박") : n != null ? (L === "en" ? `${n} nights` : `${n}박 ${n + 1}일`) : "";
   const m = routeModel(c);
-  return `<a class="ready-card" href="${courseHref(c.id)}"><span class="rc-art">${routeArtSvg(c, m)}</span><span class="rc-copy">${routeLegendHtml(m)}<strong>${esc(titleOf(c))}</strong>${scene ? `<span class="rc-scene">${esc(scene)}</span>` : ""}<span class="rc-meta">${esc([days, good].filter(Boolean).join(" · "))}</span></span></a>`;
+  return `<a class="ready-card" href="${courseHref(c.id)}"><span class="rc-art">${routeArtSvg(c, m)}</span><span class="rc-copy">${routeLegendHtml(m)}<strong>${esc(fam ? fam.name : titleOf(c))}</strong>${scene ? `<span class="rc-scene">${esc(scene)}</span>` : ""}<span class="rc-meta">${esc([days, good].filter(Boolean).join(" · "))}</span></span></a>`;
 }
 /** 🆕 12/19 모드니(영아 07:27 · 지시서 5절 「코스 지도는 보일 때 한 번 도시→도시 선이 그어짐」): 카드가 보이면 한 장씩 차례로 선 그리기 · 올리면 한 번 더 · 움직임 줄이기 = 멈춘 그림 */
 let readyIO = null;
@@ -1659,18 +1684,18 @@ async function ensureCardDays(list){
     const want = [...new Set(ids.filter(id => (coursePlaces[id] || []).length >= 2).map(id => { const c = courses.find(x => x.id === id); return c ? soloCityOf(c) : ""; }).filter(nm => nm && !(nm in cityBasemap)))];
     if (want.length && !basemapOff){ try { const r3 = await sb.from("city_basemap").select("city, bbox, land, water, rivers, green").in("city", want);
       if (r3.error) basemapOff = true; else { want.forEach(nm => { cityBasemap[nm] = null; }); for (const r of (r3.data || [])){ if (r && r.city && Array.isArray(r.bbox) && r.bbox.length === 4){ cityBasemap[r.city] = r; hit = true; } } } } catch (e) { basemapOff = true; } }
-    if (hit) renderReady();
+    if (hit){ renderReady(); if (S.region !== "all" && S.tab !== "mine") renderDiscovery(); }
   } catch (e) {}
 }
 function armReadyCards(){
-  const cards = $$("#ready-cards .ready-card"); if (readyIO){ readyIO.disconnect(); readyIO = null; }
+  const cards = $$("#home4 .ready-card"); if (readyIO){ readyIO.disconnect(); readyIO = null; }
   if (reduceMotion || !("IntersectionObserver" in window)){ cards.forEach(el => el.classList.add("go")); return; }
   // 🆕 12/23 코드창2(영아 09:32 「화살표 애니가 딱 한 번만 보이고 멈춰 있어」 → 09:33 「가운데」): 화면에서 다 나갔다가 다시 40% 넘게 들어오면 한 번 더(차례 늦춤 없이) · 보이는 채로 되풀이 ✗
   readyIO = new IntersectionObserver((es) => { for (const e of es){ const el = e.target;
     if (!e.isIntersecting){ if (el.classList.contains("go")){ el.classList.remove("go"); el.dataset.again = "1"; } continue; }
     if (e.intersectionRatio < .4 || el.classList.contains("go")) continue;
     const i = cards.indexOf(el); el.style.setProperty("--w", el.dataset.again ? "0s" : (Math.max(i, 0) % 3 * .35).toFixed(2) + "s"); el.classList.add("go"); } }, { threshold: [0, .4] });
-  cards.forEach(el => { readyIO.observe(el);
+  cards.forEach(el => { readyIO.observe(el); if (el._armed) return; el._armed = true;   // 두 칸(왼쪽·지구본)이 번갈아 다시 걸어도 마우스 듣기는 한 번만
     el.addEventListener("mouseenter", () => { if (!el.classList.contains("go")) return; el.classList.remove("go"); void el.offsetWidth; el.style.setProperty("--w", "0s"); el.classList.add("go"); }); });
 }
 const MODNI_FACE = '<span class="face-shell h-face" aria-hidden="true"><img src="assets/home/modni-a-refined.svg" alt=""></span>';
@@ -1685,12 +1710,22 @@ function renderReady(){
   $("#ready-h").innerHTML = MODNI_FACE + (L === "en" ? "Modni's picks — good trips to plan now" : "모드니가 고른, 지금 준비하기 좋은 여행") + `<span class="way-chip">${L === "en" ? "Pick &amp; save" : "골라 담기"}</span>`;
   { const cnt = familiesOf(marketCourses()).length; /* 🆕 12/23 코드창 69 ②: 여행지(가족) 수 */ $("#ready-all").textContent = L === "en" ? `See all Modni picks${cnt ? ` (${cnt})` : ""}` : `모드니 추천 코스 모두 보기${cnt ? ` (${cnt}개)` : ""}`; }
   $("#season-tabs").innerHTML = seasons.map((sn, i) => `<button type="button" data-season="${i}" aria-pressed="${i === (S.season || 0)}">${esc(sn.label)}</button>`).join("");
-  // 지구본에서 지역을 열어 오른쪽 칸이 길어지면 한 줄 더(세 장 → 여섯 장 · 영아 20:46)
-  $("#ready-cards").innerHTML = pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3).map(x => readyCardHtml(x.c, L)).join(""); armReadyCards(); ensureCardDays(pickReady(cur.list, S.region && S.region !== "all" ? 6 : 3));
+  // 🆕 1/1 영아 「대륙을 누르면 왼쪽이 반응해 목록이 안 바뀐 줄 착각」: 처음부터 여섯 장 — 대륙을 골라도 왼쪽은 그대로(종전 = 세 장 → 여섯 장)
+  const picks = pickReady(cur.list, 6);
+  paintCards($("#ready-cards"), picks.map(x => readyCardHtml(x.c, L)).join("")); ensureCardDays(picks);
   // 지구본: 그 계절에 좋은 코스가 있는 대륙 = 연노랑 + 딱지 「다가오는 봄에 좋은 곳」
   S.goodRegions = new Set(cur.list.map(x => x.region).filter(Boolean));
   if (note && S.goodRegions.size){ note.innerHTML = `<i aria-hidden="true"></i>${esc(L === "en" ? `Yellow = good for ${cur.short}` : `노란 곳 = ${cur.short}에 좋은 곳`)}`; }
 }
+/** 지도 카드 칸 채우기 — 그림이 그대로면 다시 안 그림(선 그리기가 처음부터 되풀이 ✗) */
+function paintCards(el, html){ if (el.dataset.painted === "1" && el._html === html) return false; el.innerHTML = html; el._html = html; el.dataset.painted = "1"; armReadyCards(); return true; }
+/** 대륙 단추·건축물에 마우스를 올리면 그 대륙 첫 카드의 도시별 박 수를 미리 읽어 둠(누르기 전 짧은 틈 · 한 코스는 한 번만) */
+const cardCourses = (its) => { const by = new Map(courses.map(c => [c.id, c])); return its.map(it => ({ c: by.get(it.id), fam: it.fam })).filter(x => x.c); };
+document.addEventListener("pointerover", (e) => {
+  const el = e.pointerType === "mouse" && e.target.closest ? e.target.closest("[data-region],[data-pin-region]") : null; if (!el || S.load !== "ok" || S.tab === "mine") return;
+  const id = el.dataset.region || el.dataset.pinRegion; if (id === "all") return;
+  ensureCardDays(cardCourses(byCountryRounds(tabItems().filter(it => it.region === id)).slice(0, FIRST_CARDS)));
+});
 function renderBand(){
   // 🆕 v4.1 A: 입력 아래 카드 → 🔴 12/18 모드니: 맨 위 얇은 띠(자리만 옮김 · 내용·열기 길 그대로) — D-day · 전체 여행명(2줄) · 출발일·박수 · 「열기 →」(종전 openTripId 길 그대로)
   const card = $("#up-card"), up = currentUser && S.tripsLoad === "ok" ? MY.find(t => t.upcoming) : null;
@@ -1948,12 +1983,12 @@ function rotateTo(at){
 }
 /** 대륙 고르기 — 지구본을 그 대륙으로 돌리고 목록을 바꿈(0개여도 그 대륙 그대로 · 다른 대륙으로 안 돌려보냄) */
 function chooseRegion(id, rotate = true){
-  if (id === "all"){ if (S.city){ S.city = null; cityProj = null; } if (S.region !== "all") S.expanded = false; S.region = "all"; renderReady(); draw(); renderDiscovery(); return; }   // 🆕 10/12 창6 ②: 「전체」
+  if (id === "all"){ if (S.city){ S.city = null; cityProj = null; } if (S.region !== "all") S.expanded = false; S.region = "all"; draw(); renderDiscovery(); return; }   // 🆕 10/12 창6 ②: 「전체」
   const r = regionById(id); if (!r) return;
   if (S.city){ S.city = null; cityProj = null; }   // 🆕 v4.2 ③: 대륙 고르면 도시 보기 끝
   if (S.region !== id) S.expanded = false;
   S.region = id; if (rotate) rotateTo(r.at); else draw();
-  renderReady(); renderDiscovery();
+  renderDiscovery();
 }
 /** 그룹(국내·일본…) → 대륙 · 검색에서 씀 */
 function focusArea(g, k, at, animate = true){
@@ -1981,7 +2016,7 @@ svg.on("mousemove", (e) => {
 }).on("mouseleave", () => { $("#ctip").hidden = true; pHover.attr("d", null); });
 
 /* ── 대륙 탭(7개 항상) + 지역 목록(처음 = 대륙 전체에서 3개 · 나라별로 나눠 · 「더보기 · N개 →」/「접기 ↑」) ── */
-const FIRST_N = 5;
+const FIRST_N = 5, FIRST_CARDS = 6, MORE_CARDS = 6;
 /* 🆕 12/18 모드니 2단계 ③(영아 20:42 「유럽을 누르면 나라 + 조합으로 분류해서」 · 지시서_대문_첫화면보강 1절 11): 나라 묶음 표
    ⚠️ 마켓 나라 띠(지시서_모드니추천_마켓정리 0절 4)와 **같은 표 하나** — 마켓을 만들 때 이 표를 그대로 옮겨 쓸 것(두 벌로 갈라지면 안 됨)
    규칙: 표에 있는 나라 = 그 묶음(코스 있는 나라가 둘 이하면 「스페인+포르투갈」 꼴 · 셋부터는 묶음 이름) · 표에 없는 나라 = 나라 하나
@@ -2015,10 +2050,21 @@ const EMPTY_REGION = {
   ko: { mine: "이 지역에 담은 여행이 아직 없어요. 모두의 여행에서 여행을 찾아보세요.", modni: "이 지역에는 아직 공개된 여행이 없어요." },
   en: { mine: "No saved trips in this region yet. Try Everyone's trips.", modni: "No public trips in this region yet." },
 };
+/** 탭·지역이 바뀌면 나라 묶음 = 「전체」 */
+function syncBundleScope(){ const scope = S.tab + "|" + S.region; if (S.bundleScope !== scope){ S.bundleScope = scope; S.bundle = "all"; } }
+/** 나라를 돌아가며 한 줄씩(코스 많은 나라부터) — 지구본 칸 목록과 왼쪽 카드가 같은 차례 */
+function byCountryRounds(list){
+  const by = new Map();
+  list.slice().sort((a, b) => (b.n || 0) - (a.n || 0)).forEach(it => { if (!by.has(it.country)) by.set(it.country, []); by.get(it.country).push(it); });
+  const countries = [...by.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])), out = [];
+  for (let round = 0; out.length < list.length; round++) for (const [, l] of countries) if (l[round]) out.push(l[round]);
+  return out;
+}
 function renderDiscovery(){
   const L = lang === "en" ? "en" : "ko";
   const cap = $("#mode-caption"); if (cap) cap.textContent = CAPTION[L][globeTab(S.tab)];
   const regionsEl = $("#regions"), listEl = $("#country-list"), empty = $("#my-empty"), more = $("#region-more"), bundlesEl = $("#bundles"), panel = $("#region-panel");
+  const rowsMode = () => { listEl.classList.remove("cards", "swap"); listEl.dataset.painted = ""; S.cardScope = null; };
   const loading = S.tab === "mine" ? (currentUser && S.tripsLoad === "loading") : S.load === "loading";
   const failed = S.tab === "mine" ? (currentUser && (S.tripsLoad === "error" || S.tripLocationsLoad === "error")) : S.load === "error";
   const items = loading || failed ? [] : tabItems();
@@ -2032,20 +2078,20 @@ function renderDiscovery(){
   if (heading) heading.textContent = S.tab === "mine" ? [rname, L === "en" ? "My trips" : "내 여행"].filter(Boolean).join(" · ")
     : region ? (L === "en" ? `${rname} — where to?` : `${rname} — 어느 쪽으로 갈까요`) : (L === "en" ? "Modni picks" : "모드니픽");
   if (count) count.textContent = "";
-  const scope = S.tab + "|" + S.region; if (S.bundleScope !== scope){ S.bundleScope = scope; S.bundle = "all"; }   // 탭·지역이 바뀌면 나라 묶음 = 「전체」
+  syncBundleScope();
   if (bundlesEl){ bundlesEl.hidden = true; bundlesEl.innerHTML = ""; }
   if (panel) panel.hidden = false;
   empty.hidden = true; more.hidden = true;
-  if (loading){ listEl.setAttribute("aria-busy", "true"); listEl.innerHTML = '<p class="sr">목록을 불러오는 중이에요</p><div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div>'; drawPins(); return; }
+  if (loading){ rowsMode(); listEl.setAttribute("aria-busy", "true"); listEl.innerHTML = '<p class="sr">목록을 불러오는 중이에요</p><div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div>'; drawPins(); return; }
   listEl.removeAttribute("aria-busy");
-  if (failed){ listEl.innerHTML = `<div class="err-box"><b>${S.tab === "mine" && S.tripsLoad === "ok" ? "여행 위치를 확인하지 못했어요" : "목록을 불러오지 못했어요"}</b><span>잠시 뒤 다시 시도해 주세요. 지구본은 그대로 돌려 볼 수 있어요.</span><button type="button" class="secondary" data-act="${S.tab === "mine" ? "retry-trips" : "retry"}">다시 시도</button></div>`; drawPins(); return; }
+  if (failed){ rowsMode(); listEl.innerHTML = `<div class="err-box"><b>${S.tab === "mine" && S.tripsLoad === "ok" ? "여행 위치를 확인하지 못했어요" : "목록을 불러오지 못했어요"}</b><span>잠시 뒤 다시 시도해 주세요. 지구본은 그대로 돌려 볼 수 있어요.</span><button type="button" class="secondary" data-act="${S.tab === "mine" ? "retry-trips" : "retry"}">다시 시도</button></div>`; drawPins(); return; }
   if (S.tab === "mine" && !currentUser){
     empty.hidden = false; empty.innerHTML = `나의 여행이 이곳에 차곡차곡 쌓여요.<br><button type="button" data-act="login">로그인하고 내 여행 지구본 →</button>`;
-    listEl.innerHTML = ""; if (panel) panel.hidden = true; drawPins(); return;
+    rowsMode(); listEl.innerHTML = ""; if (panel) panel.hidden = true; drawPins(); return;
   }
-  if (S.region === "all" && S.tab !== "mine" && S.readyOn){ listEl.innerHTML = ""; if (panel) panel.hidden = true; drawPins(); return; }   // 🆕 12/18 모드니 4단계(영아 23:00 확정 (가)): 「지금 준비하기 좋은 여행」 카드가 보이면 「전체」 의 코스 줄 칸은 닫음(지역을 누르면 열림)
+  if (S.region === "all" && S.tab !== "mine" && S.readyOn){ rowsMode(); listEl.innerHTML = ""; if (panel) panel.hidden = true; drawPins(); return; }   // 🆕 12/18 모드니 4단계(영아 23:00 확정 (가)): 「지금 준비하기 좋은 여행」 카드가 보이면 「전체」 의 코스 줄 칸은 닫음(지역을 누르면 열림)
   const inRegion = S.region === "all" ? items : items.filter(it => it.region === S.region);
-  if (!inRegion.length){ listEl.innerHTML = `<p class="empty-world">${esc(EMPTY_REGION[L][globeTab(S.tab)])}</p>`; drawPins(); return; }
+  if (!inRegion.length){ rowsMode(); listEl.innerHTML = `<p class="empty-world">${esc(EMPTY_REGION[L][globeTab(S.tab)])}</p>`; drawPins(); return; }
   // ③ 지역을 골랐을 때만 나라 묶음 알약(묶음이 둘 이상일 때) — 「전체」 = 알약 ✗
   const groups = region ? bundleGroups(inRegion, L) : [], picked = groups.length >= 2 ? groups.find(g => g.key === S.bundle) : null;
   if (!picked) S.bundle = "all";
@@ -2054,21 +2100,23 @@ function renderDiscovery(){
     bundlesEl.innerHTML = `<button type="button" data-bundle="all" aria-pressed="${!picked}">${L === "en" ? "All" : "전체"}</button>` + groups.map(g => `<button type="button" data-bundle="${esc(g.key)}" aria-pressed="${picked === g}">${esc(g.label)}<span class="n">${g.items.length}</span></button>`).join("");
   }
   const scoped = picked ? picked.items : inRegion;
-  const byCountry = new Map();
-  scoped.slice().sort((a, b) => (b.n || 0) - (a.n || 0)).forEach(it => { if (!byCountry.has(it.country)) byCountry.set(it.country, []); byCountry.get(it.country).push(it); });
-  const countries = [...byCountry.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  // D13: existing country rotation order, five rows initially; expand retains every result.
-  let pick;
-  if (S.expanded) pick = new Set(scoped);
-  else { pick = new Set(); for (let round = 0; pick.size < FIRST_N; round++){ let added = false; for (const [, list] of countries){ if (pick.size >= FIRST_N) break; if (list[round]){ pick.add(list[round]); added = true; } } if (!added) break; } }
-  listEl.innerHTML = [...pick].map(it => discoveryRowHtml(it, L)).join("");
+  // 🆕 1/1 영아: 모두의 여행에서 대륙을 고르면 = 지도 카드(처음 여섯 장 · 「더 보기」 여섯 장씩) · 「내 여행」·「전체」 = 종전 줄 목록
+  const asCards = !!region && S.tab !== "mine", ordered = byCountryRounds(scoped), first = asCards ? FIRST_CARDS : FIRST_N;
+  const pick = asCards ? ordered.slice(0, FIRST_CARDS + MORE_CARDS * Number(S.expanded || 0)) : S.expanded ? scoped : ordered.slice(0, FIRST_N);
+  if (asCards){
+    const list = cardCourses(pick), scopeNow = S.region + "|" + S.bundle, changed = S.cardScope !== scopeNow; S.cardScope = scopeNow;
+    listEl.classList.add("cards"); listEl.classList.toggle("swap", changed);
+    if (changed) listEl.scrollLeft = 0;
+    paintCards(listEl, list.map(x => readyCardHtml(x.c, L, x.fam)).join("")); ensureCardDays(list);
+  } else { rowsMode(); listEl.innerHTML = pick.map(it => discoveryRowHtml(it, L)).join(""); }
   if (count) count.textContent = L === "en" ? scoped.length + " trips" : (S.tab === "mine" ? "여행 " : "코스 ") + scoped.length;
   paintFaces(listEl);
-  if (scoped.length > FIRST_N){
+  if (scoped.length > first){
     // 「○○ 코스 모두 보기」 = 이 칸 안에서 펼침(마켓 나라 띠가 생기면 그쪽 링크로 바꿀 자리)
     const what = picked ? picked.label : rname;
     more.hidden = false; more.setAttribute("aria-expanded", String(!!S.expanded));
-    more.textContent = S.expanded ? (L === "en" ? "Collapse ↑" : "접기 ↑")
+    const left = scoped.length - pick.length;
+    more.textContent = asCards && left ? (L === "en" ? `Show more · ${left} left ↓` : `${what} 코스 더 보기 · ${left}개 ↓`) : S.expanded ? (L === "en" ? "Collapse ↑" : "접기 ↑")
       : L === "en" ? `See all ${scoped.length}${what ? " in " + what : ""} ↓` : `${what ? what + " " : ""}${S.tab === "mine" ? "여행" : "코스"} 모두 보기 · ${scoped.length}개 ↓`;
   }
   drawPins();
@@ -2221,7 +2269,7 @@ document.addEventListener("click", (e) => {
   if (el.dataset.unchip){ S.removed.add(el.dataset.unchip); if (el.dataset.unchip === "city") S.hitK = null; renderSearch(); return; }
   if (el.dataset.zoom){ if (S.city){ if (el.dataset.zoom === "out") exitCity(); return; } setZoom(S.zoom * (el.dataset.zoom === "in" ? 1.2 : 1 / 1.2)); return; }   // 🆕 v4.2 ③: 도시 보기에서 − = 나라 보기
   if (el.matches("#city-back")){ exitCity(); return; }
-  if (el.matches("#region-more")){ S.expanded = !S.expanded; renderDiscovery(); if (!S.expanded){ const d = $("#discovery"); if (d) d.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } return; }
+  if (el.matches("#region-more")){ if (S.region !== "all" && S.tab !== "mine") S.expanded = /↑/.test(el.textContent) ? false : Number(S.expanded || 0) + 1; else S.expanded = !S.expanded; renderDiscovery(); if (!S.expanded){ const d = $("#discovery"); if (d) d.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } return; }
   // C: 끌기 끝은 누름이 아님(돌리다 손 뗀 자리가 얼굴·집이어도 아무 일 ✗)
   if ((el.dataset.pinRegion || el.dataset.pinCountry || el.dataset.pinCity) && Date.now() - lastDragEnd < 350) return;
   // K → 🆕 v4.2 ③: 나라 집 누름 = 그 나라 도시 보기(잔디·집·나무 + 아래 목록 = 그 도시 여행만) · 도시 집 누름 = 아래 목록으로(여행 열기·담기 ✗)
