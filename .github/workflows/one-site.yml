@@ -1,0 +1,71 @@
+# 🆕 1/2 영아 「한 주소로 합치기」: 대문(이 저장소) + 앱 웹 빌드(allabouttrip-plan 저장소)를 한 사이트로 묶어 allabouttrip.app 에 올린다
+#   켜는 법 = 이 저장소 Settings → Pages → Source 를 「GitHub Actions」 로(한 번) · 되돌리는 법 = 「Deploy from a branch · master」 로
+#   그 전까지는 묶어 보기(검사)만 하고 올리지 않는다.
+#   언제: 대문 master 가 바뀔 때 · 앱 배포가 끝나 부를 때(repository_dispatch app-web-deployed) · 못 불렀을 때를 대비해 10분마다(바뀐 게 없으면 바로 끝)
+name: One site
+on:
+  push: { branches: [master] }
+  pull_request:
+  repository_dispatch: { types: [app-web-deployed] }
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: one-site-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: read, pages: read }
+    outputs: { ship: "${{ steps.need.outputs.ship }}" }
+    steps:
+      - name: 올릴 것이 있나
+        id: need
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          go=1; ship=0
+          mode=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            if [ "$mode" = workflow ]; then ship=1; else echo "::notice::Pages 설정이 아직 Actions 가 아니라(지금 $mode) 올리지 않아요"; fi
+          fi
+          if [ "${{ github.event_name }}" = schedule ]; then
+            live=$(curl -fsS "https://allabouttrip.app/one-site.json?t=$(date +%s)" | jq -r '.app + " " + .gate' 2>/dev/null || true)
+            app=$(git ls-remote https://github.com/horace1201-afk/allabouttrip-plan.git refs/heads/main | cut -f1)
+            if [ "$ship" = 0 ] || [ -z "$app" ] || [ "$live" = "$app ${{ github.sha }}" ]; then go=0; ship=0; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "ship=$ship" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        if: steps.need.outputs.go == '1'
+        with: { path: gate }
+      - name: 앱 웹 빌드 받기
+        if: steps.need.outputs.go == '1'
+        run: git clone -q --depth 1 https://github.com/horace1201-afk/allabouttrip-plan.git app
+      - name: 대문 시험
+        if: steps.need.outputs.go == '1'
+        working-directory: gate
+        run: node --test tests/*.test.mjs
+      - name: 한 사이트로 묶기
+        if: steps.need.outputs.go == '1'
+        run: |
+          # 합치기 준비가 안 된 옛 앱 빌드면: 검사(PR)와 켜기 전 = 알리고 넘어감 · 켠 뒤 = 멈춤(지금 떠 있는 사이트 그대로)
+          if ! node gate/scripts/build-one-site.mjs gate app site; then
+            if [ "${{ steps.need.outputs.ship }}" = 0 ] && [ ! -f app/start.html ]; then echo "::notice::앱이 아직 합치기 전 빌드예요"; exit 0; fi
+            exit 1
+          fi
+          printf '{"app":"%s","gate":"%s"}' "$(git -C app rev-parse HEAD)" "${{ github.sha }}" > site/one-site.json
+          tar --dereference --hard-dereference -C site -cf "$RUNNER_TEMP/artifact.tar" .
+      # 점으로 시작하는 폴더(.well-known = 앱 바로 열기)가 빠지지 않게 직접 묶어 올린다
+      - if: steps.need.outputs.ship == '1'
+        uses: actions/upload-artifact@v4
+        with: { name: github-pages, path: "${{ runner.temp }}/artifact.tar", retention-days: 1, if-no-files-found: error }
+  deploy:
+    needs: build
+    if: needs.build.outputs.ship == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
