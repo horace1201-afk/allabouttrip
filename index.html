@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="app-oauth-return">
+/* 🆕 1/2 영아 「한 주소로 합치기」: 앱 화면에서 시작한 구글 로그인은 / 로 돌아온다 → 결과를 그대로 앱(/start)에 넘긴다(동의 연결·가던 길로 돌아가기 = 앱 몫).
+   표식(aat:oauthApp) = 앱 lib/nav/oneSite APP_OAUTH_KEY · 30분 · 한 번만 · 표식이 없으면(대문에서 로그인) 종전 그대로 */
+(function(){ try {
+  var at = Number(sessionStorage.getItem("aat:oauthApp")); if (!at) return;
+  if (!/[#&?](access_token|code|error|error_description)=/.test(location.search + location.hash)) return;
+  sessionStorage.removeItem("aat:oauthApp");
+  if (Date.now() - at < 30 * 60 * 1000) location.replace("/start" + location.search + location.hash);
+} catch(e){} })();
+</script>
 <title>여행의 모든것 — 모든이의 꿈, 모드니</title>
 <meta name="description" content="AI 여행 플래닝 앱 여행의 모든것. 모드니가 그려주는 나만의 여행 — 여행 담기에서 완성된 일정을 구경하고 그대로 담아가세요.">
 <meta property="og:title" content="여행의 모든것 · 모드니">
@@ -960,6 +970,8 @@ img{max-width:100%}
     <div id="home4" class="guest"><div class="page">
       <!-- 🔴 12/18 모드니 3단계(영아 10/10 순서 ① · 지시서_대문_첫화면보강_20261218 1절 1): 다가오는 여행 = 맨 위 얇은 띠 한 줄(로그인 + 여행 있을 때만 · 종전 = 입력 아래 카드) -->
       <section class="resume4" id="up-card" aria-label="다가오는 여행" hidden><div class="resume-copy"><small><span id="up-k">다가오는 여행</span><span class="dd" id="up-dday"></span></small><strong id="up-title"></strong><p id="up-sub"></p></div><a class="up-open" id="up-open" href="#" aria-label="다가오는 여행 일정 열기">열기 →</a></section>
+      <!-- 🆕 1/2 영아 「한 주소로 합치기」: 앱이 대문으로 돌려보낼 때 같이 보낸 「남은 여행」 한 줄(앱 ResumeStrip · LocalDraftStrip 과 같은 말) -->
+      <section class="resume4" id="left-trip" aria-label="남은 여행" hidden><div class="resume-copy"><small><span id="left-k"></span></small><strong id="left-title"></strong></div><a class="up-open" id="left-open" href="#"></a><button type="button" class="icon-btn" id="left-close" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
       <div class="hero4" id="hero4">
         <section class="intro" aria-labelledby="h-title">
           <!-- 🔴 12/18 모드니(영아 20:49 확정 · 지시서_대문_첫화면보강_20261218 1절 10): 큰 구호 「계획은 크게 / 여행은 가볍게」 + 기기 그림 뺌 → 「어디로 떠나고 싶어요?」 가 큰 제목 + 설명 한 줄 -->
@@ -981,6 +993,7 @@ img{max-width:100%}
               </button>
             </div>
             <div class="voice-status" id="q-voice-status" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p class="notice-line" id="q-return" role="status" hidden></p>
           </form>
           <!-- 🆕 12/18 모드니(영아 20:37·20:38): 「이렇게 써 보세요」 + 예시 둘 한 줄 — 글씨만(누르는 단추 ✗) · 언제·누구와·어디로·며칠·다니는 법을 한 문장에 담는 본 -->
           <p class="try-line" id="try-line"><b>모드니에게 이렇게 말해 보세요</b><span class="try-ex"><span>「3월에 부모님과 스위스 9박, 기차로 다니고 싶어요」</span><span>「2월에 아이 둘과 오사카 3박, 맛집 위주로요」</span></span></p>
@@ -1252,7 +1265,8 @@ const HOUSE_URI = cssVar("--house-url", "assets/home/house.svg");   // 집 그�
 /* ── 이동(종전 목적지 그대로) ── */
 const WEB_APP_URL = "https://plan.allabouttrip.app";   // 9/6 P4: 웹앱 라이브 — 루트(/)는 진입 게이트(미저장 트립 보존)
 const courseHref = (id) => WEB_APP_URL + "/course-detail?marketId=" + encodeURIComponent(id);
-function goPlanEntry(){ location.href = WEB_APP_URL + "/?newTrip=1"; }   // /survey 직행 금지 — 게이트 경유 · newTrip=1 = 새 여행
+const oneSite = () => WEB_APP_URL === location.origin;   // 🆕 1/2 영아: 대문과 앱 웹이 한 주소로 올라갔나(scripts/build-one-site.mjs 가 WEB_APP_URL 을 이 주소로 바꿔 올림)
+function goPlanEntry(){ if (oneSite()){ const q = $("#q"); q.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); q.focus({ preventScroll: true }); return; } location.href = WEB_APP_URL + "/?newTrip=1"; }   // /survey 직행 금지 — 게이트 경유 · newTrip=1 = 새 여행
 function goMarketEntry(){ location.href = WEB_APP_URL + "/market"; }
 function openTrip(id){ location.href = WEB_APP_URL + "/mytrips?openTripId=" + encodeURIComponent(id); }
 function openMyTripsApp(){ location.href = WEB_APP_URL + "/mytrips"; }
@@ -2332,7 +2346,51 @@ const GATE_Q_SEARCH_MAX = 6000;
    goGate 빈 칸 = 이동 ✗ · 안내 한 줄(안전망 — 말하기를 멈췄는데 들린 글이 없을 때) */
 function goBtnOff(){ const v = $("#q-voice"); return !$("#q").value.trim() && !(v && v.getAttribute("aria-pressed") === "true"); }
 function syncGoBtn(){ const b = $("#go-btn"); if (b) b.disabled = goBtnOff(); }
-function goGate(){ const q = $("#q").value.trim(); if (!q){ syncGoBtn(); $("#q").focus(); toast(document.documentElement.lang.toLowerCase().startsWith("en") ? "Tell us where you'd like to go." : "어디로 떠나고 싶은지 적어 주세요."); return; } const e = q ? encodeURIComponent(q) : ""; location.href = WEB_APP_URL + "/survey?" + (e && e.length <= GATE_Q_SEARCH_MAX ? "q=" + e + "&" : "") + "from=gate" + (e.length > GATE_Q_SEARCH_MAX ? "#q=" + e : ""); }
+function goGate(){ const q = $("#q").value.trim(); if (!q){ syncGoBtn(); $("#q").focus(); toast(document.documentElement.lang.toLowerCase().startsWith("en") ? "Tell us where you'd like to go." : "어디로 떠나고 싶은지 적어 주세요."); return; } if (typeof sendReturnedTrip === "function" && sendReturnedTrip(q)) return; const e = q ? encodeURIComponent(q) : ""; location.href = WEB_APP_URL + "/survey?" + (e && e.length <= GATE_Q_SEARCH_MAX ? "q=" + e + "&" : "") + "from=gate" + (e.length > GATE_Q_SEARCH_MAX ? "#q=" + e : ""); }
+/* 🆕 1/2 영아 「한 주소로 합치기」: 앱 서베이가 대문으로 돌려보낸 글(뒤로 · 고치기 · 못 읽음)을 칸에 다시 채움 — 저장 칸·꼴 = 앱 lib/survey/freeformCarry(같은 주소라 바로 읽힘 · 탭마다 따로 · 30분)
+   돌려받은 여행을 고쳐 「시작하기」 = 같은 여행으로(앱 lib/survey/gateMerge gateStartRouteOf 와 같은 주소) · 두 주소로 나뉜 지금은 칸이 늘 비어 있어 아무 일도 없다 */
+const CARRY_KEY = "aat:freeformCarry:v1", CARRY_MAX_MS = 30 * 60 * 1000;
+let returnedTripId = null;
+function takeReturnedText(){
+  let box = null;
+  try { box = JSON.parse(sessionStorage.getItem(CARRY_KEY) || "null"); } catch(e){ return; }
+  if (!box || box.from !== "survey") return;
+  try { sessionStorage.removeItem(CARRY_KEY); } catch(e){}
+  const text = String(box.text || "").trim(), age = Date.now() - Number(box.savedAt);
+  if (!text || !(age <= CARRY_MAX_MS && age > -60000)) return;
+  $("#q").value = text; $("#q-clear").hidden = false; syncGoBtn();
+  returnedTripId = typeof box.tripId === "string" && box.tripId.trim() ? box.tripId.trim() : null;
+  const n = $("#q-return"); n.textContent = typeof box.notice === "string" ? box.notice.trim() : ""; n.hidden = !n.textContent;
+}
+function sendReturnedTrip(q){
+  const id = returnedTripId; if (!id) return false;
+  try { sessionStorage.setItem(CARRY_KEY, JSON.stringify({ text: q, savedAt: Date.now(), from: "web-home" })); } catch(e){ return false; }
+  returnedTripId = null;
+  location.href = WEB_APP_URL + "/survey?gateEdit=" + encodeURIComponent(id) + "&gateNonce=" + Date.now() + "&resumeTripId=" + encodeURIComponent(id);
+  return true;
+}
+/* 남은 여행 한 줄 — 값 = 주소(hintTrip · hintDone · hintLocal · draftTrip) · 이름은 내 여행(서버) 또는 이 기기 초안에서 읽음 · 못 읽으면 안 보임 */
+let leftTripShown = false;
+async function showLeftTrip(){
+  const p = new URLSearchParams(location.search), hint = p.get("hintTrip") || "", draft = p.get("draftTrip") || "", id = hint || draft;
+  if (!id || leftTripShown) return;
+  const local = hint && p.get("hintLocal") === "1", done = hint && p.get("hintDone") === "1";
+  let name = "";
+  if (local) name = lang === "en" ? "A trip saved on this device" : "이 기기에 남은 일정";
+  else if (hint){ if (!currentUser) return; const { data } = await sb.from("trips").select("id,region,title").eq("id", id).is("deleted_at", null).maybeSingle(); if (!data) return; name = data.region || data.title || "여행"; }
+  else { try { const d = JSON.parse(localStorage.getItem("userPreference") || "null"); if (!d || d.tripId !== id) return; name = String(d.region || "").trim() || "여행"; } catch(e){ return; } }
+  leftTripShown = true;
+  const en = lang === "en", e = encodeURIComponent(id);
+  $("#left-k").textContent = done ? (en ? "Saved trip" : "저장된 일정") : hint ? (en ? "Planning" : "계획 중") : (en ? "Draft" : "작성 중");
+  $("#left-title").textContent = name;
+  $("#left-open").textContent = done ? (en ? "Open →" : "일정 보기 →") : (en ? "Continue →" : "이어서 →");
+  $("#left-open").href = WEB_APP_URL + (local ? "/start?hintTrip=" + e + "&hintLocal=1" : done ? "/mytrips?openTripId=" + e : "/survey?resumeTripId=" + e);
+  $("#left-trip").hidden = false;
+}
+$("#left-close").addEventListener("click", () => { $("#left-trip").hidden = true; try { history.replaceState(history.state, "", location.pathname); } catch(e){} });
+$("#q").addEventListener("input", () => { if (!$("#q").value.trim()) returnedTripId = null; $("#q-return").hidden = true; });
+$("#q-clear").addEventListener("click", () => { returnedTripId = null; $("#q-return").hidden = true; });
+window.addEventListener("pageshow", takeReturnedText);
 $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); goGate(); });
 $("#q").addEventListener("input", () => { $("#q-clear").hidden = !$("#q").value; syncGoBtn(); });
 // G: 두 줄 입력 — Enter = 시작하기(Shift+Enter = 줄바꿈 · 한글 조합 중 ✗) · 12/16: 빈 칸 = Enter 멈춤(줄바꿈도 ✗)
@@ -2475,7 +2533,7 @@ async function applyAuth(session){
     if (next === "newTrip"){ goPlanEntry(); return; }   // 「이 조건으로 내 여행 만들기」 → 로그인 → 새 여행(종전 newTrip=1 그대로)
   }
   if (id === authedId){ renderHeader(); return; }
-  authedId = id;
+  authedId = id; showLeftTrip().catch(() => {});
   if (!S.tabTouched) S.tab = "modni";   // 🔴 12/18 모드니(영아 20:36 · 지시서_대문_첫화면보강 1절 8): 지구본 기본 탭 = 모두의 여행(내 여행은 알약 단추 「내 여행 N」)
   if (S.load === "ok") buildMarketData();
   await loadTrips();
