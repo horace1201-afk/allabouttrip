@@ -692,6 +692,8 @@ img{max-width:100%}
 #home4 .season-tabs button[aria-pressed="true"] b{color:var(--green)}
 #home4 .season-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:1200px){#home4 .season-tabs small span{display:none}}
+/* 1/2: 폴드 펼친 폭에서 「신혼…」「2주 …」로 잘리던 이름 → 글자를 줄이고 긴 이름은 두 줄 */
+@media(min-width:741px) and (max-width:1023px){#home4 .season-tabs{gap:8px}#home4 .season-tabs button{align-items:center;text-align:center}#home4 .season-tabs img{aspect-ratio:1.6}#home4 .season-tabs b{padding:5px 2px 0;font-size:13px;line-height:17px;white-space:normal;word-break:keep-all}#home4 .season-tabs small{padding:0}#home4 .regions button{padding:4px 1px;font-size:12px;line-height:18px;letter-spacing:-.3px}}
 @media(max-width:740px){#home4 .season-tabs{gap:8px}#home4 .season-tabs button{align-items:center;padding-bottom:6px;border-radius:12px;text-align:center}#home4 .season-tabs img{aspect-ratio:1.6}#home4 .season-tabs b{padding:5px 1px 0;font-size:13px;line-height:18px;letter-spacing:-.3px}#home4 .season-tabs small{padding:0;font-size:12px;line-height:16px}}
 #home4 .ready-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #home4 .ready-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
